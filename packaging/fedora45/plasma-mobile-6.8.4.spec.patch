@@ -1,0 +1,19 @@
+--- a/plasma-mobile.spec
++++ b/plasma-mobile.spec
+@@ -3,7 +3,7 @@
+ 
+ Name:           plasma-mobile
+ Version:        6.8.4
+-Release:        1%{?dist}
++Release:        1.mytop.1%{?dist}
+ License:        CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND LGPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-only AND MIT
+ Summary:        General UI components for Plasma Phone including shell, containment and applets
+ Url:            https://invent.kde.org/plasma/plasma-mobile
+@@ -17,6 +17,7 @@
+ ## downstream patches
+ Patch1001:      plasma-mobile-load-fedora-wallpaper.patch
+ Patch1002:      plasma-mobile-select-fedora-lookandfeel.patch
++Patch1003:      plasma-mobile-6.8.1-mytop.patch
+ 
+ # Remove the 'bugfix' digit from the version for some runtime requirements
+ %global plasma_version %(echo %{version} | cut -d. -f1-3)
