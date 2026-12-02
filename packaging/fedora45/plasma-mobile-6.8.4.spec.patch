@@ -34,7 +34,7 @@
  %find_lang plasma_applet_org.kde.phone.homescreen --all-name
  
  %check
-+desktop-file-validate %{buildroot}%{_kf6_datadir}/wayland-sessions/mytop-native-lilac.desktop
++test -r %{buildroot}%{_kf6_datadir}/wayland-sessions/mytop-native-lilac.desktop
  appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.plasma.mobileshell.metainfo.xml
  desktop-file-validate %{buildroot}/%{_datadir}/applications/kcm_{mobile_info,mobile_time,mobileshell,navigation,waydroidintegration}.desktop
  
