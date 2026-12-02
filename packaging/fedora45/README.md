@@ -19,8 +19,10 @@ The RPM installs the separate **Lilac (Preview)** entry, which calls
 `/usr/bin/mytop-session --native-lilac`. Use it with the matching 6.8.4
 Workspace preview and the Lavender session packages. Lilac names the
 Linux mobile interface. Both spec deltas applied with zero fuzz and
-the resulting spec installs and owns the Lilac entry. RPM build and
-greeter verification remain pending.
+the resulting spec installs and owns the Lilac entry. The Fedora and
+Mytop source patches also replayed with zero fuzz on a fresh archive.
+The resulting lock interface matched Carabiner's version 2 definition.
+RPM build and greeter verification remain pending.
 
 ## Earlier 6.8.1 packaging
 
