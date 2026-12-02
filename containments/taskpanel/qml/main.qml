@@ -26,6 +26,26 @@ ContainmentItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     Plasmoid.status: PlasmaCore.Types.PassiveStatus // ensure that the panel never takes focus away from the running app
 
+    Connections {
+        target: Plasmoid
+
+        function onMytopTaskSwitcherRequested() {
+            mytopTaskSwitcher.active = true;
+            const overlay = mytopTaskSwitcher.item;
+            if (overlay) {
+                overlay.visible = !overlay.visible;
+            }
+        }
+    }
+
+    Loader {
+        id: mytopTaskSwitcher
+        active: false
+        sourceComponent: MytopTaskSwitcherWindow {
+            screen: root.Window.window?.screen ?? null
+        }
+    }
+
     // filled in by the shell (Panel.qml) with the plasma-workspace PanelView
     property var panel: null
     onPanelChanged: {

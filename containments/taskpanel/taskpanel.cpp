@@ -22,8 +22,13 @@ TaskPanel::TaskPanel(QObject *parent, const KPluginMetaData &data, const QVarian
 
 }
 
-void TaskPanel::triggerTaskSwitcher() const
+void TaskPanel::triggerTaskSwitcher()
 {
+    if (qEnvironmentVariableIntValue("MYTOP_PLASMA_WLR_TASKS") == 1) {
+        Q_EMIT mytopTaskSwitcherRequested();
+        return;
+    }
+
     QDBusMessage message = QDBusMessage::createMethodCall("org.kde.kglobalaccel", "/component/kwin", "org.kde.kglobalaccel.Component", "invokeShortcut");
     message.setArguments({QStringLiteral("Mobile Task Switcher")});
 

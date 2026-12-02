@@ -8,6 +8,7 @@ plasma_add_applet(org.kde.plasma.mobile.taskpanel
         qml/main.qml
         qml/NavigationPanelComponent.qml
         qml/GesturePanelComponent.qml
+        qml/MytopTaskSwitcherWindow.qml
     CPP_SOURCES
         taskpanel.cpp
 )
