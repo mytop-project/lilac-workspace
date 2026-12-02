@@ -1,0 +1,80 @@
+From 5e4897b7c34c2e71409980ed1f99d5896637ce6e Mon Sep 17 00:00:00 2001
+From: Mytop development <mytop-development@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:48:51 -0500
+Subject: [PATCH] Report the first real Plasma Mobile lock transition
+
+Handle the initial state reply separately from live signals and ignore a reply superseded by a signal.
+
+Changelog: Fixed: Report the first lock event after opening Plasma Mobile.
+---
+ .../mobileshellstate/lockscreendbusclient.cpp | 24 ++++++++++++-------
+ .../mobileshellstate/lockscreendbusclient.h   |  3 ++-
+ 2 files changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/components/mobileshellstate/lockscreendbusclient.cpp b/components/mobileshellstate/lockscreendbusclient.cpp
+index 0377993..a7671d3 100644
+--- a/components/mobileshellstate/lockscreendbusclient.cpp
++++ b/components/mobileshellstate/lockscreendbusclient.cpp
+@@ -16,7 +16,7 @@ LockscreenDBusClient::LockscreenDBusClient(QObject *parent)
+                                                           QStringLiteral("org.freedesktop.ScreenSaver"),
+                                                           QStringLiteral("GetActive"));
+ 
+-    QDBusConnection::sessionBus().callWithCallback(request, this, SLOT(slotLockscreenActiveChanged(bool)), SLOT(dbusError(QDBusError)));
++    QDBusConnection::sessionBus().callWithCallback(request, this, SLOT(initializeLockscreenState(bool)), SLOT(dbusError(QDBusError)));
+ 
+     QDBusConnection::sessionBus().connect(QStringLiteral("org.freedesktop.ScreenSaver"),
+                                           QStringLiteral("/ScreenSaver"),
+@@ -40,19 +40,25 @@ void LockscreenDBusClient::lockScreen()
+     QDBusConnection::sessionBus().asyncCall(request);
+ }
+ 
+-void LockscreenDBusClient::slotLockscreenActiveChanged(bool active)
++void LockscreenDBusClient::initializeLockscreenState(bool active)
+ {
++    if (m_stateKnown) {
++        return;
++    }
++    m_stateKnown = true;
+     if (active != m_lockscreenActive) {
+         m_lockscreenActive = active;
+-
+         Q_EMIT lockscreenActiveChanged();
++    }
++}
+ 
+-        // we don't want to trigger a lockscreen changing signal for the first property fetch (in constructor),
+-        // since it's just getting the current state
+-        if (m_firstPropertySet) {
+-            m_lockscreenActive ? Q_EMIT lockscreenLocked() : Q_EMIT lockscreenUnlocked();
+-        }
+-        m_firstPropertySet = true;
++void LockscreenDBusClient::slotLockscreenActiveChanged(bool active)
++{
++    m_stateKnown = true;
++    if (active != m_lockscreenActive) {
++        m_lockscreenActive = active;
++        Q_EMIT lockscreenActiveChanged();
++        active ? Q_EMIT lockscreenLocked() : Q_EMIT lockscreenUnlocked();
+     }
+ }
+ 
+diff --git a/components/mobileshellstate/lockscreendbusclient.h b/components/mobileshellstate/lockscreendbusclient.h
+index 233b7ff..5905c5e 100644
+--- a/components/mobileshellstate/lockscreendbusclient.h
++++ b/components/mobileshellstate/lockscreendbusclient.h
+@@ -28,10 +28,11 @@ Q_SIGNALS:
+     void lockscreenLocked();
+ 
+ public Q_SLOTS:
++    void initializeLockscreenState(bool active);
+     void slotLockscreenActiveChanged(bool active);
+     void dbusError(QDBusError error);
+ 
+ private:
+     bool m_lockscreenActive = false;
+-    bool m_firstPropertySet = false;
++    bool m_stateKnown = false;
+ };
+-- 
+2.47.3
+

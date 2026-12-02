@@ -1,0 +1,122 @@
+From 3cd841099c7724e1bad318d1d9513d96f7ba5cb6 Mon Sep 17 00:00:00 2001
+From: Mytop development <mytop-development@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:49:33 -0500
+Subject: [PATCH] Lock Mytop from the Plasma Mobile Device Lock action
+
+Use the existing private Wayland request under Mytop and retain the ScreenSaver action in stock sessions.
+
+Changelog: Added: Let Plasma Mobile request a Mytop session lock.
+---
+ components/mobileshellstate/CMakeLists.txt    |  8 +++++
+ .../mobileshellstate/lockscreendbusclient.cpp | 34 +++++++++++++++++++
+ .../mobileshellstate/mytop-shell-lock-v1.xml  | 13 +++++++
+ 3 files changed, 55 insertions(+)
+ create mode 100644 components/mobileshellstate/mytop-shell-lock-v1.xml
+
+diff --git a/components/mobileshellstate/CMakeLists.txt b/components/mobileshellstate/CMakeLists.txt
+index abd53c9..985bc78 100644
+--- a/components/mobileshellstate/CMakeLists.txt
++++ b/components/mobileshellstate/CMakeLists.txt
+@@ -61,6 +61,9 @@ target_link_libraries(mobileshellstateplugin
+         Qt::Qml
+         Qt::Gui
+         Qt::Quick
++        Qt::WaylandClient
++        Wayland::Client
++        KF6::WindowSystem
+         Qt::DBus
+         Plasma::Plasma
+         Plasma::KWaylandClient
+@@ -70,4 +73,9 @@ target_link_libraries(mobileshellstateplugin
+         Plasma::PlasmaQuick
+ )
+ 
++qt_generate_wayland_protocol_client_sources(mobileshellstateplugin
++    PRIVATE_CODE
++    FILES "${CMAKE_CURRENT_SOURCE_DIR}/mytop-shell-lock-v1.xml"
++)
++
+ ecm_finalize_qml_module(mobileshellstateplugin)
+diff --git a/components/mobileshellstate/lockscreendbusclient.cpp b/components/mobileshellstate/lockscreendbusclient.cpp
+index a7671d3..0cb9568 100644
+--- a/components/mobileshellstate/lockscreendbusclient.cpp
++++ b/components/mobileshellstate/lockscreendbusclient.cpp
+@@ -3,11 +3,33 @@
+ 
+ #include "lockscreendbusclient.h"
+ 
++#include <QCoreApplication>
+ #include <QDBusConnection>
+ #include <QDBusMessage>
+ #include <QDBusReply>
+ #include <QTimer>
+ 
++#include <KWindowSystem>
++#include <QtWaylandClient/QWaylandClientExtensionTemplate>
++
++#include "qwayland-mytop-shell-lock-v1.h"
++
++namespace
++{
++class MytopShellLock : public QWaylandClientExtensionTemplate<MytopShellLock>, public QtWayland::mytop_shell_lock_v1
++{
++    Q_OBJECT
++
++public:
++    MytopShellLock()
++        : QWaylandClientExtensionTemplate(1)
++    {
++        setParent(QCoreApplication::instance());
++        initialize();
++    }
++};
++}
++
+ LockscreenDBusClient::LockscreenDBusClient(QObject *parent)
+     : QObject{parent}
+ {
+@@ -33,6 +55,16 @@ bool LockscreenDBusClient::lockscreenActive() const
+ 
+ void LockscreenDBusClient::lockScreen()
+ {
++    if (qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("mytop-native-plasma")) {
++        if (KWindowSystem::isPlatformWayland()) {
++            static auto *const extension = new MytopShellLock;
++            if (extension->isActive()) {
++                extension->lock();
++            }
++        }
++        return;
++    }
++
+     QDBusMessage request = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.ScreenSaver"),
+                                                           QStringLiteral("/ScreenSaver"),
+                                                           QStringLiteral("org.freedesktop.ScreenSaver"),
+@@ -66,3 +98,5 @@ void LockscreenDBusClient::dbusError(QDBusError error)
+ {
+     qDebug() << "Error fetching lockscreen state using DBus:" << error.message();
+ }
++
++#include "lockscreendbusclient.moc"
+diff --git a/components/mobileshellstate/mytop-shell-lock-v1.xml b/components/mobileshellstate/mytop-shell-lock-v1.xml
+new file mode 100644
+index 0000000..ba492e7
+--- /dev/null
++++ b/components/mobileshellstate/mytop-shell-lock-v1.xml
+@@ -0,0 +1,13 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<protocol name="mytop_shell_lock_v1">
++  <interface name="mytop_shell_lock_v1" version="1">
++    <description summary="request a lock from the compositor's private desktop shell">
++      The compositor owns authentication and handles the request with its configured
++      session locker. This interface is available only on the private desktop
++      connection. It provides no access to lock surfaces or unlock operations.
++    </description>
++    <request name="lock">
++      <description summary="lock the native session"/>
++    </request>
++  </interface>
++</protocol>
+-- 
+2.47.3
+

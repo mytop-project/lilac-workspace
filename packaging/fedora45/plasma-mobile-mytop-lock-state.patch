@@ -1,0 +1,115 @@
+From 16821c4e61eb46980ffd3e8fd9793dfe5c5a0d12 Mon Sep 17 00:00:00 2001
+From: Mytop development <mytop-development@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:50:30 -0500
+Subject: [PATCH] Follow compositor lock state in Plasma Mobile
+
+Use private Wayland state under Mytop and keep ScreenSaver DBus for stock sessions.
+
+Changelog: Added: Keep Plasma Mobile in sync with Mytop lock and unlock.
+---
+ .../mobileshellstate/lockscreendbusclient.cpp | 47 ++++++++++++++++---
+ .../mobileshellstate/mytop-shell-lock-v1.xml  |  8 +++-
+ 2 files changed, 47 insertions(+), 8 deletions(-)
+
+diff --git a/components/mobileshellstate/lockscreendbusclient.cpp b/components/mobileshellstate/lockscreendbusclient.cpp
+index 0cb9568..c7b5ac0 100644
+--- a/components/mobileshellstate/lockscreendbusclient.cpp
++++ b/components/mobileshellstate/lockscreendbusclient.cpp
+@@ -22,17 +22,53 @@ class MytopShellLock : public QWaylandClientExtensionTemplate<MytopShellLock>, p
+ 
+ public:
+     MytopShellLock()
+-        : QWaylandClientExtensionTemplate(1)
++        : QWaylandClientExtensionTemplate(2)
+     {
+         setParent(QCoreApplication::instance());
+         initialize();
+     }
++
++Q_SIGNALS:
++    void activeChangedByCompositor(bool active);
++
++protected:
++    void mytop_shell_lock_v1_active(uint32_t locked) override
++    {
++        Q_EMIT activeChangedByCompositor(locked != 0);
++    }
+ };
++
++bool inMytopSession()
++{
++    return qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("mytop-native-plasma");
++}
++
++MytopShellLock *mytopShellLock()
++{
++    if (!KWindowSystem::isPlatformWayland()) {
++        return nullptr;
++    }
++    static auto *const extension = new MytopShellLock;
++    return extension;
++}
+ }
+ 
+ LockscreenDBusClient::LockscreenDBusClient(QObject *parent)
+     : QObject{parent}
+ {
++    if (inMytopSession()) {
++        if (auto *extension = mytopShellLock()) {
++            connect(extension, &MytopShellLock::activeChangedByCompositor, this, [this](bool active) {
++                if (m_stateKnown) {
++                    slotLockscreenActiveChanged(active);
++                } else {
++                    initializeLockscreenState(active);
++                }
++            });
++        }
++        return;
++    }
++
+     QDBusMessage request = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.ScreenSaver"),
+                                                           QStringLiteral("/ScreenSaver"),
+                                                           QStringLiteral("org.freedesktop.ScreenSaver"),
+@@ -55,12 +91,9 @@ bool LockscreenDBusClient::lockscreenActive() const
+ 
+ void LockscreenDBusClient::lockScreen()
+ {
+-    if (qEnvironmentVariable("XDG_SESSION_DESKTOP") == QStringLiteral("mytop-native-plasma")) {
+-        if (KWindowSystem::isPlatformWayland()) {
+-            static auto *const extension = new MytopShellLock;
+-            if (extension->isActive()) {
+-                extension->lock();
+-            }
++    if (inMytopSession()) {
++        if (auto *extension = mytopShellLock(); extension && extension->isActive()) {
++            extension->lock();
+         }
+         return;
+     }
+diff --git a/components/mobileshellstate/mytop-shell-lock-v1.xml b/components/mobileshellstate/mytop-shell-lock-v1.xml
+index ba492e7..484218b 100644
+--- a/components/mobileshellstate/mytop-shell-lock-v1.xml
++++ b/components/mobileshellstate/mytop-shell-lock-v1.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <protocol name="mytop_shell_lock_v1">
+-  <interface name="mytop_shell_lock_v1" version="1">
++  <interface name="mytop_shell_lock_v1" version="2">
+     <description summary="request a lock from the compositor's private desktop shell">
+       The compositor owns authentication and handles the request with its configured
+       session locker. This interface is available only on the private desktop
+@@ -9,5 +9,11 @@
+     <request name="lock">
+       <description summary="lock the native session"/>
+     </request>
++    <event name="active" since="2">
++      <description summary="current session lock state">
++        Sent on bind and whenever the compositor changes the session lock state.
++      </description>
++      <arg name="locked" type="uint" summary="1 when locked, 0 when unlocked"/>
++    </event>
+   </interface>
+ </protocol>
+-- 
+2.47.3
+

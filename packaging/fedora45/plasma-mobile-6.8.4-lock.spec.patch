@@ -1,0 +1,12 @@
+--- a/plasma-mobile.spec
++++ b/plasma-mobile.spec
+@@ -18,6 +18,9 @@
+ Patch1001:      plasma-mobile-load-fedora-wallpaper.patch
+ Patch1002:      plasma-mobile-select-fedora-lookandfeel.patch
+ Patch1003:      plasma-mobile-6.8.1-mytop.patch
++Patch1004:      plasma-mobile-lock-state.patch
++Patch1005:      plasma-mobile-mytop-lock-request.patch
++Patch1006:      plasma-mobile-mytop-lock-state.patch
+ 
+ # Remove the 'bugfix' digit from the version for some runtime requirements
+ %global plasma_version %(echo %{version} | cut -d. -f1-3)
