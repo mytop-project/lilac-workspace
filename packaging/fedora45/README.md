@@ -1,5 +1,29 @@
 # Fedora 45 Plasma Mobile packaging
 
+
+## Lilac 6.8.4 candidate
+
+Stage Fedora 45 Plasma Mobile 6.8.4-1 with the spec, Fedora wallpaper
+and look-and-feel patches, and the upstream archive and signature
+from the same Fedora source revision. The source manifest records
+SHA-512 `c533492e57e12b087e5f295cd079d0163a36580335ab8c2799b9714926de90a217b7c2abbefcda2c0e8b547c29764f1bceb19099d33a6a7a29a81b8ef6c5bfd8`
+for `plasma-mobile-6.8.4.tar.xz`.
+
+Apply [the 6.8.4 spec delta](plasma-mobile-6.8.4.spec.patch) with
+`patch --fuzz=0 -p1` and stage [the downstream source patch](plasma-mobile-6.8.1-mytop.patch)
+under the filename the spec references. For the lock integration,
+apply [the lock spec delta](plasma-mobile-6.8.4-lock.spec.patch) after
+the base spec delta and stage its three named source patches.
+
+The RPM installs the separate **Lilac (Preview)** entry, which calls
+`/usr/bin/mytop-session --native-lilac`. Use it with the matching 6.8.4
+Workspace preview and the Lavender session packages. Lilac names the
+Linux mobile interface. Both spec deltas applied with zero fuzz and
+the resulting spec installs and owns the Lilac entry. RPM build and
+greeter verification remain pending.
+
+## Earlier 6.8.1 packaging
+
 This patch set uses the Fedora 45
 [Plasma Mobile 6.8.1-1 source RPM](https://kojipkgs.fedoraproject.org/packages/plasma-mobile/6.8.1/1.fc45/src/plasma-mobile-6.8.1-1.fc45.src.rpm).
 Its SHA-256 is
