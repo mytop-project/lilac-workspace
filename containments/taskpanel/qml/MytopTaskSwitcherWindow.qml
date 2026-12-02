@@ -79,15 +79,16 @@ Window {
             Keys.onEnterPressed: currentItem?.activateWindow()
             Controls.ScrollBar.vertical: Controls.ScrollBar {}
 
-            delegate: Controls.ItemDelegate {
+            delegate: RowLayout {
+                id: taskRow
+
                 required property int index
                 required property var model
+                readonly property string windowTitle: model.display || model.AppName || i18n("Untitled window")
 
                 width: ListView.view.width
                 visible: model.IsWindow
                 height: visible ? implicitHeight : 0
-                text: model.display || model.AppName || i18n("Untitled window")
-                highlighted: model.IsActive || ListView.isCurrentItem
 
                 function activateWindow() {
                     if (model.IsWindow) {
@@ -96,7 +97,36 @@ Window {
                     }
                 }
 
-                onClicked: activateWindow()
+                Controls.ItemDelegate {
+                    Layout.fillWidth: true
+                    text: taskRow.windowTitle
+                    highlighted: taskRow.model.IsActive || taskRow.ListView.isCurrentItem
+                    onClicked: taskRow.activateWindow()
+
+                    contentItem: RowLayout {
+                        Kirigami.Icon {
+                            source: taskRow.model.decoration || "application-x-executable"
+                            implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                            implicitHeight: implicitWidth
+                        }
+
+                        Controls.Label {
+                            Layout.fillWidth: true
+                            text: taskRow.windowTitle
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+
+                Controls.ToolButton {
+                    Layout.minimumWidth: Kirigami.Units.gridUnit * 3
+                    Layout.fillHeight: true
+                    visible: taskRow.model.IsClosable
+                    icon.name: "window-close"
+                    Accessible.name: i18n("Close %1", taskRow.windowTitle)
+                    onClicked: tasks.requestClose(tasks.makeModelIndex(taskRow.index))
+                }
             }
         }
     }
