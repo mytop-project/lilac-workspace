@@ -6,6 +6,8 @@
 
 #include "powermenuutil.h"
 
+#include <QCoreApplication>
+#include <QVariant>
 #include <sessionmanagement.h>
 
 PowerMenuUtil::PowerMenuUtil(QObject *parent)
@@ -13,8 +15,18 @@ PowerMenuUtil::PowerMenuUtil(QObject *parent)
 {
 }
 
-void PowerMenuUtil::openShutdownScreen()
+bool PowerMenuUtil::sessionLogout() const
+{
+    const auto *app = QCoreApplication::instance();
+    return app && app->property("_mytop_session_logout").value<QObject *>();
+}
+
+void PowerMenuUtil::openPowerMenu()
 {
     SessionManagement sessionManagement;
-    sessionManagement.requestShutdown();
+    if (sessionLogout()) {
+        sessionManagement.requestLogout(SessionManagement::ConfirmationMode::ForcePrompt);
+    } else {
+        sessionManagement.requestShutdown();
+    }
 }

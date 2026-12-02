@@ -8,13 +8,14 @@ import org.kde.plasma.quicksetting.powermenu as PowerMenu
 import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
-    text: i18n("Shut Down")
-    icon: "system-shutdown-symbolic"
-    status: i18n("Open power menu")
+    readonly property bool sessionLogout: PowerMenu.PowerMenuUtil.sessionLogout
+    text: sessionLogout ? i18n("Log Out") : i18n("Shut Down")
+    icon: sessionLogout ? "system-log-out-symbolic" : "system-shutdown-symbolic"
+    status: sessionLogout ? i18n("End the Mytop desktop session") : i18n("Open power menu")
     enabled: false
 
     function toggle() {
-        PowerMenu.PowerMenuUtil.openShutdownScreen();
+        PowerMenu.PowerMenuUtil.openPowerMenu();
     }
 }
 
