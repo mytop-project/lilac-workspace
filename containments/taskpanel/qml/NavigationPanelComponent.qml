@@ -61,6 +61,7 @@ MobileShell.NavigationPanel {
 
         virtualDesktop: virtualDesktopInfo.currentDesktop
         activity: activityInfo.currentActivity
+        screenGeometry: Plasmoid.containment.screenGeometry
 
         groupMode: TaskManager.TasksModel.GroupDisabled
     }
