@@ -17,7 +17,7 @@
  
  # Remove the 'bugfix' digit from the version for some runtime requirements
  %global plasma_version %(echo %{version} | cut -d. -f1-3)
-@@ -135,9 +135,20 @@
+@@ -135,9 +135,28 @@
  
  %install
  %cmake_install
@@ -27,10 +27,18 @@
 +Comment=Preview the Lilac Linux mobile interface on Carabiner
 +Exec=%{_bindir}/mytop-session --native-lilac
 +TryExec=%{_bindir}/mytop-session
-+Icon=mytop-preview
++Icon=mytop-lilac-preview
 +Type=Application
 +DesktopNames=Mytop-Plasma;Mytop;KDE;
 +LILAC_ENTRY
++install -d %{buildroot}%{_kf6_datadir}/icons/hicolor/scalable/apps
++cat > %{buildroot}%{_kf6_datadir}/icons/hicolor/scalable/apps/mytop-lilac-preview.svg <<'LILAC_ICON'
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
++  <title>Lilac preview</title>
++  <rect x="3" y="3" width="58" height="58" rx="14" fill="#282828"/>
++  <path d="M24 14h16a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5zm3 28h10" fill="none" stroke="#F5F5F5" stroke-width="4" stroke-linecap="round"/>
++</svg>
++LILAC_ICON
  %find_lang plasma_applet_org.kde.phone.homescreen --all-name
  
  %check
@@ -38,11 +46,12 @@
  appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.plasma.mobileshell.metainfo.xml
  desktop-file-validate %{buildroot}/%{_datadir}/applications/kcm_{mobile_info,mobile_time,mobileshell,navigation,waydroidintegration}.desktop
  
-@@ -152,6 +163,7 @@
+@@ -152,6 +171,8 @@
  %{_kf6_bindir}/plasma-mobile-initial-start
  %{_kf6_datadir}/plasma/quicksettings
  %{_kf6_datadir}/wayland-sessions/plasma-mobile.desktop
 +%{_kf6_datadir}/wayland-sessions/mytop-native-lilac.desktop
++%{_kf6_datadir}/icons/hicolor/scalable/apps/mytop-lilac-preview.svg
  %{_kf6_datadir}/plasma/shells/org.kde.plasma.mobileshell
  %{_kf6_datadir}/plasma-mobile-apn-info/apns-full-conf.xml
  %{_kf6_datadir}/plasma/look-and-feel/org.kde.breeze.mobile
