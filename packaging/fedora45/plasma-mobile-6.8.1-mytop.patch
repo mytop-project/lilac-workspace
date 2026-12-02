@@ -149,6 +149,18 @@ index 0000000..b9cfe47
 +        }
 +    }
 +}
+diff --git a/containments/taskpanel/qml/NavigationPanelComponent.qml b/containments/taskpanel/qml/NavigationPanelComponent.qml
+index 216ce2a..3cd68a9 100644
+--- a/containments/taskpanel/qml/NavigationPanelComponent.qml
++++ b/containments/taskpanel/qml/NavigationPanelComponent.qml
+@@ -61,6 +61,7 @@ MobileShell.NavigationPanel {
+ 
+         virtualDesktop: virtualDesktopInfo.currentDesktop
+         activity: activityInfo.currentActivity
++        screenGeometry: Plasmoid.containment.screenGeometry
+ 
+         groupMode: TaskManager.TasksModel.GroupDisabled
+     }
 diff --git a/containments/taskpanel/qml/main.qml b/containments/taskpanel/qml/main.qml
 index 5e059a3..13a3e94 100644
 --- a/containments/taskpanel/qml/main.qml

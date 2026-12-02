@@ -21,7 +21,8 @@ for Mytop task switching and logout. The specs preserve Fedora's KWin
 package dependencies. The native Mytop session starts the Mytop compositor
 and Plasma Shell.
 
-The source patch carries commits `c3c878e`, `34092c7` and `90f626e`
+The source patch carries commits `c3c878e`, `34092c7`, `90f626e` and `95e412b`
 from the 6.6.7 port. The source patch and spec delta reapplied with zero
-fuzz and reproduced the staged 6.8.1 source tree and spec. Package builds
+fuzz and reproduced the staged 6.8.1 source tree
+`4036f4c5def97d0b6839f10eabcbac874c25a690` and spec. Package builds
 and runtime verification remain pending.
