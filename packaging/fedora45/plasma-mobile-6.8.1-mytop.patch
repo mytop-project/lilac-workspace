@@ -1,0 +1,289 @@
+diff --git a/containments/taskpanel/CMakeLists.txt b/containments/taskpanel/CMakeLists.txt
+index e2e5557..665f8ad 100644
+--- a/containments/taskpanel/CMakeLists.txt
++++ b/containments/taskpanel/CMakeLists.txt
+@@ -8,6 +8,7 @@ plasma_add_applet(org.kde.plasma.mobile.taskpanel
+         qml/main.qml
+         qml/NavigationPanelComponent.qml
+         qml/GesturePanelComponent.qml
++        qml/MytopTaskSwitcherWindow.qml
+     CPP_SOURCES
+         taskpanel.cpp
+ )
+diff --git a/containments/taskpanel/qml/MytopTaskSwitcherWindow.qml b/containments/taskpanel/qml/MytopTaskSwitcherWindow.qml
+new file mode 100644
+index 0000000..b9cfe47
+--- /dev/null
++++ b/containments/taskpanel/qml/MytopTaskSwitcherWindow.qml
+@@ -0,0 +1,133 @@
++// SPDX-FileCopyrightText: 2026 Mytop contributors
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++import QtQuick
++import QtQuick.Controls as Controls
++import QtQuick.Layouts
++import QtQuick.Window
++
++import org.kde.kirigami as Kirigami
++import org.kde.layershell as LayerShell
++import org.kde.taskmanager as TaskManager
++
++Window {
++    id: root
++
++    visible: false
++    title: i18n("Open Windows")
++    color: Kirigami.Theme.backgroundColor
++
++    LayerShell.Window.scope: "mytop-task-switcher"
++    LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight | LayerShell.Window.AnchorBottom
++    LayerShell.Window.layer: LayerShell.Window.LayerOverlay
++    LayerShell.Window.exclusionZone: -1
++    LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
++
++    onVisibleChanged: {
++        if (visible) {
++            tasksView.forceActiveFocus();
++        }
++    }
++
++    Shortcut {
++        sequence: StandardKey.Cancel
++        onActivated: root.close()
++    }
++
++    TaskManager.TasksModel {
++        id: tasks
++
++        // The compositor already scopes this model to the current workspace.
++        filterHidden: false
++        groupMode: TaskManager.TasksModel.GroupDisabled
++    }
++
++    ColumnLayout {
++        anchors.fill: parent
++        anchors.margins: Kirigami.Units.largeSpacing
++
++        RowLayout {
++            Layout.fillWidth: true
++
++            Kirigami.Heading {
++                Layout.fillWidth: true
++                text: root.title
++                level: 2
++            }
++
++            Controls.Button {
++                text: i18n("Dismiss")
++                onClicked: root.close()
++            }
++        }
++
++        Controls.Label {
++            Layout.alignment: Qt.AlignCenter
++            visible: tasks.count === 0
++            text: i18n("No open windows")
++        }
++
++        ListView {
++            id: tasksView
++
++            Layout.fillWidth: true
++            Layout.fillHeight: true
++            clip: true
++            model: tasks
++            keyNavigationEnabled: true
++            Keys.onReturnPressed: currentItem?.activateWindow()
++            Keys.onEnterPressed: currentItem?.activateWindow()
++            Controls.ScrollBar.vertical: Controls.ScrollBar {}
++
++            delegate: RowLayout {
++                id: taskRow
++
++                required property int index
++                required property var model
++                readonly property string windowTitle: model.display || model.AppName || i18n("Untitled window")
++
++                width: ListView.view.width
++                visible: model.IsWindow
++                height: visible ? implicitHeight : 0
++
++                function activateWindow() {
++                    if (model.IsWindow) {
++                        tasks.requestActivate(tasks.makeModelIndex(index));
++                        root.close();
++                    }
++                }
++
++                Controls.ItemDelegate {
++                    Layout.fillWidth: true
++                    text: taskRow.windowTitle
++                    highlighted: taskRow.model.IsActive || taskRow.ListView.isCurrentItem
++                    onClicked: taskRow.activateWindow()
++
++                    contentItem: RowLayout {
++                        Kirigami.Icon {
++                            source: taskRow.model.decoration || "application-x-executable"
++                            implicitWidth: Kirigami.Units.iconSizes.smallMedium
++                            implicitHeight: implicitWidth
++                        }
++
++                        Controls.Label {
++                            Layout.fillWidth: true
++                            text: taskRow.windowTitle
++                            textFormat: Text.PlainText
++                            elide: Text.ElideRight
++                        }
++                    }
++                }
++
++                Controls.ToolButton {
++                    Layout.minimumWidth: Kirigami.Units.gridUnit * 3
++                    Layout.fillHeight: true
++                    visible: taskRow.model.IsClosable
++                    icon.name: "window-close"
++                    Accessible.name: i18n("Close %1", taskRow.windowTitle)
++                    onClicked: tasks.requestClose(tasks.makeModelIndex(taskRow.index))
++                }
++            }
++        }
++    }
++}
+diff --git a/containments/taskpanel/qml/main.qml b/containments/taskpanel/qml/main.qml
+index 5e059a3..13a3e94 100644
+--- a/containments/taskpanel/qml/main.qml
++++ b/containments/taskpanel/qml/main.qml
+@@ -26,6 +26,26 @@ ContainmentItem {
+     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+     Plasmoid.status: PlasmaCore.Types.PassiveStatus // ensure that the panel never takes focus away from the running app
+ 
++    Connections {
++        target: Plasmoid
++
++        function onMytopTaskSwitcherRequested() {
++            mytopTaskSwitcher.active = true;
++            const overlay = mytopTaskSwitcher.item;
++            if (overlay) {
++                overlay.visible = !overlay.visible;
++            }
++        }
++    }
++
++    Loader {
++        id: mytopTaskSwitcher
++        active: false
++        sourceComponent: MytopTaskSwitcherWindow {
++            screen: root.Window.window?.screen ?? null
++        }
++    }
++
+     // filled in by the shell (Panel.qml) with the plasma-workspace PanelView
+     property var panel: null
+     onPanelChanged: {
+diff --git a/containments/taskpanel/taskpanel.cpp b/containments/taskpanel/taskpanel.cpp
+index 385a4e3..b4612fb 100644
+--- a/containments/taskpanel/taskpanel.cpp
++++ b/containments/taskpanel/taskpanel.cpp
+@@ -22,8 +22,13 @@ TaskPanel::TaskPanel(QObject *parent, const KPluginMetaData &data, const QVarian
+ 
+ }
+ 
+-void TaskPanel::triggerTaskSwitcher() const
++void TaskPanel::triggerTaskSwitcher()
+ {
++    if (qEnvironmentVariableIntValue("MYTOP_PLASMA_WLR_TASKS") == 1) {
++        Q_EMIT mytopTaskSwitcherRequested();
++        return;
++    }
++
+     QDBusMessage message = QDBusMessage::createMethodCall("org.kde.kglobalaccel", "/component/kwin", "org.kde.kglobalaccel.Component", "invokeShortcut");
+     message.setArguments({QStringLiteral("Mobile Task Switcher")});
+ 
+diff --git a/containments/taskpanel/taskpanel.h b/containments/taskpanel/taskpanel.h
+index 6bf4552..57fbd76 100644
+--- a/containments/taskpanel/taskpanel.h
++++ b/containments/taskpanel/taskpanel.h
+@@ -14,5 +14,8 @@ class TaskPanel : public Plasma::Containment
+ 
+ public:
+     TaskPanel(QObject *parent, const KPluginMetaData &data, const QVariantList &args);
+-    Q_INVOKABLE void triggerTaskSwitcher() const;
++    Q_INVOKABLE void triggerTaskSwitcher();
++
++Q_SIGNALS:
++    void mytopTaskSwitcherRequested();
+ };
+diff --git a/quicksettings/powermenu/package/contents/ui/main.qml b/quicksettings/powermenu/package/contents/ui/main.qml
+index 74a7da9..baa619f 100644
+--- a/quicksettings/powermenu/package/contents/ui/main.qml
++++ b/quicksettings/powermenu/package/contents/ui/main.qml
+@@ -8,13 +8,14 @@ import org.kde.plasma.quicksetting.powermenu as PowerMenu
+ import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+ 
+ QS.QuickSetting {
+-    text: i18n("Shut Down")
+-    icon: "system-shutdown-symbolic"
+-    status: i18n("Open power menu")
++    readonly property bool sessionLogout: PowerMenu.PowerMenuUtil.sessionLogout
++    text: sessionLogout ? i18n("Log Out") : i18n("Shut Down")
++    icon: sessionLogout ? "system-log-out-symbolic" : "system-shutdown-symbolic"
++    status: sessionLogout ? i18n("End the Mytop desktop session") : i18n("Open power menu")
+     enabled: false
+ 
+     function toggle() {
+-        PowerMenu.PowerMenuUtil.openShutdownScreen();
++        PowerMenu.PowerMenuUtil.openPowerMenu();
+     }
+ }
+ 
+diff --git a/quicksettings/powermenu/powermenuutil.cpp b/quicksettings/powermenu/powermenuutil.cpp
+index 43450a0..56544f0 100644
+--- a/quicksettings/powermenu/powermenuutil.cpp
++++ b/quicksettings/powermenu/powermenuutil.cpp
+@@ -6,6 +6,8 @@
+ 
+ #include "powermenuutil.h"
+ 
++#include <QCoreApplication>
++#include <QVariant>
+ #include <sessionmanagement.h>
+ 
+ PowerMenuUtil::PowerMenuUtil(QObject *parent)
+@@ -13,8 +15,18 @@ PowerMenuUtil::PowerMenuUtil(QObject *parent)
+ {
+ }
+ 
+-void PowerMenuUtil::openShutdownScreen()
++bool PowerMenuUtil::sessionLogout() const
++{
++    const auto *app = QCoreApplication::instance();
++    return app && app->property("_mytop_session_logout").value<QObject *>();
++}
++
++void PowerMenuUtil::openPowerMenu()
+ {
+     SessionManagement sessionManagement;
+-    sessionManagement.requestShutdown();
++    if (sessionLogout()) {
++        sessionManagement.requestLogout(SessionManagement::ConfirmationMode::ForcePrompt);
++    } else {
++        sessionManagement.requestShutdown();
++    }
+ }
+diff --git a/quicksettings/powermenu/powermenuutil.h b/quicksettings/powermenu/powermenuutil.h
+index fc5fa13..f945e10 100644
+--- a/quicksettings/powermenu/powermenuutil.h
++++ b/quicksettings/powermenu/powermenuutil.h
+@@ -14,9 +14,11 @@ class PowerMenuUtil : public QObject
+     Q_OBJECT
+     QML_ELEMENT
+     QML_SINGLETON
++    Q_PROPERTY(bool sessionLogout READ sessionLogout CONSTANT)
+ 
+ public:
+     PowerMenuUtil(QObject *parent = nullptr);
+ 
+-    Q_INVOKABLE void openShutdownScreen();
++    bool sessionLogout() const;
++    Q_INVOKABLE void openPowerMenu();
+ };
