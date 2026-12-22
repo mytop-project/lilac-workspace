@@ -1,0 +1,33 @@
+name: Alpine edge apk
+# Lilac shell (tracker #1012): builds onii-lilac-shell for Alpine edge (Nura edge, OnePlus 6T) in CI only.
+on:
+  push:
+    branches: [develop, unstable]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  versions:
+    name: Alpine edge versions (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-24.04}
+          - {arch: aarch64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Record the Plasma, Frameworks and Qt versions Alpine edge ships
+        run: |
+          docker run --rm alpine:edge sh -c '
+            set -e
+            apk update >/dev/null
+            for p in plasma-mobile plasma-workspace plasma-desktop kwin libplasma plasma-activities kirigami kirigami-addons \
+                     kf6-kconfig kf6-kcoreaddons kf6-kio extra-cmake-modules qt6-qtbase qt6-qtdeclarative qt6-qtwayland \
+                     plasma-nano kdeconnect; do
+              printf "%-22s %s\n" "$p" "$(apk policy "$p" 2>/dev/null | sed -n "2s/^ *//; 2s/:$//p")"
+            done' | tee versions.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpine-edge-versions-${{ matrix.arch }}
+          path: versions.txt
