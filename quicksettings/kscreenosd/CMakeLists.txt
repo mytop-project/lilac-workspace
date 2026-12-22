@@ -22,6 +22,6 @@ file(COPY qmldir DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/org/kde/plasma/qu
 install(TARGETS kscreenosdplugin DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/quicksetting/kscreenosd)
 install(FILES qmldir ${qml_SRC} DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/quicksetting/kscreenosd)
 
-plasma_install_package(package org.kde.plasma.quicksetting.kscreenosd quicksettings)
+plasma_install_package(package com.oniimediaworks.lilac.quicksetting.kscreenosd quicksettings)
 
 

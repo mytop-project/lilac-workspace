@@ -4,7 +4,7 @@
 
 import QtQuick
 import org.kde.kwin as KWinComponents
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 Loader {
     id: root

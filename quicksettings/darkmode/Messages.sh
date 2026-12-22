@@ -3,4 +3,4 @@
 # SPDX-FileCopyrightText: 2026 Florian RICHER <florian.richer@protonmail.com>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-$XGETTEXT `find . -name \*.js -o -name \*.qml -o -name \*.cpp` -o $podir/plasma_org.kde.plasma.quicksetting.darkmode.pot
+$XGETTEXT `find . -name \*.js -o -name \*.qml -o -name \*.cpp` -o $podir/plasma_com.oniimediaworks.lilac.quicksetting.darkmode.pot

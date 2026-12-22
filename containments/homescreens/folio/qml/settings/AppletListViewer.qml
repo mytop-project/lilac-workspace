@@ -11,10 +11,10 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 import org.kde.plasma.extras 2.0 as PlasmaExtras
 import org.kde.plasma.private.shell 2.0
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import org.kde.kirigamiaddons.formcard 1.0 as FormCard
 import org.kde.plasma.components 3.0 as PC3
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 import '../delegate'
 import '../private'

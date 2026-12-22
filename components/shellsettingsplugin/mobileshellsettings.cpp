@@ -229,9 +229,9 @@ void MobileShellSettings::setConvergenceModeEnabled(bool enabled)
     m_config->sync();
 
     // update environment settings
-    auto *job = new KIO::CommandLauncherJob(QStringLiteral("plasma-mobile-envmanager --apply-settings"), {});
+    auto *job = new KIO::CommandLauncherJob(QStringLiteral("lilac-envmanager --apply-settings"), {});
     job->setUiDelegate(new KNotificationJobUiDelegate(KJobUiDelegate::AutoErrorHandlingEnabled));
-    job->setDesktopName(QStringLiteral("org.kde.plasma-mobile-envmanager"));
+    job->setDesktopName(QStringLiteral("org.kde.lilac-envmanager"));
     job->start();
 }
 
@@ -266,13 +266,13 @@ void MobileShellSettings::updateNavigationBarsInPlasma()
             let allPanels = panels();
             let foundPanel = false;
             for (var i = 0; i < allPanels.length; i++) {
-                if (allPanels[i].type === "org.kde.plasma.mobile.taskpanel") {
+                if (allPanels[i].type === "com.oniimediaworks.lilac.taskpanel") {
                     foundPanel = true;
                 }
             }
 
             if (!foundPanel) {
-                loadTemplate("org.kde.plasma.mobile.defaultNavigationPanel");
+                loadTemplate("com.oniimediaworks.lilac.defaultNavigationPanel");
             }
         )";
 
@@ -281,7 +281,7 @@ void MobileShellSettings::updateNavigationBarsInPlasma()
         QString deleteNavigationPanelScript = R"(
             let allPanels = panels();
             for (var i = 0; i < allPanels.length; i++) {
-                if (allPanels[i].type === "org.kde.plasma.mobile.taskpanel") {
+                if (allPanels[i].type === "com.oniimediaworks.lilac.taskpanel") {
                     allPanels[i].remove();
                 }
             }

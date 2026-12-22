@@ -6,7 +6,7 @@
  */
 
 import QtQuick
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 pragma Singleton
 

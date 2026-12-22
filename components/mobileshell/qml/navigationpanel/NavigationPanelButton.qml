@@ -13,7 +13,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.kquickcontrolsaddons 2.0
 
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 Controls.AbstractButton {
     id: button

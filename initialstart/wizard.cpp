@@ -11,12 +11,12 @@
 #include <QQmlComponent>
 
 // TODO read distro provided config file
-const QList<QString> WIZARD_MODULE_ORDER = {QStringLiteral("org.kde.plasma.mobileinitialstart.prepare"),
-                                            QStringLiteral("org.kde.plasma.mobileinitialstart.time"),
-                                            QStringLiteral("org.kde.plasma.mobileinitialstart.wifi"),
-                                            QStringLiteral("org.kde.plasma.mobileinitialstart.cellular"),
-                                            QStringLiteral("org.kde.plasma.mobileinitialstart.systemnavigation"),
-                                            QStringLiteral("org.kde.plasma.mobileinitialstart.finished")};
+const QList<QString> WIZARD_MODULE_ORDER = {QStringLiteral("com.oniimediaworks.lilac.initialstart.prepare"),
+                                            QStringLiteral("com.oniimediaworks.lilac.initialstart.time"),
+                                            QStringLiteral("com.oniimediaworks.lilac.initialstart.wifi"),
+                                            QStringLiteral("com.oniimediaworks.lilac.initialstart.cellular"),
+                                            QStringLiteral("com.oniimediaworks.lilac.initialstart.systemnavigation"),
+                                            QStringLiteral("com.oniimediaworks.lilac.initialstart.finished")};
 
 Wizard::Wizard(QObject *parent, QQmlEngine *engine)
     : QObject{parent}

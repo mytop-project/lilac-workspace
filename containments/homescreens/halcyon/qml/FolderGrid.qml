@@ -11,8 +11,8 @@ import org.kde.plasma.components 3.0 as PC3
 import org.kde.draganddrop as DragDrop
 
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.mobileshell as MobileShell
-import plasma.applet.org.kde.plasma.mobile.homescreen.halcyon as Halcyon
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import plasma.applet.com.oniimediaworks.lilac.homescreen.halcyon as Halcyon
 
 MobileShell.GridView {
     id: root

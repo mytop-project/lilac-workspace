@@ -25,7 +25,7 @@ file(COPY qmldir DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/org/kde/plasma/mo
 install(TARGETS wifiplugin DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/mobileinitialstart/wifi)
 install(FILES qmldir ${qml_SRC} DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/mobileinitialstart/wifi)
 
-plasma_install_package(package org.kde.plasma.mobileinitialstart.wifi mobileinitialstart)
+plasma_install_package(package com.oniimediaworks.lilac.initialstart.wifi mobileinitialstart)
 
 
 

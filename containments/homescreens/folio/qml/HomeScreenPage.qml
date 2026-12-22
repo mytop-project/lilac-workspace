@@ -7,9 +7,9 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 import org.kde.plasma.components 3.0 as PC3
-import org.kde.plasma.private.mobileshell.state as MobileShellState
-import org.kde.plasma.private.mobileshell as MobileShell
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import org.kde.kirigami as Kirigami
 
 import "./delegate"

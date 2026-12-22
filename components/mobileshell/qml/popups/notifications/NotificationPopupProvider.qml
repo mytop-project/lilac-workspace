@@ -7,12 +7,12 @@
 import QtQuick
 import QtQuick.Layouts
 
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 import org.kde.notificationmanager as NotificationManager
 import org.kde.plasma.clock
 
-import org.kde.taskmanager 0.1 as TaskManager
+import com.oniimediaworks.rainbow.taskmanager 0.1 as TaskManager
 
 /**
  * This sets up and manages the notification popup settings

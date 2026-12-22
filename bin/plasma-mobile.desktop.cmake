@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 [Desktop Entry]
-Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/plasma-dbus-run-session-if-needed ${CMAKE_INSTALL_FULL_BINDIR}/startplasmamobile
-TryExec=${CMAKE_INSTALL_FULL_BINDIR}/startplasmamobile
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/plasma-dbus-run-session-if-needed ${CMAKE_INSTALL_FULL_BINDIR}/startlilac
+TryExec=${CMAKE_INSTALL_FULL_BINDIR}/startlilac
 Type=Application
 DesktopNames=KDE
 Name=Plasma Mobile

@@ -10,7 +10,7 @@
 
 void TimePlugin::registerTypes(const char *uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.mobileinitialstart.time"));
+    Q_ASSERT(QLatin1String(uri) == QLatin1String("com.oniimediaworks.lilac.initialstart.time"));
 
     qmlRegisterSingletonType<TimeUtil>(uri, 1, 0, "TimeUtil", [](QQmlEngine *, QJSEngine *) {
         return new TimeUtil;

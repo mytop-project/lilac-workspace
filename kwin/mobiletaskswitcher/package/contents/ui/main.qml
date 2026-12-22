@@ -5,9 +5,9 @@ import QtQuick
 
 import org.kde.kwin
 
-import org.kde.plasma.private.mobileshell.taskswitcherplugin as TaskSwitcherPlugin
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
-import org.kde.plasma.private.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell.taskswitcherplugin as TaskSwitcherPlugin
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
 
 SceneEffect {
     id: root

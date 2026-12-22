@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2021 Nicolas Fella <nicolas.fella@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-plasma_add_applet(org.kde.plasma.mobile.taskpanel
+plasma_add_applet(com.oniimediaworks.lilac.taskpanel
     QML_SOURCES
         qml/main.qml
         qml/NavigationPanelComponent.qml
@@ -13,7 +13,7 @@ plasma_add_applet(org.kde.plasma.mobile.taskpanel
         taskpanel.cpp
 )
 
-target_link_libraries(org.kde.plasma.mobile.taskpanel PRIVATE
+target_link_libraries(com.oniimediaworks.lilac.taskpanel PRIVATE
                       Qt::Gui
                       Qt::DBus
                       Qt::Qml

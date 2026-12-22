@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import QtQuick.Effects
 
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 
 AbstractDelegate {
     id: root

@@ -52,8 +52,8 @@ void FlashlightUtil::toggleTorch()
         {u"brightness"_s, brightness},
     };
 
-    KAuth::Action writeAction(u"org.kde.plasma.mobileshell.flashlighthelper.setbrightness"_s);
-    writeAction.setHelperId(u"org.kde.plasma.mobileshell.flashlighthelper"_s);
+    KAuth::Action writeAction(u"com.oniimediaworks.lilac.flashlighthelper.setbrightness"_s);
+    writeAction.setHelperId(u"com.oniimediaworks.lilac.flashlighthelper"_s);
     writeAction.setArguments(args);
 
     KAuth::ExecuteJob *job = writeAction.execute();

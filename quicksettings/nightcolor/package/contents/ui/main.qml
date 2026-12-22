@@ -6,8 +6,8 @@
  *   SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
-import org.kde.plasma.quicksetting.nightcolor as NightColor
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.lilac.quicksetting.nightcolor as NightColor
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     text: i18n("Night Color")

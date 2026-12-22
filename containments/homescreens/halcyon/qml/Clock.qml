@@ -8,7 +8,7 @@ import QtQuick.Controls
 import org.kde.plasma.clock
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 ColumnLayout {
     id: root

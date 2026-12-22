@@ -7,8 +7,8 @@
 import QtQuick
 import QtQuick.Layouts
 
-import org.kde.plasma.private.mobileshell.rotationplugin as RotationPlugin
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.rotationplugin as RotationPlugin
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 ActionButton {
     id: root

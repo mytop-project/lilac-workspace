@@ -10,7 +10,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 import org.kde.kirigami as Kirigami
 
 Item {

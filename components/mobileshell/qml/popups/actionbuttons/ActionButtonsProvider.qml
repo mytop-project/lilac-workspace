@@ -7,8 +7,8 @@
 import QtQuick
 import QtQuick.Layouts
 
-import org.kde.plasma.private.mobileshell.state as MobileShellState
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 /**
  * This sets up the popup action buttons.

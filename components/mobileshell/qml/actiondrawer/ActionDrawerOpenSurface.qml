@@ -6,8 +6,8 @@
 
 import QtQuick 2.15
 
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 /**
  * Component that triggers the opening and closing of an ActionDrawer when dragged on with touch or mouse.

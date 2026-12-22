@@ -7,7 +7,7 @@
 
 import QtQuick
 import QtQuick.Controls as QQC2
-import org.kde.plasma.private.mobileshell.wallpaperimageplugin as WallpaperImagePlugin
+import com.oniimediaworks.rainbow.mobileshell.wallpaperimageplugin as WallpaperImagePlugin
 
 QQC2.StackView {
     id: root

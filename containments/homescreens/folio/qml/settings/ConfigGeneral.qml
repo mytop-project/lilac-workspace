@@ -10,7 +10,7 @@ import QtQuick.Controls as QQC2
 import org.kde.kcmutils
 import org.kde.kirigami as Kirigami
 
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import org.kde.kirigamiaddons.formcard as FormCard
 import org.kde.plasma.plasmoid
 

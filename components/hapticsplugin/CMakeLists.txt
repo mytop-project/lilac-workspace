@@ -5,7 +5,7 @@ set_source_files_properties(dbus/org.sigxcpu.Feedback.Haptic.xml PROPERTIES INCL
 qt_add_dbus_interfaces(dbusinterface_SRCS
     dbus/org.sigxcpu.Feedback.Haptic.xml)
 
-ecm_add_qml_module(hapticsplugin URI org.kde.plasma.private.mobileshell.hapticsplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(hapticsplugin URI com.oniimediaworks.rainbow.mobileshell.hapticsplugin GENERATE_PLUGIN_SOURCE)
 target_sources(hapticsplugin PRIVATE
     vibrationevent.h
     vibrationmanager.cpp

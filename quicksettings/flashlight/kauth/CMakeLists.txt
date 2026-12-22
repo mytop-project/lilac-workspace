@@ -15,13 +15,13 @@ install(TARGETS flashlighthelper DESTINATION ${KAUTH_HELPER_INSTALL_DIR})
 
 find_package(KF6Auth NO_MODULE)
 
-kauth_install_helper_files(flashlighthelper org.kde.plasma.mobileshell.flashlighthelper root)
-kauth_install_actions(org.kde.plasma.mobileshell.flashlighthelper flashlighthelper.actions)
+kauth_install_helper_files(flashlighthelper com.oniimediaworks.lilac.flashlighthelper root)
+kauth_install_actions(com.oniimediaworks.lilac.flashlighthelper flashlighthelper.actions)
 
 ecm_qt_declare_logging_category(flashlighthelper
     HEADER flashlighthelper_debug.h
     IDENTIFIER FLASHLIGHTHELPER
-    CATEGORY_NAME org.kde.plasma.mobileshell.flashlighthelper
+    CATEGORY_NAME com.oniimediaworks.lilac.flashlighthelper
     DESCRIPTION "Helper for Flashlight for some actions need root access"
     EXPORT PLASMA_MOBILE
 )

@@ -1,13 +1,13 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-set(kded_plasma_mobile_start_SRCS
+set(kded_lilac_start_SRCS
     start.cpp
 )
 
-kcoreaddons_add_plugin(kded_plasma_mobile_start SOURCES ${kded_plasma_mobile_start_SRCS} INSTALL_NAMESPACE "kf6/kded")
+kcoreaddons_add_plugin(kded_lilac_start SOURCES ${kded_lilac_start_SRCS} INSTALL_NAMESPACE "kf6/kded")
 
-target_link_libraries(kded_plasma_mobile_start PRIVATE
+target_link_libraries(kded_lilac_start PRIVATE
     Qt::Core
     KF6::DBusAddons
     KF6::KIOGui

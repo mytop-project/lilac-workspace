@@ -3,8 +3,8 @@
 
 import QtQuick 2.15
 
-import org.kde.plasma.quicksetting.screenrotation 1.0
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.lilac.quicksetting.screenrotation 1.0
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     text: i18n("Auto-rotate")

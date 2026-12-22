@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 [Desktop]
-Containment=org.kde.plasma.mobile.homescreen.folio
+Containment=com.oniimediaworks.lilac.homescreen.folio
 ToolBox=org.kde.plasma.nano.desktoptoolbox
 
 [Desktop][ContainmentActions]

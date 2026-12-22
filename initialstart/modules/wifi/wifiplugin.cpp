@@ -10,7 +10,7 @@
 
 void WiFiPlugin::registerTypes(const char *uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.mobileinitialstart.wifi"));
+    Q_ASSERT(QLatin1String(uri) == QLatin1String("com.oniimediaworks.lilac.initialstart.wifi"));
 
     qmlRegisterSingletonType<WiFiUtil>(uri, 1, 0, "WiFiUtil", [](QQmlEngine *, QJSEngine *) {
         return new WiFiUtil;

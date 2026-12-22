@@ -4,8 +4,8 @@
 import QtQuick
 
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
-import org.kde.plasma.private.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
 
 // NOTE: This is a singleton in the mobileshell library, so we need to be careful to
 // make this load as fast as possible (since it may be loaded in other processes ex. lockscreen).

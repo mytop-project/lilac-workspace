@@ -20,8 +20,8 @@ QtObject {
         // -> only import it if we actually run the function
         const component = Qt.createQmlObject(`
             import QtQuick
-            import org.kde.plasma.private.mobileshell as MobileShell
-            import org.kde.plasma.private.mobileshell.windowplugin as WindowPlugin
+            import com.oniimediaworks.rainbow.mobileshell as MobileShell
+            import com.oniimediaworks.rainbow.mobileshell.windowplugin as WindowPlugin
 
             QtObject {
                 Component.onCompleted: {

@@ -3,8 +3,8 @@
 
 import QtQuick
 
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     text: i18n("Auto Hide Panels")

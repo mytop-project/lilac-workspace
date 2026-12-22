@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 ecm_add_qml_module(mobiletaskswitcherplugin
-    URI org.kde.plasma.private.mobileshell.taskswitcherplugin
+    URI com.oniimediaworks.rainbow.mobileshell.taskswitcherplugin
     GENERATE_PLUGIN_SOURCE
     DEPENDENCIES QtCore
 )

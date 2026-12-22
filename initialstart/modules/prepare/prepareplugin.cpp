@@ -10,7 +10,7 @@
 
 void PreparePlugin::registerTypes(const char *uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.mobileinitialstart.prepare"));
+    Q_ASSERT(QLatin1String(uri) == QLatin1String("com.oniimediaworks.lilac.initialstart.prepare"));
 
     qmlRegisterSingletonType<PrepareUtil>(uri, 1, 0, "PrepareUtil", [](QQmlEngine *, QJSEngine *) {
         return new PrepareUtil;

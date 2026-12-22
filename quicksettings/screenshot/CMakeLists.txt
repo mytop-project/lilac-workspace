@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2022 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_org.kde.plasma.quicksetting.screenshot\")
+add_definitions(-DTRANSLATION_DOMAIN=\"plasma_com.oniimediaworks.lilac.quicksetting.screenshot\")
 
 qt_add_dbus_interfaces(DBUS_SRCS dbus/org.kde.KWin.ScreenShot2.xml)
 
@@ -32,5 +32,5 @@ install(TARGETS screenshotplugin DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasm
 install(FILES qmldir ${qml_SRC} DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/quicksetting/screenshot)
 install(FILES plasma_mobile_quicksetting_screenshot.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
 
-plasma_install_package(package org.kde.plasma.quicksetting.screenshot quicksettings)
+plasma_install_package(package com.oniimediaworks.lilac.quicksetting.screenshot quicksettings)
 

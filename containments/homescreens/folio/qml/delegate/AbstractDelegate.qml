@@ -11,9 +11,9 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.kquickcontrolsaddons 2.0
 
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
-import org.kde.plasma.private.mobileshell as MobileShell
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 Folio.DelegateTouchArea {
     id: root

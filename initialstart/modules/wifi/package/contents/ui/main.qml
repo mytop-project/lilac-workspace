@@ -9,9 +9,9 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard 1.0 as FormCard
 import org.kde.plasma.networkmanagement as PlasmaNM
-import org.kde.plasma.mobileinitialstart.wifi 1.0 as WiFi
+import com.oniimediaworks.lilac.initialstart.wifi 1.0 as WiFi
 
-import org.kde.plasma.mobileinitialstart.initialstart
+import com.oniimediaworks.lilac.initialstart.initialstart
 
 InitialStartModule {
     name: i18n("Network")

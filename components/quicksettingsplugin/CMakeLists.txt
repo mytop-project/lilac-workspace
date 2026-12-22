@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-ecm_add_qml_module(quicksettingsplugin URI org.kde.plasma.private.mobileshell.quicksettingsplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(quicksettingsplugin URI com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin GENERATE_PLUGIN_SOURCE)
 target_sources(quicksettingsplugin PRIVATE
     paginatemodel.cpp
     quicksetting.cpp

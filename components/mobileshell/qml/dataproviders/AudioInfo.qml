@@ -6,7 +6,7 @@ pragma Singleton
 import QtQuick
 
 import org.kde.plasma.private.volume
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 QtObject {
     id: root

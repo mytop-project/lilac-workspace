@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-set(plasma-mobile-envmanager_SRCS
+set(lilac-envmanager_SRCS
     main.cpp
     settings.cpp
     utils.cpp
@@ -9,8 +9,8 @@ set(plasma-mobile-envmanager_SRCS
     config.h
 )
 
-add_executable(plasma-mobile-envmanager ${plasma-mobile-envmanager_SRCS} ${RESOURCES})
-target_link_libraries(plasma-mobile-envmanager
+add_executable(lilac-envmanager ${lilac-envmanager_SRCS} ${RESOURCES})
+target_link_libraries(lilac-envmanager
     Qt::Qml
     Qt::Gui
     Qt::Widgets
@@ -23,6 +23,6 @@ target_link_libraries(plasma-mobile-envmanager
     KF6::Package
 )
 
-target_include_directories(plasma-mobile-envmanager PRIVATE ${CMAKE_BINARY_DIR})
-install(TARGETS plasma-mobile-envmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+target_include_directories(lilac-envmanager PRIVATE ${CMAKE_BINARY_DIR})
+install(TARGETS lilac-envmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 

@@ -19,7 +19,7 @@ using namespace Qt::Literals::StringLiterals;
 const QString CONFIG_FILE = u"plasmamobilerc"_s;
 const QString SAVED_CONFIG_GROUP = u"SavedConfig"_s;
 
-// In bin/startplasmamobile, we add `~/.config/plasma-mobile` to XDG_CONFIG_DIRS to overlay our own configs
+// In bin/startlilac, we add `~/.config/plasma-mobile` to XDG_CONFIG_DIRS to overlay our own configs
 const QString MOBILE_KWINRC_FILE = u"plasma-mobile/kwinrc"_s;
 const QString MOBILE_KSMSERVERRC_FILE = u"plasma-mobile/ksmserverrc"_s;
 const QString MOBILE_KDEGLOBALS_FILE = u"plasma-mobile/kdeglobals"_s;

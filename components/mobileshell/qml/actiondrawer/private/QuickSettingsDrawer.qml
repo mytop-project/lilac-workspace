@@ -9,8 +9,8 @@ import org.kde.kirigami as Kirigami
 import org.kde.ksvg 1.0 as KSvg
 
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 /**
  * Quick settings drawer pulled down from the top (for portrait mode).

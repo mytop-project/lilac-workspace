@@ -10,8 +10,8 @@ import org.kde.plasma.components 3.0 as PC3
 import org.kde.draganddrop 2.0 as DragDrop
 
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 Item {
     id: root

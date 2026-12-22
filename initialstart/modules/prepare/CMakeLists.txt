@@ -26,7 +26,7 @@ file(COPY qmldir DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/org/kde/plasma/mo
 install(TARGETS prepareplugin DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/mobileinitialstart/prepare)
 install(FILES qmldir ${qml_SRC} DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/mobileinitialstart/prepare)
 
-plasma_install_package(package org.kde.plasma.mobileinitialstart.prepare mobileinitialstart)
+plasma_install_package(package com.oniimediaworks.lilac.initialstart.prepare mobileinitialstart)
 
 
 

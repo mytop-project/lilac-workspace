@@ -14,7 +14,7 @@ import Qt5Compat.GraphicalEffects
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 import org.kde.kirigamiaddons.formcard 1.0 as FormCard
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 KCM.SimpleKCM {
     id: root

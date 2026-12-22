@@ -4,8 +4,8 @@
 import QtQuick 2.15
 
 import org.kde.plasma.networkmanagement.cellular as Cellular
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     id: root
@@ -32,13 +32,13 @@ QS.QuickSetting {
         }
     }
 
-    settingsCommand: "plasma-open-settings kcm_cellular_network"
+    settingsCommand: "plasma-open-settings kcm_lilac_cellular_network"
     enabled: modem ? modem.mobileDataEnabled : false
 
     function toggle() {
         if (!modem || modem.needsAPNAdded || !modem.mobileDataSupported) {
             // open settings if unable to toggle mobile data
-            MobileShell.ShellUtil.executeCommand("plasma-open-settings kcm_cellular_network");
+            MobileShell.ShellUtil.executeCommand("plasma-open-settings kcm_lilac_cellular_network");
         } else {
             modem.mobileDataEnabled = !modem.mobileDataEnabled;
         }

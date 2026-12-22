@@ -7,9 +7,9 @@ import QtQuick.Layouts 1.15
 
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard 1.0 as FormCard
-import org.kde.plasma.mobileinitialstart.time 1.0 as Time
+import com.oniimediaworks.lilac.initialstart.time 1.0 as Time
 
-import org.kde.plasma.mobileinitialstart.initialstart
+import com.oniimediaworks.lilac.initialstart.initialstart
 
 InitialStartModule {
     name: i18n("Time and Date")

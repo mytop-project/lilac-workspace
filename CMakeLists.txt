@@ -107,7 +107,17 @@ set_package_properties(PlasmaWaylandProtocols PROPERTIES
 )
 
 
-find_package(LibKWorkspace CONFIG REQUIRED)
+# Lilac uses Lavender's forked workspace and task manager libraries under the shared Rainbow names
+# (tracker #1013, #1012 section 10): the Carabiner window list comes from them. Until lavender-workspace
+# ships for Alpine edge, LILAC_RAINBOW_WORKSPACE=OFF links the stock library so the rest still builds.
+option(LILAC_RAINBOW_WORKSPACE "Link Lavender's Rainbow workspace library instead of KDE's" ON)
+if(LILAC_RAINBOW_WORKSPACE)
+    find_package(RainbowWorkspace CONFIG REQUIRED)
+    set(LILAC_WORKSPACE_TARGET Rainbow::Workspace)
+else()
+    find_package(LibKWorkspace CONFIG REQUIRED)
+    set(LILAC_WORKSPACE_TARGET PW::KWorkspace)
+endif()
 find_package(Libudev REQUIRED)
 
 find_package(KWinDBusInterface)
@@ -119,24 +129,28 @@ set_package_properties(KWinDBusInterface PROPERTIES DESCRIPTION "KWin DBus inter
 find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS Auth)
 set_package_properties(KF6::AuthCore PROPERTIES
     TYPE REQUIRED
-    PURPOSE "Allows Plasma Mobile to configure Waydroid"
+    PURPOSE "Flashlight brightness helper"
 )
 
 include(CheckIncludeFiles)
 
 ecm_find_qmlmodule(org.kde.pipewire 0.1)
 
-plasma_install_package(lookandfeel org.kde.breeze.mobile look-and-feel lookandfeel)
-plasma_install_package(shell org.kde.plasma.mobileshell shells)
+plasma_install_package(lookandfeel com.oniimediaworks.lilac.breeze look-and-feel lookandfeel)
+plasma_install_package(shell com.oniimediaworks.lilac.mobileshell shells)
 
-add_subdirectory(bin)
 add_subdirectory(components)
 add_subdirectory(containments)
 add_subdirectory(devices)
 add_subdirectory(quicksettings)
 add_subdirectory(kcms)
 add_subdirectory(kded)
-add_subdirectory(kwin)
+# Lilac runs on Carabiner, not KWin: the KWin session, scripts and effects are not built (tracker #1012 stage 2).
+option(LILAC_BUILD_KWIN_SESSION "Build Plasma Mobile's KWin session, scripts and effects" OFF)
+if(LILAC_BUILD_KWIN_SESSION)
+    add_subdirectory(bin)
+    add_subdirectory(kwin)
+endif()
 add_subdirectory(envmanager)
 add_subdirectory(initialstart)
 add_subdirectory(layout-templates)
@@ -144,7 +158,7 @@ if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
 
-install(FILES org.kde.plasma.mobileshell.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+install(FILES com.oniimediaworks.lilac.mobileshell.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 
 find_program(PlasmaOpenSettings plasma-open-settings)
 set_package_properties(PlasmaOpenSettings PROPERTIES

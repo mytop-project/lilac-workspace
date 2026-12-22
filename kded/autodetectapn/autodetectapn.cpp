@@ -29,7 +29,7 @@
 #include "autodetectapn.h"
 #include "autodetectapn_debug.h"
 
-K_PLUGIN_FACTORY_WITH_JSON(StartFactory, "kded_plasma_mobile_autodetectapn.json", registerPlugin<AutoDetectAPN>();)
+K_PLUGIN_FACTORY_WITH_JSON(StartFactory, "kded_lilac_autodetectapn.json", registerPlugin<AutoDetectAPN>();)
 
 AutoDetectAPN::AutoDetectAPN(QObject *parent, const QList<QVariant> &)
     : KDEDModule{parent}
@@ -134,7 +134,7 @@ NetworkManager::ModemDevice::Ptr AutoDetectAPN::findNMModem(ModemManager::Modem:
 
 std::optional<AutoDetectAPN::APNEntry> AutoDetectAPN::findAPN(const QString &operatorCode, const QString &gid1, const QString &spn, const QString &imsi) const
 {
-    const QString providersFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("plasma-mobile-apn-info/apns-full-conf.xml"));
+    const QString providersFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("lilac-apn-info/apns-full-conf.xml"));
     QFile file{providersFile};
 
     if (!file.open(QIODevice::ReadOnly)) {

@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.mobile.homescreen.folio\")
+add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_com.oniimediaworks.lilac.homescreen.folio\")
 
-plasma_add_applet(org.kde.plasma.mobile.homescreen.folio
+plasma_add_applet(com.oniimediaworks.lilac.homescreen.folio
     QML_SOURCES
         qml/AppDrawer.qml
         qml/AppDrawerAppGrid.qml
@@ -42,7 +42,7 @@ plasma_add_applet(org.kde.plasma.mobile.homescreen.folio
         windowlistener.cpp
 )
 
-ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.folio SOURCES
+ecm_target_qml_sources(com.oniimediaworks.lilac.homescreen.folio SOURCES
     qml/delegate/AbstractDelegate.qml
     qml/delegate/AppDelegate.qml
     qml/delegate/AppFolderDelegate.qml
@@ -58,7 +58,7 @@ ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.folio SOURCES
     PATH delegate
 )
 
-ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.folio SOURCES
+ecm_target_qml_sources(com.oniimediaworks.lilac.homescreen.folio SOURCES
     qml/private/ConfirmDeleteFolderDialogLoader.qml
     qml/private/ContextMenuLoader.qml
     qml/private/DarkenEffect.qml
@@ -71,7 +71,7 @@ ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.folio SOURCES
     PATH private
 )
 
-ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.folio SOURCES
+ecm_target_qml_sources(com.oniimediaworks.lilac.homescreen.folio SOURCES
     qml/settings/AppletListDelegate.qml
     qml/settings/AppletListViewer.qml
     qml/settings/SettingsButton.qml
@@ -80,7 +80,7 @@ ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.folio SOURCES
     PATH settings
 )
 
-target_link_libraries(org.kde.plasma.mobile.homescreen.folio PRIVATE
+target_link_libraries(com.oniimediaworks.lilac.homescreen.folio PRIVATE
     Qt::Gui
     Qt::Qml
     Qt::Quick

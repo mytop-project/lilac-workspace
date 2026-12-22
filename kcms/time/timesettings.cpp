@@ -33,7 +33,7 @@
 #define FORMAT24H "HH:mm:ss"
 #define FORMAT12H "h:mm:ss ap"
 
-K_PLUGIN_CLASS_WITH_JSON(TimeSettings, "kcm_mobile_time.json")
+K_PLUGIN_CLASS_WITH_JSON(TimeSettings, "kcm_lilac_time.json")
 
 TimeSettings::TimeSettings(QObject *parent, const KPluginMetaData &metaData)
     : KQuickConfigModule(parent, metaData)

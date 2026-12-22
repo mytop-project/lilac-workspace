@@ -8,8 +8,8 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 
 import org.kde.kirigamiaddons.formcard as FormCard
-import org.kde.plasma.mobileinitialstart.initialstart
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.lilac.initialstart.initialstart
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 InitialStartModule {
     name: i18n("System Navigation")

@@ -10,7 +10,7 @@
 
 static const QLoggingCategory &LOGGING_CATEGORY()
 {
-    static const QLoggingCategory category("plasma-mobile-envmanager");
+    static const QLoggingCategory category("lilac-envmanager");
     return category;
 }
 

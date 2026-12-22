@@ -5,9 +5,9 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
 
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.state as MobileShellState
-import org.kde.plasma.private.mobileshell.raiselockscreenplugin as RaiseLockscreenPlugin
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell.raiselockscreenplugin as RaiseLockscreenPlugin
 
 import org.kde.layershell 1.0 as LayerShell
 

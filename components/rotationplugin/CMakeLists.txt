@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025 Micah Stanley <stanleymicah@proton.me>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-ecm_add_qml_module(rotationplugin URI org.kde.plasma.private.mobileshell.rotationplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(rotationplugin URI com.oniimediaworks.rainbow.mobileshell.rotationplugin GENERATE_PLUGIN_SOURCE)
 target_sources(rotationplugin PRIVATE
     rotationutil.cpp
     sensorproxy.cpp

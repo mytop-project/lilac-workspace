@@ -3,8 +3,8 @@
 
 import QtQuick
 
-import org.kde.plasma.quicksetting.kscreenosd
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.lilac.quicksetting.kscreenosd
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     id: kscreenosd_qs

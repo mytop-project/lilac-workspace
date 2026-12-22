@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
     auto parser = createParser();
     parser->process(app);
 
-    QCoreApplication::setApplicationName(u"plasma-mobile-notificationtest"_s);
+    QCoreApplication::setApplicationName(u"lilac-notificationtest"_s);
     QCoreApplication::setApplicationVersion(QStringLiteral(PLASMA_MOBILE_VERSION_STRING));
     QCoreApplication::setOrganizationDomain(u"kde.org"_s);
 

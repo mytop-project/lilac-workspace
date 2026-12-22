@@ -10,8 +10,8 @@ import QtQuick.Layouts 1.15
 
 import org.kde.plasma.clock
 import org.kde.plasma.components 3.0 as PlasmaComponents
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 import org.kde.kirigami as Kirigami
 

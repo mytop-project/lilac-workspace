@@ -13,7 +13,7 @@
 #include <QGuiApplication>
 #include <QJsonArray>
 
-K_PLUGIN_CLASS_WITH_JSON(Info, "kcm_mobile_info.json")
+K_PLUGIN_CLASS_WITH_JSON(Info, "kcm_lilac_info.json")
 
 Info::Info(QObject *parent, const KPluginMetaData &metaData)
     : KQuickConfigModule(parent, metaData)

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2022-2025 Devin Lin <devin@kde.org>
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 import org.kde.plasma.private.batterymonitor
 
 QS.QuickSetting {

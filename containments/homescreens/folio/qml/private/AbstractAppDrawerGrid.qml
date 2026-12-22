@@ -9,9 +9,9 @@ import org.kde.plasma.plasmoid 2.0
 import org.kde.plasma.components 3.0 as PC3
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.state as MobileShellState
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 
 MobileShell.GridView {
     id: root

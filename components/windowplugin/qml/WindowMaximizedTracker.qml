@@ -4,8 +4,8 @@
 import QtQuick
 
 import org.kde.plasma.core as PlasmaCore
-import org.kde.taskmanager as TaskManager
-import org.kde.plasma.private.mobileshell.windowplugin as WindowPlugin
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.mobileshell.windowplugin as WindowPlugin
 import org.kde.kitemmodels as KItemModels
 
 // Helper component that uses Plasma's tasks model to provide whether a maximized window is showing on the current screen.

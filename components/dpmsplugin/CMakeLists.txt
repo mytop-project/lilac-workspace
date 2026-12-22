@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2024 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-ecm_add_qml_module(dpmsplugin URI org.kde.plasma.private.mobileshell.dpmsplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(dpmsplugin URI com.oniimediaworks.rainbow.mobileshell.dpmsplugin GENERATE_PLUGIN_SOURCE)
 
 target_sources(dpmsplugin PRIVATE dpmsutil.cpp)
 

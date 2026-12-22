@@ -34,8 +34,8 @@ int main(int argc, char *argv[])
     parser->process(app);
 
     // start wizard
-    KLocalizedString::setApplicationDomain("plasma-mobile-envmanager");
-    QCoreApplication::setApplicationName(u"plasma-mobile-envmanager"_s);
+    KLocalizedString::setApplicationDomain("lilac-envmanager");
+    QCoreApplication::setApplicationName(u"lilac-envmanager"_s);
     QCoreApplication::setApplicationVersion(QStringLiteral(PLASMA_MOBILE_VERSION_STRING));
     QCoreApplication::setOrganizationDomain(u"kde.org"_s);
 

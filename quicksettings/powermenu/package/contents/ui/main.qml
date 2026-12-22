@@ -4,8 +4,8 @@
  *   SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
-import org.kde.plasma.quicksetting.powermenu as PowerMenu
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.lilac.quicksetting.powermenu as PowerMenu
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     readonly property bool sessionLogout: PowerMenu.PowerMenuUtil.sessionLogout

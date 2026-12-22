@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-ecm_add_qml_module(windowplugin URI org.kde.plasma.private.mobileshell.windowplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(windowplugin URI com.oniimediaworks.rainbow.mobileshell.windowplugin GENERATE_PLUGIN_SOURCE)
 
 target_sources(windowplugin PRIVATE windowutil.cpp)
 

@@ -92,7 +92,7 @@
         "Description[zh_CN]": "手机的默认导航面板",
         "Description[zh_TW]": "手機用的預設導覽面板",
         "EnabledByDefault": true,
-        "Id": "org.kde.plasma.mobile.defaultNavigationPanel",
+        "Id": "com.oniimediaworks.lilac.defaultNavigationPanel",
         "License": "LGPLv2+",
         "Name": "Default Mobile Navigation Panel",
         "Name[ar]": "لوحة التنقل للجوال المبدئية",

@@ -13,7 +13,7 @@
 
 void ScreenShotPlugin::registerTypes(const char *uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.quicksetting.screenshot"));
+    Q_ASSERT(QLatin1String(uri) == QLatin1String("com.oniimediaworks.lilac.quicksetting.screenshot"));
 
     qmlRegisterSingletonType<ScreenShotUtil>(uri, 1, 0, "ScreenShotUtil", [](QQmlEngine *, QJSEngine *) {
         return new ScreenShotUtil;

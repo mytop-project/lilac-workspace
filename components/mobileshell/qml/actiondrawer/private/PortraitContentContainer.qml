@@ -6,10 +6,10 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts
 import QtQuick.Window 2.2
 
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 /**
  * Root element that contains all the ActionDrawer's contents, and is anchored to the screen.

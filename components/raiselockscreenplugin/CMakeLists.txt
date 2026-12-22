@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: LGPL-2.0-or-later
 
-ecm_add_qml_module(raiselockscreenplugin URI org.kde.plasma.private.mobileshell.raiselockscreenplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(raiselockscreenplugin URI com.oniimediaworks.rainbow.mobileshell.raiselockscreenplugin GENERATE_PLUGIN_SOURCE)
 target_sources(raiselockscreenplugin PRIVATE
     raiselockscreen.cpp
     utils.h

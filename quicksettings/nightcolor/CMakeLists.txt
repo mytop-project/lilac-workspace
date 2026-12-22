@@ -12,7 +12,7 @@ set(nightcolorplugin_SRCS
 
 kconfig_add_kcfg_files(nightcolorplugin_SRCS nightcolorsettings.kcfgc GENERATE_MOC)
 
-ecm_add_qml_module(nightcolorplugin URI "org.kde.plasma.quicksetting.nightcolor" GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(nightcolorplugin URI "com.oniimediaworks.lilac.quicksetting.nightcolor" GENERATE_PLUGIN_SOURCE)
 
 target_sources(nightcolorplugin PRIVATE ${nightcolorplugin_SRCS})
 
@@ -28,4 +28,4 @@ target_link_libraries(nightcolorplugin PRIVATE
 
 ecm_finalize_qml_module(nightcolorplugin)
 
-plasma_install_package(package org.kde.plasma.quicksetting.nightcolor quicksettings)
+plasma_install_package(package com.oniimediaworks.lilac.quicksetting.nightcolor quicksettings)

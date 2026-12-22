@@ -10,7 +10,7 @@ import QtQuick.Window
 
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.private.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
 import org.kde.notificationmanager as NotificationManager
 import org.kde.plasma.clock
 

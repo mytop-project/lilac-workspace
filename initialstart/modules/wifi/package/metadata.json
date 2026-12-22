@@ -90,7 +90,7 @@
         "Description[uk]": "Модуль WiFi початкового запуску для мобільної Плазми",
         "Description[zh_CN]": "Plasma Mobile 的 WiFi 模块初始化",
         "Description[zh_TW]": "Plasma 行動的 WiFi 初始設定模組",
-        "Id": "org.kde.plasma.mobileinitialstart.wifi",
+        "Id": "com.oniimediaworks.lilac.initialstart.wifi",
         "License": "GPL-2.0+",
         "Name": "WiFi",
         "Name[ar]": "الشبكة اللاسلكيّ",

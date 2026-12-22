@@ -11,7 +11,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.ksvg 1.0 as KSvg
 
 import org.kde.plasma.components 3.0 as PC3
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 
 import './delegate'
 import './private'

@@ -9,7 +9,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard 1 as FormCard
 import org.kde.plasma.networkmanagement.cellular as Cellular
 
-import org.kde.plasma.mobileinitialstart.initialstart
+import com.oniimediaworks.lilac.initialstart.initialstart
 
 InitialStartModule {
     name: i18n("Cellular")
@@ -27,7 +27,7 @@ InitialStartModule {
 
         function toggleMobileData() {
             if (!root.modem || root.modem.needsAPNAdded || !root.modem.mobileDataSupported) {
-                MobileShell.ShellUtil.executeCommand("plasma-open-settings kcm_cellular_network");
+                MobileShell.ShellUtil.executeCommand("plasma-open-settings kcm_lilac_cellular_network");
             } else {
                 root.modem.mobileDataEnabled = !root.modem.mobileDataEnabled;
             }

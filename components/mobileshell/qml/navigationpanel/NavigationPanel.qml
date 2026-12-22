@@ -11,9 +11,9 @@ import QtQuick.Window
 import QtQuick.Effects
 
 import org.kde.kirigami as Kirigami
-import org.kde.taskmanager 0.1 as TaskManager
+import com.oniimediaworks.rainbow.taskmanager 0.1 as TaskManager
 import org.kde.kquickcontrolsaddons 2.0
-import org.kde.plasma.private.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
 
 Item {
     id: root

@@ -8,7 +8,7 @@
 
 let allPanels = panels();
 for (var i = 0; i < allPanels.length; i++) {
-    if (allPanels[i].type === "org.kde.plasma.mobile.panel") {
+    if (allPanels[i].type === "com.oniimediaworks.lilac.panel") {
         let allWidgetIds = allPanels[i].widgetIds;
         for (var w = 0; w < allWidgetIds.length; w++) {
             let widget = allPanels[i].widgetById(allWidgetIds[w]);

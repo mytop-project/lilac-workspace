@@ -22,6 +22,6 @@ posix-script-compliance:
   script:
     - apt-get update
     - apt-get -y install shellcheck
-    - shellcheck -x -s sh bin/startplasmamobile.in
-    - shellcheck -x -s sh bin/startplasmamobile.in
-    - shellcheck -x --exclude=1091 -s sh bin/startplasmamobile-dev.sh.cmake # ignore error from file not existing (given by cmake)
+    - shellcheck -x -s sh bin/startlilac.in
+    - shellcheck -x -s sh bin/startlilac.in
+    - shellcheck -x --exclude=1091 -s sh bin/startlilac-dev.sh.cmake # ignore error from file not existing (given by cmake)

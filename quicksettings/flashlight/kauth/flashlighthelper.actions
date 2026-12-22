@@ -40,7 +40,7 @@ Name[zh_CN]=Waydroid 管理
 Name[zh_TW]=Waydroid 管理
 Icon=color
 
-[org.kde.plasma.mobileshell.flashlighthelper.setbrightness]
+[com.oniimediaworks.lilac.flashlighthelper.setbrightness]
 Name=Set flashlight brightness
 Name[ar]=اضبط سطوع الكشاف
 Name[ca]=Estableix la lluminositat del llum de flaix

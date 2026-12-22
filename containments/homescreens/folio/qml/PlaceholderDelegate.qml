@@ -4,7 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import org.kde.kirigami as Kirigami
 
 import "./delegate"

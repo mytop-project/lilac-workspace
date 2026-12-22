@@ -7,6 +7,6 @@
 
 static const QLoggingCategory &LOGGING_CATEGORY()
 {
-    static const QLoggingCategory category("plasma-mobile-notificationtest");
+    static const QLoggingCategory category("lilac-notificationtest");
     return category;
 }

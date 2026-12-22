@@ -6,9 +6,9 @@ import QtQuick.Window
 import QtQuick.Layouts
 
 import org.kde.plasma.components 3.0 as PC3
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 import org.kde.kirigami as Kirigami
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 
 MouseArea {
     id: root

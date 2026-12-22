@@ -4,8 +4,8 @@
 import QtQuick
 import QtQml
 
-import org.kde.plasma.quicksetting.kscreenosd 1.0
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.lilac.quicksetting.kscreenosd 1.0
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 
 /**

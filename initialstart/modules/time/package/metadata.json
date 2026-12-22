@@ -90,7 +90,7 @@
         "Description[uk]": "Модуль часу початкового запуску для мобільної Плазми",
         "Description[zh_CN]": "Plasma Mobile 的时间模块初始化",
         "Description[zh_TW]": "Plasma 行動的時間初始設定模組",
-        "Id": "org.kde.plasma.mobileinitialstart.time",
+        "Id": "com.oniimediaworks.lilac.initialstart.time",
         "License": "GPL-2.0+",
         "Name": "Time",
         "Name[ar]": "الوقت",

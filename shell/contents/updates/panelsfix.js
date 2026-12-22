@@ -8,17 +8,17 @@ let bottomFound = false
 
 for (let i in panels()) {
     print(panels()[i].type)
-    if (panels()[i].type === "org.kde.plasma.mobile.panel") {
+    if (panels()[i].type === "com.oniimediaworks.lilac.panel") {
         topFound = true;
-    } else if (panels()[i].type === "org.kde.plasma.mobile.taskpanel") {
+    } else if (panels()[i].type === "com.oniimediaworks.lilac.taskpanel") {
         bottomFound = true;
     }
 }
 
 if (!topFound) {
     // keep widget list synced with the layout.js
-    loadTemplate("org.kde.plasma.mobile.defaultStatusBar");
+    loadTemplate("com.oniimediaworks.lilac.defaultStatusBar");
 }
 if (!bottomFound) {
-    loadTemplate("org.kde.plasma.mobile.defaultNavigationPanel");
+    loadTemplate("com.oniimediaworks.lilac.defaultNavigationPanel");
 }

@@ -3,7 +3,7 @@
 
 import QtQuick 2.15
 
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     text: i18n("Settings")

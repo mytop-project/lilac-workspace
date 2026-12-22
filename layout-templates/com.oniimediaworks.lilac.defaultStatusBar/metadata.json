@@ -92,7 +92,7 @@
         "Description[zh_CN]": "手机的默认状态栏",
         "Description[zh_TW]": "手機用的預設狀態列",
         "EnabledByDefault": true,
-        "Id": "org.kde.plasma.mobile.defaultStatusBar",
+        "Id": "com.oniimediaworks.lilac.defaultStatusBar",
         "License": "LGPLv2+",
         "Name": "Default Mobile Status Bar",
         "Name[ar]": "شريط حالة الجوال المبدئي",

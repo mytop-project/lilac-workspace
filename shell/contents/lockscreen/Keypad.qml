@@ -9,7 +9,7 @@ import QtQuick.Effects
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.workspace.keyboardlayout 1.0
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 import org.kde.kirigami as Kirigami
 

@@ -3,8 +3,8 @@
 
 import QtQuick
 
-import org.kde.plasma.private.mobileshell.dpmsplugin as DPMS
-import org.kde.plasma.private.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell.dpmsplugin as DPMS
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
 
 QtObject {
     id: root

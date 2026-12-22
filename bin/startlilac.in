@@ -26,8 +26,8 @@ then
 fi
 
 # ensure that we have our environment settings set properly prior to the shell being loaded (otherwise there is a race condition with autostart)
-QT_QPA_PLATFORM=offscreen plasma-mobile-envmanager --apply-settings
+QT_QPA_PLATFORM=offscreen lilac-envmanager --apply-settings
 
 # start the shell
-export PLASMA_DEFAULT_SHELL=org.kde.plasma.mobileshell
+export PLASMA_DEFAULT_SHELL=com.oniimediaworks.lilac.mobileshell
 startplasma-wayland

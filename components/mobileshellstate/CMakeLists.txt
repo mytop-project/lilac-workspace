@@ -49,7 +49,7 @@ qt_add_dbus_interface(
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.plasmashell.Mobile.Panels.xml DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR})
 # ---
 
-ecm_add_qml_module(mobileshellstateplugin URI org.kde.plasma.private.mobileshell.state GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(mobileshellstateplugin URI com.oniimediaworks.rainbow.mobileshell.state GENERATE_PLUGIN_SOURCE)
 
 target_sources(mobileshellstateplugin PRIVATE ${mobileshellstateplugin_SRCS} ${RESOURCES})
 

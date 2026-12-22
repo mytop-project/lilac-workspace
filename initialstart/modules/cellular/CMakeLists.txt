@@ -26,7 +26,7 @@ file(COPY qmldir DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/org/kde/plasma/mo
 install(TARGETS cellularplugin DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/mobileinitialstart/cellular)
 install(FILES qmldir ${qml_SRC} DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/mobileinitialstart/cellular)
 
-plasma_install_package(package org.kde.plasma.mobileinitialstart.cellular mobileinitialstart)
+plasma_install_package(package com.oniimediaworks.lilac.initialstart.cellular mobileinitialstart)
 
 
 

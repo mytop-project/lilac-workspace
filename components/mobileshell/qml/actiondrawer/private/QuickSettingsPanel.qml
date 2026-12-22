@@ -8,10 +8,10 @@ import QtQuick.Effects
 
 import org.kde.kirigami as Kirigami
 import org.kde.ksvg 1.0 as KSvg
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 /**
  * Quick settings panel for landscape view (right sidebar).

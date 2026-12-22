@@ -29,12 +29,12 @@ void DevicePresets::initialize()
     // Read device id
     const QString device = deviceGroup.readEntry(u"device"_s, {});
 
-    QString presetFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"plasma-mobile-device-presets/default.conf"_s);
+    QString presetFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"lilac-device-presets/default.conf"_s);
 
     // Loop over detected devices and see if file exists
     QString candidatePresetFile;
     for (const QString &detectedDevice : detectDeviceString()) {
-        candidatePresetFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"plasma-mobile-device-presets/"_s + detectedDevice + ".conf");
+        candidatePresetFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"lilac-device-presets/"_s + detectedDevice + ".conf");
         if (!candidatePresetFile.isEmpty()) {
             presetFile = candidatePresetFile;
             break;
@@ -42,7 +42,7 @@ void DevicePresets::initialize()
     }
 
     // Config-specified device has highest priority
-    candidatePresetFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"plasma-mobile-device-presets/"_s + device + ".conf");
+    candidatePresetFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"lilac-device-presets/"_s + device + ".conf");
     if (!candidatePresetFile.isEmpty()) {
         presetFile = candidatePresetFile;
     } else if (!device.isEmpty()) {
@@ -56,7 +56,7 @@ void DevicePresets::initialize()
         return;
     }
 
-    // Open preset file /usr/share/plasma-mobile-device-presets/[device].conf
+    // Open preset file /usr/share/lilac-device-presets/[device].conf
     auto presetConfig = KSharedConfig::openConfig(QFileInfo{presetFile}.absoluteFilePath(), KConfig::SimpleConfig);
 
     // Write presets to ~/.config/plasma-mobile/plasmamobilerc

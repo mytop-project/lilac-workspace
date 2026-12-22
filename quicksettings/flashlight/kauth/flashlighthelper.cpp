@@ -55,6 +55,6 @@ KAuth::ActionReply Flashlighthelper::setbrightness(const QVariantMap &args)
     }
 }
 
-KAUTH_HELPER_MAIN("org.kde.plasma.mobileshell.flashlighthelper", Flashlighthelper)
+KAUTH_HELPER_MAIN("com.oniimediaworks.lilac.flashlighthelper", Flashlighthelper)
 
 #include "flashlighthelper.moc"

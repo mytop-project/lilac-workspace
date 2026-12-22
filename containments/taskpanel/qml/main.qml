@@ -9,15 +9,15 @@ import QtQuick.Shapes 1.8
 
 import org.kde.kirigami as Kirigami
 
-import org.kde.taskmanager 0.1 as TaskManager
+import com.oniimediaworks.rainbow.taskmanager 0.1 as TaskManager
 import org.kde.plasma.plasmoid 2.0
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kquickcontrolsaddons 2.0
 
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
-import org.kde.plasma.private.mobileshell.windowplugin as WindowPlugin
-import org.kde.plasma.private.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.windowplugin as WindowPlugin
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
 import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.layershell 1.0 as LayerShell
 

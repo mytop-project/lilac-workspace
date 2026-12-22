@@ -4,7 +4,7 @@
  - SPDX-License-Identifier: GPL-2.0-or-later
 -->
 <component>
-  <id>org.kde.plasma.mobileshell</id>
+  <id>com.oniimediaworks.lilac.mobileshell</id>
   <developer id="org.kde">
     <name translate="no">KDE</name>
   </developer>

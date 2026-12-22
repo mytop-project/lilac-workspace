@@ -11,7 +11,7 @@ import QtQml 2.15
 
 import org.kde.plasma.core as PlasmaCore
 import org.kde.ksvg 1.0 as KSvg
-import org.kde.taskmanager 0.1 as TaskManager
+import com.oniimediaworks.rainbow.taskmanager 0.1 as TaskManager
 import org.kde.kwindowsystem 1.0
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.shell

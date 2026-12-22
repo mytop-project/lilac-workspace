@@ -3,9 +3,9 @@
 
 import QtQuick 2.15
 
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
-import org.kde.plasma.private.mobileshell.state as MobileShellState
-import org.kde.plasma.quicksetting.screenshot
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
+import com.oniimediaworks.lilac.quicksetting.screenshot
 
 QS.QuickSetting {
     text: i18n("Screenshot")

@@ -31,23 +31,23 @@ QList<QString> QuickSettingsConfig::enabledQuickSettings() const
     // TODO move defaults to file
     // we aren't worried about quicksettings not showing up though, any that are not specified will be automatically added to the end
     return group.readEntry("enabledQuickSettings",
-                           QList<QString>{QStringLiteral("org.kde.plasma.quicksetting.wifi"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.mobiledata"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.bluetooth"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.flashlight"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.screenrotation"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.settingsapp"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.airplanemode"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.audio"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.battery"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.record"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.nightcolor"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.screenshot"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.powermenu"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.donotdisturb"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.caffeine"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.keyboardtoggle"),
-                                          QStringLiteral("org.kde.plasma.quicksetting.hotspot")});
+                           QList<QString>{QStringLiteral("com.oniimediaworks.lilac.quicksetting.wifi"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.mobiledata"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.bluetooth"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.flashlight"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.screenrotation"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.settingsapp"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.airplanemode"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.audio"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.battery"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.record"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.nightcolor"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.screenshot"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.powermenu"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.donotdisturb"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.caffeine"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.keyboardtoggle"),
+                                          QStringLiteral("com.oniimediaworks.lilac.quicksetting.hotspot")});
 }
 
 void QuickSettingsConfig::setEnabledQuickSettings(QList<QString> &list)

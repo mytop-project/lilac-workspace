@@ -10,9 +10,9 @@ set(timesettings_SRCS
 
 qt_add_dbus_interface(timesettings_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/timedated1.xml timedated_interface)
 
-kcmutils_add_qml_kcm(kcm_mobile_time SOURCES ${timesettings_SRCS})
+kcmutils_add_qml_kcm(kcm_lilac_time SOURCES ${timesettings_SRCS})
 
-target_link_libraries(kcm_mobile_time PRIVATE
+target_link_libraries(kcm_lilac_time PRIVATE
     Qt::Quick
     Qt::Qml
     Qt::DBus

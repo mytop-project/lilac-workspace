@@ -9,8 +9,8 @@ import Qt5Compat.GraphicalEffects
 import org.kde.plasma.components 3.0 as PC3
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.private.mobileshell as MobileShell
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 
 import 'private'
 

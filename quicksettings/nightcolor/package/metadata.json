@@ -93,7 +93,7 @@
         "Description[zh_CN]": "Plasma Mobile 的夜间色温快捷设置",
         "Description[zh_TW]": "Plasma 行動的夜色模式快速設定",
         "Icon": "redshift-status-on",
-        "Id": "org.kde.plasma.quicksetting.nightcolor",
+        "Id": "com.oniimediaworks.lilac.quicksetting.nightcolor",
         "License": "GPL",
         "Name": "Night Color",
         "Name[ar]": "لون ليلي",

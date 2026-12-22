@@ -8,7 +8,7 @@ import QtQuick.Window
 
 import org.kde.kirigami as Kirigami
 import org.kde.layershell as LayerShell
-import org.kde.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
 
 Window {
     id: root

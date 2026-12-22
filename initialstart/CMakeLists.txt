@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2022 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_org.kde.plasma.mobileinitialstart\")
+add_definitions(-DTRANSLATION_DOMAIN=\"plasma_com.oniimediaworks.lilac.initialstart\")
 
 add_subdirectory(modules)
 
-add_executable(plasma-mobile-initial-start
+add_executable(lilac-initial-start
     main.cpp
     wizard.cpp
     wizard.h
@@ -18,12 +18,12 @@ add_executable(plasma-mobile-initial-start
     initialstartmodule.h
 )
 
-qt_add_qml_module(plasma-mobile-initial-start
-    URI org.kde.plasma.mobileinitialstart.initialstart
+qt_add_qml_module(lilac-initial-start
+    URI com.oniimediaworks.lilac.initialstart.initialstart
     VERSION 1.0
 )
 
-target_link_libraries(plasma-mobile-initial-start PUBLIC
+target_link_libraries(lilac-initial-start PUBLIC
     Qt::Qml
     Qt::Gui
     Qt::Widgets
@@ -36,12 +36,12 @@ target_link_libraries(plasma-mobile-initial-start PUBLIC
     KF6::Package
 )
 
-qt_target_qml_sources(plasma-mobile-initial-start
+qt_target_qml_sources(lilac-initial-start
     QML_FILES
         qml/Main.qml
         qml/Wizard.qml
         qml/LandingComponent.qml
 )
 
-target_include_directories(plasma-mobile-initial-start PRIVATE ${CMAKE_BINARY_DIR})
-install(TARGETS plasma-mobile-initial-start ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+target_include_directories(lilac-initial-start PRIVATE ${CMAKE_BINARY_DIR})
+install(TARGETS lilac-initial-start ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

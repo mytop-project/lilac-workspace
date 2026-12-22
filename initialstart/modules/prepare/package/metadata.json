@@ -90,7 +90,7 @@
         "Description[uk]": "Модуль приготування початкового запуску для мобільної Плазми",
         "Description[zh_CN]": "准备 Plasma Mobile 的模块初始化",
         "Description[zh_TW]": "Plasma 行動的預先準備初始設定模組",
-        "Id": "org.kde.plasma.mobileinitialstart.prepare",
+        "Id": "com.oniimediaworks.lilac.initialstart.prepare",
         "License": "GPL-2.0+",
         "Name": "Prepare",
         "Name[ar]": "حضّر",

@@ -10,7 +10,7 @@
 
 void KScreenOSDPlugin::registerTypes(const char *uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.quicksetting.kscreenosd"));
+    Q_ASSERT(QLatin1String(uri) == QLatin1String("com.oniimediaworks.lilac.quicksetting.kscreenosd"));
 
     qmlRegisterSingletonType<KScreenOSDUtil>(uri, 1, 0, "KScreenOSDUtil", [](QQmlEngine *, QJSEngine *) {
         return new KScreenOSDUtil;

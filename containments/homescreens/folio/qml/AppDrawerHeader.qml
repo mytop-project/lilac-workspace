@@ -11,7 +11,7 @@ import Qt5Compat.GraphicalEffects
 import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.components 3.0 as PlasmaComponents
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import './delegate'
 
 ColumnLayout {

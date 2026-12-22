@@ -8,8 +8,8 @@ import QtQuick.Layouts 1.15
 
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.mobileinitialstart.initialstart
-import org.kde.plasma.mobileinitialstart.prepare 1.0 as Prepare
+import com.oniimediaworks.lilac.initialstart.initialstart
+import com.oniimediaworks.lilac.initialstart.prepare 1.0 as Prepare
 
 Item {
     id: root

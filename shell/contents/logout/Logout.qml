@@ -15,7 +15,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.coreaddons 1.0 as KCoreAddons
 
 import org.kde.plasma.private.sessions 2.0
-import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
+import com.oniimediaworks.rainbow.mobileshell.shellsettingsplugin as ShellSettings
 
 Item {
     id: root

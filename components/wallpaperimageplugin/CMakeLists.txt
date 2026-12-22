@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-ecm_add_qml_module(wallpaperimageplugin URI org.kde.plasma.private.mobileshell.wallpaperimageplugin GENERATE_PLUGIN_SOURCE)
+ecm_add_qml_module(wallpaperimageplugin URI com.oniimediaworks.rainbow.mobileshell.wallpaperimageplugin GENERATE_PLUGIN_SOURCE)
 target_sources(wallpaperimageplugin PRIVATE
     wallpaperplugin.cpp
 )
@@ -28,7 +28,7 @@ target_link_libraries(wallpaperimageplugin PRIVATE
     KF6::ConfigQml
     KF6::Package
     QCoro::DBus
-    PW::KWorkspace
+    ${LILAC_WORKSPACE_TARGET}
 )
 
 ecm_finalize_qml_module(wallpaperimageplugin)

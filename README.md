@@ -50,7 +50,7 @@ Dependencies:
 To start the shell in a window, run:
 
 ```
-QT_QPA_PLATFORM=wayland dbus-run-session kwin_wayland --xwayland "plasmashell -p org.kde.plasma.mobileshell"
+QT_QPA_PLATFORM=wayland dbus-run-session kwin_wayland --xwayland "plasmashell -p com.oniimediaworks.lilac.mobileshell"
 ```
 
 Useful options:
@@ -58,7 +58,7 @@ Useful options:
 - Specify `--width` and `--height` for the window size
 
 ```
-QT_QPA_PLATFORM=wayland dbus-run-session kwin_wayland --xwayland "plasmashell -p org.kde.plasma.mobileshell" --output-count 2 --width 360 --height 720
+QT_QPA_PLATFORM=wayland dbus-run-session kwin_wayland --xwayland "plasmashell -p com.oniimediaworks.lilac.mobileshell" --output-count 2 --width 360 --height 720
 ```
 
 ### Device specific configuration

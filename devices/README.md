@@ -16,7 +16,7 @@ In `/etc/xdg/plasmamobilerc`, write:
 device=oneplus,enchilada # replace with the device id
 ```
 
-This should be a file name that exists in `/usr/share/plasma-mobile-device-presets` (which are the files in the `configs` folder).
+This should be a file name that exists in `/usr/share/lilac-device-presets` (which are the files in the `configs` folder).
 
 ### Auto-detecting device names
 
@@ -36,9 +36,9 @@ See [spec.conf](spec.conf) for more details on the specification. If a setting i
 
 Add a new config in [configs](configs) with the device id.
 
-In order to test your changes, install the file to `/usr/share/plasma-mobile-device-presets/your-device-id.conf`. Then run envmanager to apply the changes to the running system:
+In order to test your changes, install the file to `/usr/share/lilac-device-presets/your-device-id.conf`. Then run envmanager to apply the changes to the running system:
 
 ```
-$ plasma-mobile-envmanager --apply-settings
-$ plasmashell -p org.kde.plasma.mobileshell --replace
+$ lilac-envmanager --apply-settings
+$ plasmashell -p com.oniimediaworks.lilac.mobileshell --replace
 ```

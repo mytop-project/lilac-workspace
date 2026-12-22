@@ -4,8 +4,8 @@
 import QtQuick 2.15
 
 import org.kde.bluezqt 1.0 as BluezQt
-import org.kde.plasma.private.mobileshell as MobileShell
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     property QtObject btManager: BluezQt.Manager

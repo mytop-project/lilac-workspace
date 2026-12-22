@@ -4,7 +4,7 @@
 # SPDX-FileCopyrightText: 2022 Alexey Andreyev <aa13q@ya.ru>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-plasma_add_applet(org.kde.plasma.mobile.panel
+plasma_add_applet(com.oniimediaworks.lilac.panel
     QML_SOURCES
         qml/main.qml
         qml/LockscreenOverlay.qml
@@ -14,7 +14,7 @@ plasma_add_applet(org.kde.plasma.mobile.panel
         phonepanel.cpp
 )
 
-target_link_libraries(org.kde.plasma.mobile.panel PRIVATE
+target_link_libraries(com.oniimediaworks.lilac.panel PRIVATE
                       Qt::Gui
                       Qt::DBus
                       Plasma::Plasma

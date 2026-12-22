@@ -12,8 +12,8 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components 3.0 as PC3
-import org.kde.plasma.private.mobileshell.screenbrightnessplugin as ScreenBrightness
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.screenbrightnessplugin as ScreenBrightness
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
 Item {
     id: root

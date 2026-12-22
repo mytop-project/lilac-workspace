@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 import org.kde.plasma.workspace.keyboardlayout 1.0 as Keyboards
 
 QS.QuickSetting {

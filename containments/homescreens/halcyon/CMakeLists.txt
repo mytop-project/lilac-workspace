@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2023 Devin Lin <devin@kde.org>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.mobile.homescreen.halcyon\")
+add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_com.oniimediaworks.lilac.homescreen.halcyon\")
 
-plasma_add_applet(org.kde.plasma.mobile.homescreen.halcyon
+plasma_add_applet(com.oniimediaworks.lilac.homescreen.halcyon
     QML_SOURCES
         qml/Clock.qml
         qml/FavoritesAppDelegate.qml
@@ -26,13 +26,13 @@ plasma_add_applet(org.kde.plasma.mobile.homescreen.halcyon
         windowlistener.cpp
 )
 
-ecm_target_qml_sources(org.kde.plasma.mobile.homescreen.halcyon SOURCES
+ecm_target_qml_sources(com.oniimediaworks.lilac.homescreen.halcyon SOURCES
     qml/settings/SettingsScreen.qml
     qml/settings/ConfigGeneral.qml
     PATH settings
 )
 
-target_link_libraries(org.kde.plasma.mobile.homescreen.halcyon PRIVATE
+target_link_libraries(com.oniimediaworks.lilac.homescreen.halcyon PRIVATE
                       Qt::Gui
                       Qt::Qml
                       Qt::Quick

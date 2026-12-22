@@ -32,7 +32,7 @@ ConditionPathExists=/dev/tty0
 Environment=LANG=C.UTF-8
 Environment=XDG_SEAT=seat0
 Environment=XDG_VTNR=tty1
-ExecStart=/usr/bin/startplasmamobile
+ExecStart=/usr/bin/startlilac
 TimeoutStartSec=30
 User=1000
 PAMName=login

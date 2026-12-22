@@ -7,11 +7,11 @@ import QtQuick.Layouts 1.15
 
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard 1.0 as FormCard
-import org.kde.plasma.mobileinitialstart.prepare 1.0 as Prepare
-import org.kde.plasma.private.mobileshell.screenbrightnessplugin as ScreenBrightness
-import org.kde.plasma.private.mobileshell as MobileShell
+import com.oniimediaworks.lilac.initialstart.prepare 1.0 as Prepare
+import com.oniimediaworks.rainbow.mobileshell.screenbrightnessplugin as ScreenBrightness
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
 
-import org.kde.plasma.mobileinitialstart.initialstart
+import com.oniimediaworks.lilac.initialstart.initialstart
 
 InitialStartModule {
     id: module

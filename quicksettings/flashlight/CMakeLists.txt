@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 ecm_add_qml_module(flashlightplugin
-    URI "org.kde.plasma.quicksetting.flashlight"
+    URI "com.oniimediaworks.lilac.quicksetting.flashlight"
     GENERATE_PLUGIN_SOURCE
 )
 
@@ -24,6 +24,6 @@ target_link_libraries(flashlightplugin PRIVATE
 
 ecm_finalize_qml_module(flashlightplugin)
 
-plasma_install_package(package org.kde.plasma.quicksetting.flashlight quicksettings)
+plasma_install_package(package com.oniimediaworks.lilac.quicksetting.flashlight quicksettings)
 
 add_subdirectory(kauth)

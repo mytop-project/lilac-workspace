@@ -7,8 +7,8 @@
 
 import QtQuick
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.mobileshell as MobileShell
-import plasma.applet.org.kde.plasma.mobile.homescreen.folio as Folio
+import com.oniimediaworks.rainbow.mobileshell as MobileShell
+import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import "./delegate"
 import "./private"
 

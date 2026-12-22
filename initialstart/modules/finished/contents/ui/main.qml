@@ -7,7 +7,7 @@ import QtQuick.Layouts 1.15
 
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.mobileinitialstart.initialstart
+import com.oniimediaworks.lilac.initialstart.initialstart
 
 InitialStartModule {
     name: i18n("Complete!")

@@ -4,10 +4,10 @@
 import QtQuick
 import QtQuick.Window
 
-import org.kde.plasma.private.mobileshell.state as MobileShellState
-import org.kde.taskmanager as TaskManager
-import org.kde.plasma.quicksetting.record
-import org.kde.plasma.private.mobileshell.quicksettingsplugin as QS
+import com.oniimediaworks.rainbow.mobileshell.state as MobileShellState
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
+import com.oniimediaworks.lilac.quicksetting.record
+import com.oniimediaworks.rainbow.mobileshell.quicksettingsplugin as QS
 
 QS.QuickSetting {
     id: root

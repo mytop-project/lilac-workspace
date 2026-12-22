@@ -27,6 +27,6 @@ private:
     KSharedConfig::Ptr m_config;
 };
 
-K_PLUGIN_CLASS_WITH_JSON(KCMMobileShell, "kcm_mobileshell.json")
+K_PLUGIN_CLASS_WITH_JSON(KCMMobileShell, "kcm_lilac_shell.json")
 
 #include "kcm.moc"
