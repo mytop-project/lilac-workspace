@@ -8,7 +8,7 @@ apk add --no-cache "$dir"/onii-lilac-shell-[0-9]*.apk
 echo "--- installed: $(apk info -e onii-lilac-shell plasma-mobile | tr '\n' ' ')"
 # Stock Plasma Mobile's files are untouched: apk would refuse a file owned by another package, and this lists ours.
 apk info -L onii-lilac-shell | sed -n '2,$p' > /tmp/ours.txt
-grep -v '^usr/lib/lilac/' /tmp/ours.txt && { echo "files outside /usr/lib/lilac" >&2; exit 1; } || true
+grep -v -e '^usr/lib/lilac/' -e '^usr/share/dbus-1/system-services/com.oniimediaworks.lilac.' -e '^usr/share/dbus-1/system.d/com.oniimediaworks.lilac.' -e '^usr/share/polkit-1/actions/com.oniimediaworks.lilac.' /tmp/ours.txt && { echo "files outside /usr/lib/lilac" >&2; exit 1; } || true
 echo "files in onii-lilac-shell: $(wc -l < /tmp/ours.txt)"
 apk verify plasma-mobile >/dev/null 2>&1 && echo "stock plasma-mobile verifies" || apk audit --system 2>/dev/null | head -20
 sh /w/packaging/alpine-edge/check-names.sh /usr/lib/lilac /

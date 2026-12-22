@@ -29,8 +29,19 @@ build() {
 
 package() {
 	DESTDIR="$pkgdir" cmake --install "$srcdir/build"
-	# Nothing may land outside the Lilac prefix: stock Plasma Mobile owns the system paths.
-	outside=$(cd "$pkgdir" && find . -mindepth 1 \( -type f -o -type l \) ! -path './usr/lib/lilac/*' | sort)
+	# The flashlight helper's D-Bus system service and policy only work from the system paths, so they move
+	# there; their names are Lilac's own, so stock files are never touched.
+	for d in share/dbus-1/system-services share/dbus-1/system.d share/polkit-1/actions; do
+		for f in "$pkgdir"/usr/lib/lilac/$d/com.oniimediaworks.lilac.*; do
+			[ -e "$f" ] || continue
+			mkdir -p "$pkgdir/usr/$d"; mv "$f" "$pkgdir/usr/$d/"
+		done
+	done
+	# Nothing else may land outside the Lilac prefix: stock Plasma Mobile owns the system paths.
+	outside=$(cd "$pkgdir" && find . -mindepth 1 \( -type f -o -type l \) ! -path './usr/lib/lilac/*' \
+		! -path './usr/share/dbus-1/system-services/com.oniimediaworks.lilac.*' \
+		! -path './usr/share/dbus-1/system.d/com.oniimediaworks.lilac.*' \
+		! -path './usr/share/polkit-1/actions/com.oniimediaworks.lilac.*' | sort)
 	if [ -n "$outside" ]; then
 		echo "files outside /usr/lib/lilac:" >&2; echo "$outside" >&2; return 1
 	fi
