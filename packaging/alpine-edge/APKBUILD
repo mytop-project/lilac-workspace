@@ -1,0 +1,37 @@
+# Lilac's mobile shell (tracker #1012): plasma-mobile 6.8.4 under Lilac and Rainbow names, installed under
+# /usr/lib/lilac beside stock Plasma Mobile. Built only in CI (.github/workflows/alpine-edge.yml) from the
+# checked-out tree in $_srcroot; makedepends come from Alpine's own plasma-mobile APKBUILD (written by CI).
+pkgname=onii-lilac-shell
+pkgver=6.8.4
+pkgrel=${_pkgrel:-0}
+pkgdesc="Lilac mobile shell for Onii Rainbow (Plasma Mobile fork under its own names)"
+url="https://github.com/mytop-project/lilac-workspace"
+arch="aarch64 x86_64"
+license="GPL-2.0-or-later AND LGPL-2.1-or-later"
+# Runtime QML and Frameworks dependencies are the stock shell's; stock Plasma Mobile stays installed beside it.
+depends="plasma-mobile"
+makedepends="$(cat "$startdir/makedepends.generated" 2>/dev/null)"
+options="!check !fhs"
+source=""
+
+build() {
+	cmake -B "$srcdir/build" -S "$_srcroot" -G Ninja \
+		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+		-DCMAKE_INSTALL_PREFIX=/usr/lib/lilac \
+		-DKDE_INSTALL_USE_QT_SYS_PATHS=OFF \
+		-DKDE_INSTALL_QMLDIR=lib/qml \
+		-DKDE_INSTALL_PLUGINDIR=lib/plugins \
+		-DBUILD_TESTING=OFF \
+		-DLILAC_RAINBOW_WORKSPACE="${_rainbow_workspace:-OFF}" \
+		-DLILAC_BUILD_KWIN_SESSION=OFF
+	cmake --build "$srcdir/build"
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+	# Nothing may land outside the Lilac prefix: stock Plasma Mobile owns the system paths.
+	outside=$(cd "$pkgdir" && find . -mindepth 1 \( -type f -o -type l \) ! -path './usr/lib/lilac/*' | sort)
+	if [ -n "$outside" ]; then
+		echo "files outside /usr/lib/lilac:" >&2; echo "$outside" >&2; return 1
+	fi
+}

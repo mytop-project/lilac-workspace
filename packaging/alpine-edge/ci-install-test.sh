@@ -1,0 +1,14 @@
+#!/bin/sh
+# Installs onii-lilac-shell beside stock Plasma Mobile in a clean alpine:edge container and runs the name guard.
+set -eu
+arch=$(apk --print-arch); dir=/w/out/$arch
+cp "$dir"/*.rsa.pub /etc/apk/keys/
+apk add --no-cache plasma-mobile >/dev/null
+apk add --no-cache "$dir"/onii-lilac-shell-[0-9]*.apk
+echo "--- installed: $(apk info -e onii-lilac-shell plasma-mobile | tr '\n' ' ')"
+# Stock Plasma Mobile's files are untouched: apk would refuse a file owned by another package, and this lists ours.
+apk info -L onii-lilac-shell | sed -n '2,$p' > /tmp/ours.txt
+grep -v '^usr/lib/lilac/' /tmp/ours.txt && { echo "files outside /usr/lib/lilac" >&2; exit 1; } || true
+echo "files in onii-lilac-shell: $(wc -l < /tmp/ours.txt)"
+apk verify plasma-mobile >/dev/null 2>&1 && echo "stock plasma-mobile verifies" || apk audit --system 2>/dev/null | head -20
+sh /w/packaging/alpine-edge/check-names.sh /usr/lib/lilac /

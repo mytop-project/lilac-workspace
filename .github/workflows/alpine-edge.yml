@@ -31,3 +31,31 @@ jobs:
         with:
           name: alpine-edge-versions-${{ matrix.arch }}
           path: versions.txt
+
+  apk:
+    name: onii-lilac-shell (${{ matrix.arch }})
+    needs: versions
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-24.04}
+          - {arch: aarch64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the apk in alpine:edge
+        run: |
+          set -eu
+          docker run --rm -v "$PWD:/w" -w /w -e PKGREL=${{ github.run_number }} -e GITHUB_SHA alpine:edge sh /w/packaging/alpine-edge/ci-build.sh
+      - name: Install beside stock Plasma Mobile and check names
+        run: |
+          set -eu
+          docker run --rm -v "$PWD:/w" -w /w alpine:edge sh /w/packaging/alpine-edge/ci-install-test.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lilac-shell-alpine-edge-${{ matrix.arch }}-apk
+          path: out/${{ matrix.arch }}/
+          if-no-files-found: error
