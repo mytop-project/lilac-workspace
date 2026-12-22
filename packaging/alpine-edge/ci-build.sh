@@ -5,7 +5,7 @@ apk add --no-cache alpine-sdk curl cmake samurai >/dev/null
 # Build dependencies: exactly what Alpine builds its own plasma-mobile 6.8.4 with.
 curl -fsSL -o /tmp/aports-plasma-mobile.APKBUILD \
     https://gitlab.alpinelinux.org/alpine/aports/-/raw/master/community/plasma-mobile/APKBUILD
-deps=$( (cd /tmp && . ./aports-plasma-mobile.APKBUILD && echo "$makedepends $depends_dev") )
+deps=$( (cd /tmp && . ./aports-plasma-mobile.APKBUILD && set +u; echo "${makedepends:-} ${depends_dev:-}") )
 echo "makedepends from Alpine's plasma-mobile: $deps"
 work=/root/lilac; rm -rf "$work"; mkdir -p "$work"; cp /w/packaging/alpine-edge/APKBUILD "$work/"
 echo "$deps" > "$work/makedepends.generated"
