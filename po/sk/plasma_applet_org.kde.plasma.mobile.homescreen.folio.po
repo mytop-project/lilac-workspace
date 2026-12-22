@@ -4,9 +4,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.phone.homescreen\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-01-16 03:02+0000\n"
-"PO-Revision-Date: 2022-04-08 18:34+0200\n"
-"Last-Translator: Roman Paholik <wizzardsk@gmail.com>\n"
+"POT-Creation-Date: 2026-09-25 02:44+0000\n"
+"PO-Revision-Date: 2026-09-14 20:10+0200\n"
+"Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
@@ -15,16 +15,37 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Lokalize 21.12.3\n"
 
+#: applicationlistmodel.cpp:177
+#, kde-format
+msgctxt "Label indicating app category for all applications"
+msgid "All"
+msgstr "Všetko"
+
+#: applicationlistmodel.cpp:267
+#, kde-format
+msgid "All"
+msgstr "Všetko"
+
 #: dragstate.cpp:14
 #, kde-format
 msgid "Folder"
 msgstr "Priečinok"
 
-#: qml/AppDrawerHeader.qml:73
+#: qml/AppDrawerHeader.qml:99
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search applications…"
 msgstr "Aplikácie"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "All Apps"
+msgstr "Všetky aplikácie"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "Categories"
+msgstr "Kategórie"
 
 #: qml/config.qml:15 qml/settings/ConfigGeneral.qml:235
 #, kde-format
@@ -39,7 +60,7 @@ msgstr "Tento widget nebol nájdený."
 #: qml/delegate/WidgetDelegate.qml:137
 #, kde-format
 msgid "Configure…"
-msgstr "Nastaviť…"
+msgstr "Nastaviť..."
 
 #: qml/delegate/WidgetDelegateConfig.qml:193
 #, kde-format
@@ -61,13 +82,13 @@ msgstr "Odstrániť"
 msgid "Configure widget"
 msgstr "Nastaviť widget"
 
-#: qml/FavouritesBar.qml:232 qml/FavouritesBar.qml:307 qml/FolderView.qml:401
-#: qml/HomeScreenPage.qml:334 qml/HomeScreenPage.qml:418
+#: qml/FavouritesBar.qml:233 qml/FavouritesBar.qml:308 qml/FolderView.qml:401
+#: qml/HomeScreenPage.qml:335 qml/HomeScreenPage.qml:419
 #, kde-format
 msgid "Remove"
 msgstr "Odstrániť"
 
-#: qml/HomeScreenPage.qml:481
+#: qml/HomeScreenPage.qml:482
 #, kde-format
 msgid "Release to configure, drag to move"
 msgstr "Uvoľnite pre konfiguráciu, potiahnite pre presun"
@@ -97,7 +118,7 @@ msgstr "Získať nové widgety…"
 #, kde-format
 msgctxt "@action:button"
 msgid "Get New Widgets…"
-msgstr "Získať nové widgety…"
+msgstr "Získať nové miniaplikácie..."
 
 #: qml/settings/ConfigGeneral.qml:31
 #, kde-format
@@ -107,7 +128,7 @@ msgstr "Ikony"
 #: qml/settings/ConfigGeneral.qml:47
 #, kde-format
 msgid "Application"
-msgstr "Aplikácie"
+msgstr "Aplikácia"
 
 #: qml/settings/ConfigGeneral.qml:63
 #, kde-format
@@ -157,7 +178,7 @@ msgstr "Efekt prechodu stránky"
 #: qml/settings/ConfigGeneral.qml:162
 #, kde-format
 msgid "Slide"
-msgstr "Posúvanie"
+msgstr "Snímka"
 
 #: qml/settings/ConfigGeneral.qml:163
 #, kde-format
@@ -167,12 +188,12 @@ msgstr "Kocka"
 #: qml/settings/ConfigGeneral.qml:164
 #, kde-format
 msgid "Fade"
-msgstr "Stmievanie"
+msgstr "Blednutie"
 
 #: qml/settings/ConfigGeneral.qml:165
 #, kde-format
 msgid "Stack"
-msgstr "Vrstvenie"
+msgstr "Stack"
 
 #: qml/settings/ConfigGeneral.qml:166
 #, kde-format

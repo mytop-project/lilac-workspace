@@ -1,19 +1,20 @@
 # Translation of plasma_org.kde.plasma.mobileinitialstart to Norwegian Nynorsk
 #
+# Karl Ove Hufthammer <karl@huftis.org>, 2023, 2024, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:54+0000\n"
-"PO-Revision-Date: 2024-10-27 14:45+0100\n"
+"POT-Creation-Date: 2026-10-19 03:01+0000\n"
+"PO-Revision-Date: 2026-08-02 19:43+0200\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
-"Language-Team: Norwegian Nynorsk <l10n-no@lister.huftis.org>\n"
+"Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
 "Language: nn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 24.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
@@ -34,9 +35,9 @@ msgid "Opens the initial start wizard without modifying configuration"
 msgstr "Opnar vegvisar for første start, utan å endra oppsettet"
 
 #: main.cpp:36
-#, fuzzy, kde-format
-msgid "© 2024 KDE Community"
-msgstr "© 2023 KDE-fellesskapet"
+#, kde-format
+msgid "© 2026 KDE Community"
+msgstr "© 2026 KDE-fellesskapet"
 
 #: main.cpp:37
 #, kde-format
@@ -48,62 +49,68 @@ msgstr "Devin Lin"
 msgid "Edit APN"
 msgstr "Rediger APN"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:38
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:14
+#: modules/cellular/package/contents/ui/main.qml:145
+#, kde-format
+msgid "Add APN"
+msgstr "Legg til APN"
+
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:60
 #, kde-format
 msgid "Name"
 msgstr "Namn"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:43
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:64
 #, kde-format
 msgid "APN"
 msgstr "APN"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:48
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:68
 #, kde-format
 msgid "Username"
 msgstr "Brukarnamn"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:53
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:72
 #, kde-format
 msgid "Password"
 msgstr "Passord"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:58
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:76
 #, kde-format
 msgid "Network type"
 msgstr "Nettverkstype"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "4G/3G/2G"
 msgstr "4G/3G/2G"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "3G/2G"
 msgstr "3G/2G"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "2G"
 msgstr "2G"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "Only 4G"
 msgstr "Berre 4G"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "Only 3G"
 msgstr "Berre 3G"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "Only 2G"
 msgstr "Berre 2G"
 
-#: modules/cellular/package/contents/ui/EditProfileDialog.qml:59
+#: modules/cellular/package/contents/ui/EditProfileDialog.qml:77
 #, kde-format
 msgid "Any"
 msgstr "Vilkårleg"
@@ -113,7 +120,13 @@ msgstr "Vilkårleg"
 msgid "Cellular"
 msgstr "Mobilnettverk"
 
-#: modules/cellular/package/contents/ui/main.qml:55
+#: modules/cellular/package/contents/ui/main.qml:60
+#: modules/cellular/package/contents/ui/main.qml:68
+#, kde-format
+msgid "Your device does not have a modem available."
+msgstr "Eininga di har ikkje eit modem tilgjengeleg."
+
+#: modules/cellular/package/contents/ui/main.qml:62
 #, kde-format
 msgid ""
 "Please configure your APN below for mobile data, further information will be "
@@ -122,41 +135,31 @@ msgstr ""
 "Set opp APN for mobildata nedanfor. Du finn meir informasjon hos mobil­"
 "leverandøren din."
 
-#: modules/cellular/package/contents/ui/main.qml:57
+#: modules/cellular/package/contents/ui/main.qml:64
 #, kde-format
 msgid "You are connected to the mobile network."
 msgstr "Du er kopla til mobilnettverket."
 
-#: modules/cellular/package/contents/ui/main.qml:59
+#: modules/cellular/package/contents/ui/main.qml:66
 #, kde-format
 msgid "Please insert a SIM card into your device."
 msgstr "Set inn eit SIM-kort i eininga."
 
-#: modules/cellular/package/contents/ui/main.qml:61
-#, kde-format
-msgid "Your device does not have a modem available."
-msgstr "Eininga di har ikkje eit modem tilgjengeleg."
-
-#: modules/cellular/package/contents/ui/main.qml:73
+#: modules/cellular/package/contents/ui/main.qml:80
 #, kde-format
 msgid "Mobile Data"
 msgstr "Mobildata"
 
-#: modules/cellular/package/contents/ui/main.qml:116
+#: modules/cellular/package/contents/ui/main.qml:128
 #, kde-format
 msgid "Edit"
 msgstr "Rediger"
 
-#: modules/cellular/package/contents/ui/main.qml:124
+#: modules/cellular/package/contents/ui/main.qml:136
 #: modules/wifi/package/contents/ui/ConnectionItemDelegate.qml:101
 #, kde-format
 msgid "Delete"
 msgstr "Slett"
-
-#: modules/cellular/package/contents/ui/main.qml:133
-#, kde-format
-msgid "Add APN"
-msgstr "Legg til APN"
 
 #: modules/finished/contents/ui/main.qml:13
 #, kde-format
@@ -168,28 +171,28 @@ msgstr "Ferdig!"
 msgid "Your device is now ready. <br /><br />Enjoy <b>%1</b>!"
 msgstr "Eininga er no klar til bruk.<br /><br />Kos deg med <b>%1</b>!"
 
-#: modules/prepare/package/contents/ui/main.qml:17
+#: modules/prepare/package/contents/ui/main.qml:18
 #, kde-format
 msgid "Before we get started…"
 msgstr "Før me set i gang …"
 
-#: modules/prepare/package/contents/ui/main.qml:49
+#: modules/prepare/package/contents/ui/main.qml:50
 #, kde-format
 msgid ""
 "Adjust the screen brightness to be comfortable for the installation process."
 msgstr "Juster lysstyrken slik at han er behageleg."
 
-#: modules/prepare/package/contents/ui/main.qml:105
+#: modules/prepare/package/contents/ui/main.qml:106
 #, kde-format
 msgid "Adjust the size of elements on the screen."
 msgstr "Juster storleiken på skjermelementa."
 
-#: modules/prepare/package/contents/ui/main.qml:116
+#: modules/prepare/package/contents/ui/main.qml:117
 #, kde-format
 msgid "Display Scaling"
 msgstr "Skjermskalering"
 
-#: modules/prepare/package/contents/ui/main.qml:136
+#: modules/prepare/package/contents/ui/main.qml:137
 #, kde-format
 msgid "Dark Theme"
 msgstr "Mørkt tema"
@@ -197,17 +200,17 @@ msgstr "Mørkt tema"
 #: modules/systemnavigation/contents/ui/main.qml:15
 #, kde-format
 msgid "System Navigation"
-msgstr ""
+msgstr "System­navigering"
 
 #: modules/systemnavigation/contents/ui/main.qml:40
 #, kde-format
 msgid "Choose a method to navigate around the system."
-msgstr ""
+msgstr "Vel korleis du vil navigera i systemet."
 
 #: modules/systemnavigation/contents/ui/main.qml:49
 #, kde-format
 msgid "Gesture navigation"
-msgstr ""
+msgstr "Fingernavigering"
 
 #: modules/systemnavigation/contents/ui/main.qml:50
 #, kde-format
@@ -215,21 +218,23 @@ msgid ""
 "Swipe up from the bottom to see running applications. Flick to go to the "
 "home screen."
 msgstr ""
+"Sveip opp frå botnen for å sjå programma som køyrer. Dra fort for å gå til "
+"heimeskjermen."
 
 #: modules/systemnavigation/contents/ui/main.qml:70
 #, kde-format
 msgid "Button navigation"
-msgstr ""
+msgstr "Knappenavigering"
 
 #: modules/systemnavigation/contents/ui/main.qml:71
 #, kde-format
 msgid "Use buttons on a navigation bar to navigate the system."
-msgstr ""
+msgstr "Bruk knappane på navigasjonslinja for å navigera i systemet."
 
 #: modules/systemnavigation/contents/ui/main.qml:93
 #, kde-format
 msgid "This can later be changed in the settings."
-msgstr ""
+msgstr "Du kan endra dette seinare i innstillingane."
 
 #: modules/time/package/contents/ui/main.qml:15
 #, kde-format
@@ -242,6 +247,7 @@ msgid "Select your time zone and preferred time format."
 msgstr "Vel tidssone og føretrekt format for klokkeslett."
 
 # skip-rule: klammeform
+# skip-rule: bokmålsord
 #: modules/time/package/contents/ui/main.qml:50
 #, kde-format
 msgid "24-Hour Format"
@@ -253,21 +259,19 @@ msgid "Invalid input."
 msgstr "Ugyldige inndata."
 
 #: modules/wifi/package/contents/ui/ConnectionItemDelegate.qml:78
-#, fuzzy, kde-format
-#| msgid "Connect to"
+#, kde-format
 msgid "Connect"
 msgstr "Kopla til"
 
 #: modules/wifi/package/contents/ui/ConnectionItemDelegate.qml:85
-#, fuzzy, kde-format
-#| msgid "Connect to"
+#, kde-format
 msgid "Disconnect"
-msgstr "Kopla til"
+msgstr "Kopla frå"
 
 #: modules/wifi/package/contents/ui/ConnectionItemDelegate.qml:92
 #, kde-format
 msgid "Configure"
-msgstr ""
+msgstr "Set opp"
 
 #: modules/wifi/package/contents/ui/ConnectionItemDelegate.qml:125
 #, kde-format
@@ -299,7 +303,7 @@ msgstr "Velkommen til<br/><b>Plasma Mobile</b>"
 msgid "Powered by<br/><b>%1</b>"
 msgstr "Driven av<br/><b>%1</b>"
 
-#: qml/LandingComponent.qml:152 qml/Wizard.qml:303
+#: qml/LandingComponent.qml:152 qml/Wizard.qml:297
 #, kde-format
 msgid "Next"
 msgstr "Neste"
@@ -309,12 +313,12 @@ msgstr "Neste"
 msgid "Initial Start"
 msgstr "Første start"
 
-#: qml/Wizard.qml:284
+#: qml/Wizard.qml:278
 #, kde-format
 msgid "Back"
 msgstr "Tilbake"
 
-#: qml/Wizard.qml:320
+#: qml/Wizard.qml:314
 #, kde-format
 msgid "Finish"
 msgstr "Fullfør"

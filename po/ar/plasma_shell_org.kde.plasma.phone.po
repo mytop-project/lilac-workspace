@@ -1,13 +1,13 @@
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-mobile package.
-# SPDX-FileCopyrightText: 2023, 2025 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+# SPDX-FileCopyrightText: 2023, 2025, 2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-12-14 00:43+0000\n"
-"PO-Revision-Date: 2025-10-07 09:02+0400\n"
+"POT-Creation-Date: 2026-10-22 02:47+0000\n"
+"PO-Revision-Date: 2026-08-10 14:47+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Lokalize 25.12.3\n"
 
 #: contents/applet/AppletError.qml:168
 msgid "Copy to Clipboard"
@@ -30,7 +30,7 @@ msgstr "استعرض تفاصيل الخطأ…"
 msgid "Open %1"
 msgstr "افتح %1"
 
-#: contents/configuration/AppletConfiguration.qml:90
+#: contents/configuration/AppletConfiguration.qml:96
 msgctxt "The title of the applet configuration window"
 msgid "Configure %1"
 msgstr "اضبط %1"
@@ -77,13 +77,53 @@ msgstr "احصل على ملحقات جديدة..."
 msgid "Layout changes have been restricted by the system administrator"
 msgstr "قُيد تغييرات التخطيط من قبل مسؤول النظام "
 
-#: contents/lockscreen/LockScreenState.qml:31
+#: contents/lockscreen/Keypad.qml:174
+msgid "Backspace"
+msgstr "مسافة للخلف"
+
+#: contents/lockscreen/Keypad.qml:175
+msgid "Enter"
+msgstr "أدخل"
+
+#: contents/lockscreen/LockScreenContent.qml:27
+msgid "Flashlight"
+msgstr "كشاف"
+
+#: contents/lockscreen/LockScreenContent.qml:28
+msgid "Camera"
+msgstr "كاميرا"
+
+#: contents/lockscreen/LockScreenState.qml:37
 msgid "Enter PIN"
 msgstr "أدخل رقم التعريفي الشخصي"
 
-#: contents/lockscreen/LockScreenState.qml:32
+#: contents/lockscreen/LockScreenState.qml:38
 msgid "Wrong PIN"
 msgstr "رقم التعريف الشخصي خاطئ"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keypad"
+msgstr "اعرض لوح المفاتيح"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keyboard"
+msgstr "اعرض لوحة المفاتيح"
+
+#: contents/logout/Logout.qml:141
+msgid "Restart"
+msgstr "أعد التّشغيل"
+
+#: contents/logout/Logout.qml:150
+msgid "Shut Down"
+msgstr "أطفئ"
+
+#: contents/logout/Logout.qml:159
+msgid "Log Out"
+msgstr "اخرج"
+
+#: contents/logout/Logout.qml:175
+msgid "Cancel"
+msgstr "ألغِ"
 
 #: contents/views/Panel.qml:318
 msgid "Panel Focus Indicator"

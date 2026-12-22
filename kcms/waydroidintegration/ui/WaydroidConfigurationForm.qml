@@ -9,11 +9,11 @@ import QtQuick.Controls 2.15 as QQC2
 
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard 1.0 as FormCard
-import org.kde.plasma.components 3.0 as PC3
 import org.kde.plasma.private.mobileshell.waydroidintegrationplugin as AIP
 
 ColumnLayout {
     id: root
+    readonly property bool stopping: AIP.WaydroidDBusClient.sessionStatus === AIP.WaydroidDBusClient.SessionStopping
 
     FormCard.FormHeader {
         title: i18n("General information")
@@ -23,7 +23,7 @@ ColumnLayout {
         FormCard.FormTextDelegate {
             text: i18n("IP address")
             description: AIP.WaydroidDBusClient.ipAddress
-            trailing: PC3.Button {
+            trailing: QQC2.Button {
                 visible: AIP.WaydroidDBusClient.ipAddress !== ""
                 text: i18n("Copy")
                 icon.name: 'edit-copy-symbolic'
@@ -32,12 +32,23 @@ ColumnLayout {
         }
 
         FormCard.FormTextDelegate {
-            text: i18n("Waydroid status")
-            description: i18n("Running")
+            id: waydroidStatusInfo
 
-            trailing: PC3.Button {
-                text: i18n("Stop session")
-                onClicked: AIP.WaydroidDBusClient.stopSession()
+            text: i18n("Waydroid status")
+            description: root.stopping
+                ? i18n("Stopping...")
+                : i18n("Running")
+
+            trailing: RowLayout {
+                QQC2.BusyIndicator {
+                    visible: root.stopping
+                    running: root.stopping
+                }
+                QQC2.Button {
+                    visible: !root.stopping
+                    text: i18n("Stop session")
+                    onClicked: AIP.WaydroidDBusClient.stopSession()
+                }
             }
         }
 

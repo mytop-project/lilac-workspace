@@ -50,6 +50,10 @@ class HomeScreenState : public QObject
     Q_PROPERTY(qreal pageContentWidth READ pageContentWidth NOTIFY pageContentWidthChanged)
     Q_PROPERTY(qreal pageContentHeight READ pageContentHeight NOTIFY pageContentHeightChanged)
 
+    Q_PROPERTY(qreal favouritesBarWidth READ favouritesBarWidth WRITE setFavouritesBarWidth NOTIFY favouritesBarWidthChanged)
+    Q_PROPERTY(qreal favouritesBarHeight READ favouritesBarHeight WRITE setFavouritesBarHeight NOTIFY favouritesBarHeightChanged)
+    Q_PROPERTY(qreal favouritesBarDistanceFromEdge READ favouritesBarDistanceFromEdge WRITE setFavouritesBarDistanceFromEdge NOTIFY favouritesBarDistanceFromEdgeChanged)
+
     // cell measurements
     Q_PROPERTY(qreal pageCellWidth READ pageCellWidth NOTIFY pageCellWidthChanged)
     Q_PROPERTY(qreal pageCellHeight READ pageCellHeight NOTIFY pageCellHeightChanged)
@@ -70,6 +74,9 @@ class HomeScreenState : public QObject
 
     Q_PROPERTY(qreal appDrawerOpenProgress READ appDrawerOpenProgress NOTIFY appDrawerOpenProgressChanged)
     Q_PROPERTY(qreal appDrawerY READ appDrawerY WRITE setAppDrawerY NOTIFY appDrawerYChanged)
+    Q_PROPERTY(qreal appDrawerPageX READ appDrawerPageX WRITE setAppDrawerPageX NOTIFY appDrawerPageXChanged)
+    Q_PROPERTY(qreal appDrawerPageWidth READ appDrawerPageWidth WRITE setAppDrawerPageWidth NOTIFY appDrawerPageWidthChanged)
+    Q_PROPERTY(int appDrawerPageCount READ appDrawerPageCount WRITE setAppDrawerPageCount NOTIFY appDrawerPageCountChanged)
 
     Q_PROPERTY(qreal searchWidgetOpenProgress READ searchWidgetOpenProgress NOTIFY searchWidgetOpenProgressChanged)
     Q_PROPERTY(qreal searchWidgetY READ searchWidgetY WRITE setSearchWidgetY NOTIFY searchWidgetYChanged)
@@ -79,6 +86,7 @@ class HomeScreenState : public QObject
 
     Q_PROPERTY(int currentPage READ currentPage NOTIFY pageNumChanged)
     Q_PROPERTY(int currentFolderPage READ currentFolderPage NOTIFY folderPageNumChanged)
+    Q_PROPERTY(int currentAppDrawerPage READ currentAppDrawerPage NOTIFY appDrawerPageNumChanged)
 
     Q_PROPERTY(bool isDraggingDelegate READ isDraggingDelegate NOTIFY isDraggingDelegateChanged)
 
@@ -90,6 +98,7 @@ public:
         SwipingOpenAppDrawer,
         SwipingCloseAppDrawer,
         SwipingAppDrawerGrid,
+        SwipingAppDrawerPage,
         SwipingOpenSearchWidget,
         SwipingCloseSearchWidget,
         SwipingFolderPages,
@@ -180,6 +189,15 @@ public:
     qreal pageContentHeight() const;
     void calculatePageContentHeight();
 
+    qreal favouritesBarWidth() const;
+    void setFavouritesBarWidth(qreal favouritesBarWidth);
+
+    qreal favouritesBarHeight() const;
+    void setFavouritesBarHeight(qreal favouritesBarHeight);
+
+    qreal favouritesBarDistanceFromEdge() const;
+    void setFavouritesBarDistanceFromEdge(qreal favouritesBarDistanceFromEdge);
+
     qreal pageCellWidth() const;
     void calculatePageCellWidth();
 
@@ -230,6 +248,15 @@ public:
     qreal appDrawerY();
     void setAppDrawerY(qreal appDrawerY);
 
+    qreal appDrawerPageX();
+    void setAppDrawerPageX(qreal appDrawerPageX);
+
+    qreal appDrawerPageWidth() const;
+    void setAppDrawerPageWidth(qreal appDrawerPageWidth);
+
+    int appDrawerPageCount() const;
+    void setAppDrawerPageCount(int count);
+
     // between 0-1, the progress for the opening of the search widget
     qreal searchWidgetOpenProgress();
 
@@ -260,6 +287,11 @@ public:
 
     int currentFolderPage();
 
+    int currentAppDrawerPage();
+
+    int currentAppDrawerPage() const;
+    void setCurrentAppDrawerPage(int page);
+
     // Whether something is being dragged (either from SwipeArea or Drag & Drop)
     bool isDraggingDelegate();
 
@@ -289,6 +321,9 @@ Q_SIGNALS:
     void pageHeightChanged();
     void pageContentWidthChanged();
     void pageContentHeightChanged();
+    void favouritesBarWidthChanged();
+    void favouritesBarHeightChanged();
+    void favouritesBarDistanceFromEdgeChanged();
     void pageCellWidthChanged();
     void pageCellHeightChanged();
     void pageDelegateLabelHeightChanged();
@@ -304,6 +339,9 @@ Q_SIGNALS:
     void settingsOpenProgressChanged();
     void appDrawerOpenProgressChanged();
     void appDrawerYChanged();
+    void appDrawerPageXChanged();
+    void appDrawerPageWidthChanged();
+    void appDrawerPageCountChanged();
     void appDrawerClosed();
     void appDrawerOpened();
     void searchWidgetOpenProgressChanged();
@@ -320,6 +358,7 @@ Q_SIGNALS:
     void delegateDragFromWidgetListStarted(QString appletPluginId);
     void pageNumChanged();
     void folderPageNumChanged();
+    void appDrawerPageNumChanged();
     void isDraggingDelegateChanged();
 
     void leftCurrentFolder();
@@ -338,6 +377,8 @@ public Q_SLOTS:
     void goToFolderPage(int page, bool snap);
     void openFolder(qreal delegateX, qreal delegateY, FolioApplicationFolder *folder);
     void closeFolder();
+
+    void goToAppDrawerPage(int page, bool snap);
 
     void openSettingsView();
     void closeSettingsView();
@@ -400,6 +441,10 @@ private:
     qreal m_pageContentWidth{0};
     qreal m_pageContentHeight{0};
 
+    qreal m_favouritesBarWidth{0};
+    qreal m_favouritesBarHeight{0};
+    qreal m_favouritesBarDistanceFromEdge{0};
+
     qreal m_pageCellWidth{0};
     qreal m_pageCellHeight{0};
     qreal m_pageDelegateLabelHeight{0};
@@ -418,6 +463,9 @@ private:
 
     qreal m_appDrawerOpenProgress{0};
     qreal m_appDrawerY{0};
+    qreal m_appDrawerPageX{0};
+    qreal m_appDrawerPageWidth{0};
+    int m_appDrawerPageCount{1};
     qreal m_searchWidgetOpenProgress{0};
     qreal m_searchWidgetY{0};
     qreal m_delegateDragX{0};
@@ -428,12 +476,14 @@ private:
 
     int m_pageNum{0};
     int m_folderPageNum{0};
+    int m_appDrawerPageNum{0};
 
     bool m_movingUp{false};
     bool m_movingRight{false};
 
     QPropertyAnimation *m_openAppDrawerAnim{nullptr};
     QPropertyAnimation *m_closeAppDrawerAnim{nullptr};
+    QPropertyAnimation *m_appDrawerPageAnim{nullptr};
     QPropertyAnimation *m_openSearchWidgetAnim{nullptr};
     QPropertyAnimation *m_closeSearchWidgetAnim{nullptr};
     QPropertyAnimation *m_pageAnim{nullptr};

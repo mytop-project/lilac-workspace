@@ -15,21 +15,33 @@
   <name xml:lang="ca">Espai de treball del Plasma Mobile de KDE</name>
   <name xml:lang="ca-valencia">Espai de treball Plasma Mobile de KDE</name>
   <name xml:lang="cs">Rozhraní KDE Plasma Mobile</name>
+  <name xml:lang="de">KDE Plasma Mobile-Umgebung</name>
+  <name xml:lang="el">Κέλυφος KDE Plasma Mobile</name>
   <name xml:lang="es">Entorno KDE Plasma Móvil</name>
   <name xml:lang="eu">KDE Plasma Mugikor Oskola</name>
   <name xml:lang="fi">KDE Plasma Mobile -käyttöliittymä</name>
   <name xml:lang="fr">Shell pour KDE Plasma Mobile</name>
   <name xml:lang="he">מעטפת לניידים של פלזמה מבית KDE</name>
+  <name xml:lang="hu">KDE Plasma Mobile felület</name>
   <name xml:lang="ia">KDE Plasma Mobile Shell (Shell de Plasma KDE Mobile)</name>
+  <name xml:lang="is">KDE Plasma snjalltækjaskel</name>
   <name xml:lang="it">Shell Plasma Mobile di KDE</name>
   <name xml:lang="ka">KDE Plasma Mobile-ის გარსი</name>
   <name xml:lang="ko">KDE Plasma 모바일 셸</name>
+  <name xml:lang="lv">KDE „Plasma Mobile“ čaula</name>
   <name xml:lang="nl">KDE Plasma Mobiel-shell</name>
+  <name xml:lang="pl">Powłoka Przenośnej Plazmy KDE</name>
   <name xml:lang="pt-BR">Shell do KDE Plasma Mobile</name>
+  <name xml:lang="ru">Оболочка KDE Plasma Mobile</name>
   <name xml:lang="sk">Prostredie KDE Plasma Mobile</name>
   <name xml:lang="sl">KDE Plasma Mobile Shell</name>
+  <name xml:lang="sr">КДЕ шкољка мобилне Плазме</name>
+  <name xml:lang="sr-Latn">KDE školjka mobilne Plasme</name>
+  <name xml:lang="sr-ijekavian">КДЕ шкољка мобилне Плазме</name>
+  <name xml:lang="sr-ijekavianlatin">KDE školjka mobilne Plasme</name>
   <name xml:lang="sv">KDE Plasma mobilskal</name>
   <name xml:lang="tr">KDE Plasma Cep Kabuğu</name>
+  <name xml:lang="ug">KDE Plasma كۆچمە Shell</name>
   <name xml:lang="uk">Оболонка Мобільної Плазми KDE</name>
   <name xml:lang="zh-CN">KDE Plasma Mobile Shell</name>
   <name xml:lang="zh-TW">KDE Plasma 行動殼層</name>
@@ -38,21 +50,33 @@
   <summary xml:lang="ca">Espai de treball del Plasma de KDE per a dispositius de factor de forma mòbil</summary>
   <summary xml:lang="ca-valencia">Espai de treball Plasma de KDE per a dispositius de factor de forma mòbil</summary>
   <summary xml:lang="cs">Prostředí Plasma od KDE pro zařízení s mobilním rozhraním</summary>
+  <summary xml:lang="de">Plasma-Umgebung von KDE für Mobilgeräte</summary>
+  <summary xml:lang="el">Το κέλυφος Plasma του KDE για κινητές συσκευές</summary>
   <summary xml:lang="es">Entorno de Plasma de KDE para dispositivos con factor de forma móvil</summary>
   <summary xml:lang="eu">Mugikor forma faktorea duten gailuetarako KDEren Plasma Oskola</summary>
   <summary xml:lang="fi">KDE Plasman käyttöliittymä mobiililaitteille</summary>
   <summary xml:lang="fr">Shell pour KDE Plasma pour les périphériques de format mobile</summary>
   <summary xml:lang="he">מעטפת פלזמה מבית KDE למכשירים בתצורת ניוד</summary>
+  <summary xml:lang="hu">A KDE Plasma felülete mobileszközökhöz</summary>
   <summary xml:lang="ia">Shell  de Plasma per dispositivos de factor de forma mobile</summary>
+  <summary xml:lang="is">Plasma-skel frá KDE fyrir farsíma og snjalltæki</summary>
   <summary xml:lang="it">Shell Plasma di KDE per dispositivi mobili</summary>
   <summary xml:lang="ka">KDE's Plasma-ის გარსი მობილური ფორმფაქტორის მქონე მოწყობილობებისთვის</summary>
   <summary xml:lang="ko">KDE의 모바일 장치를 위한 Plasma 셸</summary>
+  <summary xml:lang="lv">KDE „Plasma“ čaula ierīcēm ar maziem ekrāniem</summary>
   <summary xml:lang="nl">Plasma-shell van KDE voor apparaten met mobiele vormfactor</summary>
+  <summary xml:lang="pl">Powłoka Plazmy KDE dla urządzeń przenośnych</summary>
   <summary xml:lang="pt-BR">Shell do Plasma do KDE para dispositivos móveis</summary>
+  <summary xml:lang="ru">Оболочка Plasma от KDE для устройств мобильного форм-фактора</summary>
   <summary xml:lang="sk">Prostredie KDE Plasma pre mobilné zariadenia</summary>
   <summary xml:lang="sl">KDE's Plasma shell za mobilne naprave</summary>
+  <summary xml:lang="sr">плазма шкољка из КДЕ‑а за уређаје мобилног облика</summary>
+  <summary xml:lang="sr-Latn">plasma školjka iz KDE‑a za uređaje mobilnog oblika</summary>
+  <summary xml:lang="sr-ijekavian">плазма шкољка из КДЕ‑а за уређаје мобилног облика</summary>
+  <summary xml:lang="sr-ijekavianlatin">plasma školjka iz KDE‑a za uređaje mobilnog oblika</summary>
   <summary xml:lang="sv">KDE:s Plasma skal för mobilapparater</summary>
   <summary xml:lang="tr">Taşınabilir biçimdeki aygıtlar için KDE’nin Plasma kabuğu</summary>
+  <summary xml:lang="ug">KDE Plasma نىڭ كۆچمە شەكىلدىكى ئۈسكۈنىدە ئىشلىتىدىغان Shell پىروگراممىسى</summary>
   <summary xml:lang="uk">Оболонка Плазми KDE для пристроїв мобільного форм-фактора</summary>
   <summary xml:lang="zh-CN">KDE Plasma 的手机形态设备外壳程序</summary>
   <summary xml:lang="zh-TW">行動裝置用的 KDE Plasma 殼層</summary>
@@ -70,21 +94,33 @@
       <caption xml:lang="ca">Espai de treball del Plasma Mobile que es fa servir en una pantalla de factor de forma mòbil</caption>
       <caption xml:lang="ca-valencia">Espai de treball Plasma Mobile que s'utilitza en una pantalla de factor de forma mòbil</caption>
       <caption xml:lang="cs">Prostředí Plasma Mobile používané na displeji mobilního zařízení</caption>
+      <caption xml:lang="de">Plasma Mobile Shell auf dem Bildschirm eines Mobilgeräts</caption>
+      <caption xml:lang="el">Το κέλυφος του Plasma Mobile στην οθόνη μιας κινητής συσκευής</caption>
       <caption xml:lang="es">El entorno Plasma Mobile en uso en una pantalla con factor de forma móvil</caption>
       <caption xml:lang="eu">Mugikor forma faktoreko pantaila batean Plasma Mugikor oskola erabiltzen</caption>
       <caption xml:lang="fi">Plasma Mobilen käyttöliittymä käytössä mobiilinäytöllä</caption>
       <caption xml:lang="fr">Shell pour Plasma Mobile utilisée sur un écran de périphérique de format mobile</caption>
       <caption xml:lang="he">המעטפת של פלזמה לניידים מיועדת למסכים של מכשירים שמיועדים לניוד</caption>
+      <caption xml:lang="hu">A Plasma Mobile egy mobilkészülék képernyőjén</caption>
       <caption xml:lang="ia">KDE Plasma Mobile Shell e usate sur schermo de factor de forma mobile</caption>
+      <caption xml:lang="is">Plasma Mobile skel notuð á skjái farsíma og snjalltækja</caption>
       <caption xml:lang="it">Shell di Plasma Mobile utilizzata su schermi per dispositivi mobili</caption>
       <caption xml:lang="ka">Plasma Mobile-ის გარსი გამოიყენება მობილური ფორმფაქტორის მქონე ეკრანზე</caption>
       <caption xml:lang="ko">모바일 화면에서 사용 중인 Plasma 모바일 셸</caption>
+      <caption xml:lang="lv">„Plasma Mobile“ čaula tiek izmantota viedtālruņa lieluma ekrānam</caption>
       <caption xml:lang="nl">Plasma Mobiel-shell wordt gebruikt op schermen met een mobiele vormfactor</caption>
+      <caption xml:lang="pl">Powłoka Przenośnej Plazmy jest używana na ekranach urządzeń przenośnych</caption>
       <caption xml:lang="pt-BR">O shell do Plasma Mobile está sendo usado em telas de fator de formato móvel</caption>
+      <caption xml:lang="ru">Оболочка Plasma Mobile, используемая на экране мобильного форм-фактора</caption>
       <caption xml:lang="sk">Prostredie Plasma Mobile používané na obrazovke mobilného zariadenia</caption>
       <caption xml:lang="sl">Plasma Mobile shell uporabljen za zaslon oblikovan za mobilno napravo</caption>
+      <caption xml:lang="sr">Шкољка мобилне Плазме на екрану мобилног облика</caption>
+      <caption xml:lang="sr-Latn">Školjka mobilne Plasme na ekranu mobilnog oblika</caption>
+      <caption xml:lang="sr-ijekavian">Шкољка мобилне Плазме на екрану мобилног облика</caption>
+      <caption xml:lang="sr-ijekavianlatin">Školjka mobilne Plasme na ekranu mobilnog oblika</caption>
       <caption xml:lang="sv">Plasma mobilskal använt på mobilskärm</caption>
       <caption xml:lang="tr">Plasma Cep kabuğu, taşınabilir biçimli bir aygıtta kullanılırken</caption>
+      <caption xml:lang="ug">Plasma Mobile نىڭ كۆچمە شەكىلدىكى ئۈسكۈنىدە ئىشلىتىدىغان Shell پىروگراممىسى</caption>
       <caption xml:lang="uk">Оболонка Мобільної Плазми, яку використовують для екранів мобільного форм-фактора</caption>
       <caption xml:lang="zh-CN">Plasma Mobile 的手机形态设备外壳程序</caption>
       <caption xml:lang="zh-TW">Plasma 行動殼層在行動螢幕上使用</caption>
@@ -93,9 +129,9 @@
   </screenshots>
   <compulsory_for_desktop>KDE</compulsory_for_desktop>
   <releases>
-    <release version="6.6.7" date="2026-10-16"/>
-    <release version="6.6.6" date="2026-07-07"/>
-    <release version="6.6.5" date="2026-05-12"/>
-    <release version="6.6.4" date="2026-04-06"/>
+    <release version="6.8.4" date="2026-12-01"/>
+    <release version="6.8.3" date="2026-11-10"/>
+    <release version="6.8.2" date="2026-10-27"/>
+    <release version="6.8.1" date="2026-10-20"/>
   </releases>
 </component>

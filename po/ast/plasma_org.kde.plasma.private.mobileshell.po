@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-06 02:43+0000\n"
+"POT-Creation-Date: 2026-08-01 00:50+0000\n"
 "PO-Revision-Date: 2023-05-14 22:58+0200\n"
 "Last-Translator: Enol P. <enolp@softastur.org>\n"
 "Language-Team: \n"
@@ -54,17 +54,19 @@ msgstr "Propiedaes"
 msgid "Clear All Notifications"
 msgstr ""
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is on"
 msgid "On"
 msgstr ""
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is off"
 msgid "Off"
 msgstr ""
 
-#: qml/dataproviders/SignalStrengthInfo.qml:17
+#: qml/dataproviders/SignalStrengthInfo.qml:21
 #, kde-format
 msgid "SIM Locked"
 msgstr ""
@@ -148,7 +150,7 @@ msgstr ""
 msgid "configure audio streams"
 msgstr ""
 
-#: qml/popups/volumeosd/VolumeOSD.qml:200
+#: qml/popups/volumeosd/VolumeOSD.qml:225
 #, kde-format
 msgid "Open audio settings"
 msgstr ""

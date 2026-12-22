@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the plasma-mobile package.
-# SPDX-FileCopyrightText: 2022, 2024, 2025 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2022, 2024, 2025, 2026 Tommi Nieminen <translator@legisign.org>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-12-14 00:43+0000\n"
-"PO-Revision-Date: 2025-10-15 19:29+0300\n"
+"POT-Creation-Date: 2026-10-22 02:47+0000\n"
+"PO-Revision-Date: 2026-09-05 11:11+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -29,7 +29,7 @@ msgstr "Näytä virheen yksityiskohdat…"
 msgid "Open %1"
 msgstr "Avaa %1"
 
-#: contents/configuration/AppletConfiguration.qml:90
+#: contents/configuration/AppletConfiguration.qml:96
 msgctxt "The title of the applet configuration window"
 msgid "Configure %1"
 msgstr "%1 – asetukset"
@@ -78,13 +78,53 @@ msgstr "Etsi uusia liitännäisiä…"
 msgid "Layout changes have been restricted by the system administrator"
 msgstr "Järjestelmän ylläpito on rajoittanut asettelumuutoksia"
 
-#: contents/lockscreen/LockScreenState.qml:31
+#: contents/lockscreen/Keypad.qml:174
+msgid "Backspace"
+msgstr "Askelpalautin"
+
+#: contents/lockscreen/Keypad.qml:175
+msgid "Enter"
+msgstr "Kirjoita"
+
+#: contents/lockscreen/LockScreenContent.qml:27
+msgid "Flashlight"
+msgstr "Taskulamppu"
+
+#: contents/lockscreen/LockScreenContent.qml:28
+msgid "Camera"
+msgstr "Kamera"
+
+#: contents/lockscreen/LockScreenState.qml:37
 msgid "Enter PIN"
 msgstr "Anna PIN"
 
-#: contents/lockscreen/LockScreenState.qml:32
+#: contents/lockscreen/LockScreenState.qml:38
 msgid "Wrong PIN"
 msgstr "Väärä PIN"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keypad"
+msgstr "Näytä numeronäppäimistö"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keyboard"
+msgstr "Näytä näppäimistö"
+
+#: contents/logout/Logout.qml:141
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+#: contents/logout/Logout.qml:150
+msgid "Shut Down"
+msgstr "Sammuta"
+
+#: contents/logout/Logout.qml:159
+msgid "Log Out"
+msgstr "Kirjaudu ulos"
+
+#: contents/logout/Logout.qml:175
+msgid "Cancel"
+msgstr "Peru"
 
 #: contents/views/Panel.qml:318
 msgid "Panel Focus Indicator"

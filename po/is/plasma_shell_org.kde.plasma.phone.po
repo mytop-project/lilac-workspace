@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-12-14 00:43+0000\n"
+"POT-Creation-Date: 2026-10-22 02:47+0000\n"
 "PO-Revision-Date: 2025-11-22 12:07+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -30,7 +30,7 @@ msgstr "Skoða villuupplýsingar..."
 msgid "Open %1"
 msgstr "Opna %1"
 
-#: contents/configuration/AppletConfiguration.qml:90
+#: contents/configuration/AppletConfiguration.qml:96
 msgctxt "The title of the applet configuration window"
 msgid "Configure %1"
 msgstr "Grunnstilla %1"
@@ -79,13 +79,55 @@ msgstr "Sækja nýjar viðbætur…"
 msgid "Layout changes have been restricted by the system administrator"
 msgstr "Kerfisstjórinn hefur takmarkað breytingar á framsetningu"
 
-#: contents/lockscreen/LockScreenState.qml:31
+#: contents/lockscreen/Keypad.qml:174
+msgid "Backspace"
+msgstr ""
+
+#: contents/lockscreen/Keypad.qml:175
+#, fuzzy
+#| msgid "Enter PIN"
+msgid "Enter"
+msgstr "Sláðu inn PIN-númer"
+
+#: contents/lockscreen/LockScreenContent.qml:27
+msgid "Flashlight"
+msgstr ""
+
+#: contents/lockscreen/LockScreenContent.qml:28
+msgid "Camera"
+msgstr ""
+
+#: contents/lockscreen/LockScreenState.qml:37
 msgid "Enter PIN"
 msgstr "Sláðu inn PIN-númer"
 
-#: contents/lockscreen/LockScreenState.qml:32
+#: contents/lockscreen/LockScreenState.qml:38
 msgid "Wrong PIN"
 msgstr "Rangt PIN-númer"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keypad"
+msgstr ""
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keyboard"
+msgstr ""
+
+#: contents/logout/Logout.qml:141
+msgid "Restart"
+msgstr ""
+
+#: contents/logout/Logout.qml:150
+msgid "Shut Down"
+msgstr ""
+
+#: contents/logout/Logout.qml:159
+msgid "Log Out"
+msgstr ""
+
+#: contents/logout/Logout.qml:175
+msgid "Cancel"
+msgstr ""
 
 #: contents/views/Panel.qml:318
 msgid "Panel Focus Indicator"

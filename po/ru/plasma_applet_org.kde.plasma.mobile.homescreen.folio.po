@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-01-16 03:02+0000\n"
-"PO-Revision-Date: 2026-02-15 14:32+0200\n"
+"POT-Creation-Date: 2026-09-25 02:44+0000\n"
+"PO-Revision-Date: 2026-10-04 09:38+0200\n"
 "Last-Translator: Alexander Yavorskiy <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -17,18 +17,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.08.1\n"
+
+#: applicationlistmodel.cpp:177
+#, kde-format
+msgctxt "Label indicating app category for all applications"
+msgid "All"
+msgstr "Все"
+
+#: applicationlistmodel.cpp:267
+#, kde-format
+msgid "All"
+msgstr "Все"
 
 #: dragstate.cpp:14
 #, kde-format
 msgid "Folder"
 msgstr "Папка"
 
-#: qml/AppDrawerHeader.qml:73
+#: qml/AppDrawerHeader.qml:99
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search applications…"
 msgstr "Поиск приложений…"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "All Apps"
+msgstr "Все приложения"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "Categories"
+msgstr "Категории"
 
 #: qml/config.qml:15 qml/settings/ConfigGeneral.qml:235
 #, kde-format
@@ -65,13 +86,13 @@ msgstr "Удалить виджет"
 msgid "Configure widget"
 msgstr "Настроить виджет"
 
-#: qml/FavouritesBar.qml:232 qml/FavouritesBar.qml:307 qml/FolderView.qml:401
-#: qml/HomeScreenPage.qml:334 qml/HomeScreenPage.qml:418
+#: qml/FavouritesBar.qml:233 qml/FavouritesBar.qml:308 qml/FolderView.qml:401
+#: qml/HomeScreenPage.qml:335 qml/HomeScreenPage.qml:419
 #, kde-format
 msgid "Remove"
 msgstr "Удалить"
 
-#: qml/HomeScreenPage.qml:481
+#: qml/HomeScreenPage.qml:482
 #, kde-format
 msgid "Release to configure, drag to move"
 msgstr "Отпустите для настройки, перетащите для перемещения"
@@ -161,7 +182,7 @@ msgstr "Эффект перехода"
 #: qml/settings/ConfigGeneral.qml:162
 #, kde-format
 msgid "Slide"
-msgstr "Слайды"
+msgstr "Сдвиг"
 
 #: qml/settings/ConfigGeneral.qml:163
 #, kde-format
@@ -171,12 +192,12 @@ msgstr "Куб"
 #: qml/settings/ConfigGeneral.qml:164
 #, kde-format
 msgid "Fade"
-msgstr "Постепенное исчезание"
+msgstr "Растворение"
 
 #: qml/settings/ConfigGeneral.qml:165
 #, kde-format
 msgid "Stack"
-msgstr "Стопки"
+msgstr "Стопка"
 
 #: qml/settings/ConfigGeneral.qml:166
 #, kde-format
@@ -230,12 +251,12 @@ msgstr "Полное"
 #: qml/settings/ConfigGeneral.qml:243
 #, kde-format
 msgid "Export layout"
-msgstr "Экспорт макета"
+msgstr "Экспорт компоновки"
 
 #: qml/settings/ConfigGeneral.qml:252
 #, kde-format
 msgid "Import layout"
-msgstr "Импорт макета"
+msgstr "Импорт компоновки"
 
 #: qml/settings/ConfigGeneral.qml:262
 #, kde-format

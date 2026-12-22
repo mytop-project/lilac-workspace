@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the plasma-mobile package.
-# SPDX-FileCopyrightText: 2022, 2024, 2025 Shinjo Park <kde@peremen.name>
+# SPDX-FileCopyrightText: 2022, 2024, 2025, 2026 Shinjo Park <kde@peremen.name>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-12-14 00:43+0000\n"
-"PO-Revision-Date: 2025-10-09 01:58+0200\n"
+"POT-Creation-Date: 2026-10-22 02:47+0000\n"
+"PO-Revision-Date: 2026-09-28 23:57+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
 "Language: ko\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 24.12.3\n"
+"X-Generator: Lokalize 25.12.3\n"
 
 #: contents/applet/AppletError.qml:168
 msgid "Copy to Clipboard"
@@ -29,7 +29,7 @@ msgstr "자세한 오류 정보 표시…"
 msgid "Open %1"
 msgstr "%1 열기"
 
-#: contents/configuration/AppletConfiguration.qml:90
+#: contents/configuration/AppletConfiguration.qml:96
 msgctxt "The title of the applet configuration window"
 msgid "Configure %1"
 msgstr "%1 설정"
@@ -76,13 +76,53 @@ msgstr "새 플러그인 가져오기…"
 msgid "Layout changes have been restricted by the system administrator"
 msgstr "시스템 관리자가 레이아웃 변경을 제한함"
 
-#: contents/lockscreen/LockScreenState.qml:31
+#: contents/lockscreen/Keypad.qml:174
+msgid "Backspace"
+msgstr "Backspace"
+
+#: contents/lockscreen/Keypad.qml:175
+msgid "Enter"
+msgstr "Enter"
+
+#: contents/lockscreen/LockScreenContent.qml:27
+msgid "Flashlight"
+msgstr "플래시"
+
+#: contents/lockscreen/LockScreenContent.qml:28
+msgid "Camera"
+msgstr "카메라"
+
+#: contents/lockscreen/LockScreenState.qml:37
 msgid "Enter PIN"
 msgstr "PIN 입력"
 
-#: contents/lockscreen/LockScreenState.qml:32
+#: contents/lockscreen/LockScreenState.qml:38
 msgid "Wrong PIN"
 msgstr "잘못된 PIN"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keypad"
+msgstr "키패드 표시"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keyboard"
+msgstr "키보드 표시"
+
+#: contents/logout/Logout.qml:141
+msgid "Restart"
+msgstr "다시 시작"
+
+#: contents/logout/Logout.qml:150
+msgid "Shut Down"
+msgstr "전원 끄기"
+
+#: contents/logout/Logout.qml:159
+msgid "Log Out"
+msgstr "로그아웃"
+
+#: contents/logout/Logout.qml:175
+msgid "Cancel"
+msgstr "취소"
 
 #: contents/views/Panel.qml:318
 msgid "Panel Focus Indicator"

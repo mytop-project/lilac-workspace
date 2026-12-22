@@ -4,32 +4,53 @@
 # Luiz Fernando Ranghetti <elchevive@opensuse.org>, 2022.
 # SPDX-FileCopyrightText: 2024 Geraldo Simiao <geraldosimiao@fedoraproject.org>
 # SPDX-FileCopyrightText: 2025 Guilherme Marçal Silva <guimarcalsilva@gmail.com>
-# SPDX-FileCopyrightText: 2025 Marcus Gama <marcus.gama@gmail.com>
+# SPDX-FileCopyrightText: 2025-2026 Marcus Gama <marcus.gama@kde.org>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-01-16 03:02+0000\n"
-"PO-Revision-Date: 2025-11-16 02:26-0300\n"
-"Last-Translator: Guilherme Marçal Silva <guimarcalsilva@gmail.com>\n"
+"POT-Creation-Date: 2026-09-25 02:44+0000\n"
+"PO-Revision-Date: 2026-08-29 06:46-0300\n"
+"Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.08.3\n"
+"X-Generator: Lokalize 26.08.0\n"
+
+#: applicationlistmodel.cpp:177
+#, kde-format
+msgctxt "Label indicating app category for all applications"
+msgid "All"
+msgstr "Todas"
+
+#: applicationlistmodel.cpp:267
+#, kde-format
+msgid "All"
+msgstr "Todos"
 
 #: dragstate.cpp:14
 #, kde-format
 msgid "Folder"
 msgstr "Pasta"
 
-#: qml/AppDrawerHeader.qml:73
+#: qml/AppDrawerHeader.qml:99
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search applications…"
 msgstr "Pesquisar aplicativos…"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "All Apps"
+msgstr "Todos os aplicativos"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "Categories"
+msgstr "Categorias"
 
 #: qml/config.qml:15 qml/settings/ConfigGeneral.qml:235
 #, kde-format
@@ -66,13 +87,13 @@ msgstr "Remover widget"
 msgid "Configure widget"
 msgstr "Configurar widget"
 
-#: qml/FavouritesBar.qml:232 qml/FavouritesBar.qml:307 qml/FolderView.qml:401
-#: qml/HomeScreenPage.qml:334 qml/HomeScreenPage.qml:418
+#: qml/FavouritesBar.qml:233 qml/FavouritesBar.qml:308 qml/FolderView.qml:401
+#: qml/HomeScreenPage.qml:335 qml/HomeScreenPage.qml:419
 #, kde-format
 msgid "Remove"
 msgstr "Excluir"
 
-#: qml/HomeScreenPage.qml:481
+#: qml/HomeScreenPage.qml:482
 #, kde-format
 msgid "Release to configure, drag to move"
 msgstr "Solte para configurar, arraste para mover"

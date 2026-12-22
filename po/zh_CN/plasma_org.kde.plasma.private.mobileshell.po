@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-06 02:43+0000\n"
+"POT-Creation-Date: 2026-08-01 00:50+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -55,17 +55,19 @@ msgstr "属性"
 msgid "Clear All Notifications"
 msgstr "清除所有通知"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is on"
 msgid "On"
 msgstr "开"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is off"
 msgid "Off"
 msgstr "关"
 
-#: qml/dataproviders/SignalStrengthInfo.qml:17
+#: qml/dataproviders/SignalStrengthInfo.qml:21
 #, kde-format
 msgid "SIM Locked"
 msgstr "SIM 卡已锁定"
@@ -149,7 +151,7 @@ msgstr "静音"
 msgid "configure audio streams"
 msgstr "配置音频流"
 
-#: qml/popups/volumeosd/VolumeOSD.qml:200
+#: qml/popups/volumeosd/VolumeOSD.qml:225
 #, kde-format
 msgid "Open audio settings"
 msgstr "打开音频设置"
@@ -350,25 +352,25 @@ msgstr "当前"
 #, kde-format
 msgctxt "Notification was added minutes ago, keep short"
 msgid "%1m ago"
-msgstr "%1分钟前"
+msgstr "%1 分钟前"
 
 #: qml/widgets/notifications/NotificationsUtils.js:82
 #, kde-format
 msgctxt "seconds remaining, keep short"
 msgid "%1 s remaining"
-msgstr "剩余 %1秒"
+msgstr "剩余 %1 秒"
 
 #: qml/widgets/notifications/NotificationsUtils.js:85
 #, kde-format
 msgctxt "minutes remaining, keep short"
 msgid "%1m remaining"
-msgstr "剩余 %1分钟"
+msgstr "剩余 %1 分钟"
 
 #: qml/widgets/notifications/NotificationsUtils.js:88
 #, kde-format
 msgctxt "hours remaining, keep short"
 msgid "%1h remaining"
-msgstr "剩余 %1小时"
+msgstr "剩余 %1 小时"
 
 #: qml/widgets/notifications/NotificationsWidget.qml:258
 #, kde-format

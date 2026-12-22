@@ -50,7 +50,7 @@ Item {
 
     // called by any delegates when starting drag
     // returns the mapped coordinates to be used in the home screen state
-    function prepareStartDelegateDrag(delegate, item, skipSwipeThreshold) {
+    function prepareStartDelegateDrag(delegate, item, skipSwipeThreshold, hasLabel = false) {
 
         // If the user is prompted with a context menu, they may want to let go, and so we keep the detect swipe threshold.
         // Otherwise, we want to skip detecting a swipe because we know we immediately go into delegate dragging.
@@ -61,7 +61,7 @@ Item {
         if (delegate) {
             delegateDragItem.delegate = delegate;
         }
-        return root.mapFromItem(item, 0, 0);
+        return root.mapFromItem(item, 0, hasLabel ? (folio.HomeScreenState.pageDelegateLabelHeight + folio.HomeScreenState.pageDelegateLabelSpacing) * -0.5 : 0);
     }
 
     function cancelDelegateDrag() {
@@ -130,14 +130,20 @@ Item {
 
             interactive: root.interactive &&
                 settings.homeScreenInteractive &&
-                !dropArea.containsDrag &&
-                (appDrawer.flickable.atYBeginning || // there are cases where contentY > 0 but atYBeginning is true
-                appDrawer.flickable.contentY <= 10 ||
-                // disable the swipe area when we are swiping in the app drawer, and not in drag-and-drop
-                folio.HomeScreenState.swipeState === Folio.HomeScreenState.AwaitingDraggingDelegate ||
-                folio.HomeScreenState.swipeState === Folio.HomeScreenState.DraggingDelegate ||
-                folio.HomeScreenState.swipeState === Folio.HomeScreenState.SwipingAppDrawerGrid ||
-                folio.HomeScreenState.viewState !== Folio.HomeScreenState.AppDrawerView)
+                (!appDrawer.flickable || appDrawer.flickable.swipeAreaEnabled || folio.HomeScreenState.viewState !== Folio.HomeScreenState.AppDrawerView) &&
+                !dropArea.containsDrag
+
+            // we restrict the axis movement to the horizontal axis only when the app drawer is opened and the app grid is scrolled down some
+            // this is so we can still use horizontal swipes to change the page within the app drawer without interfering with the app grid scrolling
+            mode: {
+                if (appDrawer.flickable && (appDrawer.flickable.atYBeginning || // there are cases where contentY > 0 but atYBeginning is true
+                    appDrawer.flickable.contentY + appDrawer.flickable.topMargin <= 10 || folio.HomeScreenState.viewState !== Folio.HomeScreenState.AppDrawerView))
+                {
+                    return MobileShell.SwipeArea.BothAxis
+                } else {
+                    return MobileShell.SwipeArea.HorizontalOnly
+                }
+            }
 
             onSwipeStarted: (currentPos, startPos) => {
                 const deltaX = currentPos.x - startPos.x;
@@ -213,7 +219,8 @@ Item {
                     anchors.topMargin: root.topMargin
                     anchors.leftMargin: folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Left ? 0 : root.leftMargin
                     anchors.rightMargin: folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Right ? 0 : root.rightMargin
-                    anchors.bottomMargin: folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Bottom ? 0 : root.bottomMargin
+                    // when the favorites bar is below the home screen pages, we add an extra bottom margin for better framing and aesthetics
+                    anchors.bottomMargin: folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Bottom ? Kirigami.Units.largeSpacing : root.bottomMargin
 
                     // update the model with page dimensions
                     onWidthChanged: {
@@ -345,14 +352,49 @@ Item {
                     opacity: 1 - folio.HomeScreenState.settingsOpenProgress
                     visible: opacity > 0
 
+                    readonly property int preferredHeight: Math.max(Kirigami.Units.gridUnit * 5, folio.FolioSettings.delegateIconSize + folio.HomeScreenState.pageDelegateLabelSpacing + folio.HomeScreenState.pageDelegateLabelHeight + Kirigami.Units.gridUnit)
+                    readonly property int preferredWidth: Math.max(Kirigami.Units.gridUnit * 5, folio.FolioSettings.delegateIconSize + Kirigami.Units.gridUnit)
+
+                    readonly property real distanceFromEdge: {
+                        switch (folio.HomeScreenState.favouritesBarLocation) {
+                            case Folio.HomeScreenState.Bottom:
+                                // when the favorites bar is at the bottom, we add an extra bottom margin between it and the bottom of the screen for better framing and aesthetics
+                                return Math.max((Kirigami.Units.gridUnit * 2) - root.bottomMargin, 0);
+                            case Folio.HomeScreenState.Right:
+                                return 0;
+                            case Folio.HomeScreenState.Left:
+                                return 0;
+                            default:
+                                return 0;
+                        }
+                    }
+
                     // one is ignored as anchors are set
-                    height: Kirigami.Units.gridUnit * 6
-                    width: Kirigami.Units.gridUnit * 6
+                    height: favouritesBar.preferredHeight
+                    width: favouritesBar.preferredWidth
+
+                    Binding {
+                        target: folio.HomeScreenState
+                        property: "favouritesBarDistanceFromEdge"
+                        value: favouritesBar.distanceFromEdge
+                    }
+
+                    Binding {
+                        target: folio.HomeScreenState
+                        property: "favouritesBarWidth"
+                        value: favouritesBar.width
+                    }
+
+                    Binding {
+                        target: folio.HomeScreenState
+                        property: "favouritesBarHeight"
+                        value: favouritesBar.height
+                    }
 
                     anchors.topMargin: root.topMargin
-                    anchors.bottomMargin: root.bottomMargin
-                    anchors.leftMargin: root.leftMargin
-                    anchors.rightMargin: root.rightMargin
+                    anchors.bottomMargin: root.bottomMargin + (folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Bottom ? distanceFromEdge : 0)
+                    anchors.leftMargin: root.leftMargin + (folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Left ? distanceFromEdge : 0)
+                    anchors.rightMargin: root.rightMargin + (folio.HomeScreenState.favouritesBarLocation === Folio.HomeScreenState.Right ? distanceFromEdge : 0)
 
                     // Keyboard navigation on favorites bar
                     Keys.onPressed: (event) => {
@@ -403,7 +445,7 @@ Item {
                             }
                             PropertyChanges {
                                 target: favouritesBar
-                                height: Kirigami.Units.gridUnit * 6
+                                height: favouritesBar.preferredHeight
                             }
                         }, State {
                             name: "left"
@@ -417,7 +459,7 @@ Item {
                             }
                             PropertyChanges {
                                 target: favouritesBar
-                                width: Kirigami.Units.gridUnit * 6
+                                width: favouritesBar.preferredWidth
                             }
                         }, State {
                             name: "right"
@@ -431,7 +473,7 @@ Item {
                             }
                             PropertyChanges {
                                 target: favouritesBar
-                                width: Kirigami.Units.gridUnit * 6
+                                width: favouritesBar.preferredWidth
                             }
                         }
                     ]
@@ -528,7 +570,7 @@ Item {
                 //       it doesn't mess with app drag and drop from the app drawer
                 y: (opacity > 0) ? animationY : parent.height
 
-                headerHeight: Math.round(Kirigami.Units.gridUnit * 4)
+                headerHeight: appDrawerHeader.implicitHeight
                 headerItem: AppDrawerHeader {
                     id: appDrawerHeader
                     folio: root.folio
@@ -544,7 +586,11 @@ Item {
 
                 // Forward keyboard text to the search bar
                 Keys.onPressed: (event) => {
-                    if (event.text.trim().length > 0) {
+                    if (event.key === Qt.Key_Backspace) {
+                        appDrawerHeader.removeLastSearchCharacter();
+                        appDrawerHeader.forceActiveFocus();
+                        event.accepted = true;
+                    } else if (event.text.trim().length > 0) {
                         appDrawerHeader.addSearchText(event.text);
                         appDrawerHeader.forceActiveFocus();
                         event.accepted = true;
@@ -563,7 +609,7 @@ Item {
 
                     function onAppDrawerClosed() {
                         // reset app drawer position when closed
-                        appDrawer.flickable.contentY = 0;
+                        appDrawer.reset();
                     }
                 }
             }

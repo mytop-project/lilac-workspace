@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-06 02:43+0000\n"
-"PO-Revision-Date: 2026-02-15 14:30+0200\n"
-"Last-Translator: Alexander Yavorskiy <kekcuha@gmail.com>\n"
+"POT-Creation-Date: 2026-08-01 00:50+0000\n"
+"PO-Revision-Date: 2026-11-11 22:58+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -17,17 +17,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.08.0\n"
 
 #: notifications/notificationfileinfo.cpp:169
 #, kde-format
 msgid "Open with %1"
-msgstr "Открыть с помощью %1"
+msgstr "Открыть в %1"
 
 #: notifications/notificationfileinfo.cpp:173
 #, kde-format
 msgid "Open with…"
-msgstr "Открыть с помощью…"
+msgstr "Открыть в…"
 
 #: notifications/notificationfilemenu.cpp:109
 #: qml/widgets/notifications/NotificationJobItem.qml:217
@@ -56,17 +56,19 @@ msgstr "Свойства"
 msgid "Clear All Notifications"
 msgstr "Удалить все уведомления"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is on"
 msgid "On"
 msgstr "Включено"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is off"
 msgid "Off"
 msgstr "Отключено"
 
-#: qml/dataproviders/SignalStrengthInfo.qml:17
+#: qml/dataproviders/SignalStrengthInfo.qml:21
 #, kde-format
 msgid "SIM Locked"
 msgstr "SIM-карта заблокирована"
@@ -111,13 +113,13 @@ msgstr "Открыть дополнительные параметры %1"
 #, kde-format
 msgctxt "volume percentage"
 msgid "%1%"
-msgstr "%1%"
+msgstr "%1 %"
 
 #: qml/popups/volumeosd/ListItemBase.qml:230
 #, kde-format
 msgctxt "only used for sizing, should be widest possible string"
 msgid "100%"
-msgstr "100%"
+msgstr "100 %"
 
 #: qml/popups/volumeosd/StreamListItem.qml:21
 #, kde-format
@@ -150,7 +152,7 @@ msgstr "Выключить звук"
 msgid "configure audio streams"
 msgstr "Настройка аудиопотоков"
 
-#: qml/popups/volumeosd/VolumeOSD.qml:200
+#: qml/popups/volumeosd/VolumeOSD.qml:225
 #, kde-format
 msgid "Open audio settings"
 msgstr "Настроить звук"
@@ -158,7 +160,7 @@ msgstr "Настроить звук"
 #: qml/statusbar/indicators/BatteryIndicator.qml:68
 #, kde-format
 msgid "%1%"
-msgstr "%1%"
+msgstr "%1 %"
 
 #: qml/widgets/krunner/KRunnerScreen.qml:68
 #, kde-format
@@ -289,7 +291,7 @@ msgstr "%1/с"
 #, kde-format
 msgctxt "Percentage of a job"
 msgid "%1%"
-msgstr "%1%"
+msgstr "%1 %"
 
 #: qml/widgets/notifications/NotificationJobItem.qml:130
 #, kde-format
@@ -375,19 +377,19 @@ msgstr "%1 мин назад"
 #, kde-format
 msgctxt "seconds remaining, keep short"
 msgid "%1 s remaining"
-msgstr "до окончания %1 сек"
+msgstr "осталось %1 с"
 
 #: qml/widgets/notifications/NotificationsUtils.js:85
 #, kde-format
 msgctxt "minutes remaining, keep short"
 msgid "%1m remaining"
-msgstr "до окончания %1 мин"
+msgstr "осталось %1 мин"
 
 #: qml/widgets/notifications/NotificationsUtils.js:88
 #, kde-format
 msgctxt "hours remaining, keep short"
 msgid "%1h remaining"
-msgstr "до окончания %1 ч"
+msgstr "осталось %1 ч"
 
 #: qml/widgets/notifications/NotificationsWidget.qml:258
 #, kde-format

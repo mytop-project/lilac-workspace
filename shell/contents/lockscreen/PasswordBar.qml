@@ -9,6 +9,7 @@ import org.kde.plasma.workspace.keyboardlayout 1.0
 import org.kde.plasma.workspace.keyboardlayout 1.0 as Keyboards
 
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
 
 Rectangle {
     id: root
@@ -43,6 +44,9 @@ Rectangle {
             }
             while (root.lockScreenState.password.length > dotDisplayModel.count) {
                 dotDisplayModel.append({"char": root.lockScreenState.password.charAt(dotDisplayModel.count)});
+            }
+            for (let i = 0; i < dotDisplayModel.count; ++i) {
+                dotDisplayModel.setProperty(i, "char", root.lockScreenState.password.charAt(i));
             }
         }
     }
@@ -116,6 +120,7 @@ Rectangle {
         focus: root.isKeypadOpen && root.lockScreenState.isKeyboardMode
         z: 1
         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhSensitiveData
+        readOnly: root.lockScreenState.waitingForAuth
 
         onFocusChanged: {
             if (focus) {
@@ -124,7 +129,6 @@ Rectangle {
         }
 
         property bool externalEdit: false
-        property string prevText: ""
 
         Connections {
             target: root.lockScreenState
@@ -133,6 +137,7 @@ Rectangle {
                 if (textField.text != root.lockScreenState.password) {
                     textField.externalEdit = true;
                     textField.text = root.lockScreenState.password;
+                    textField.externalEdit = false;
                 }
             }
         }
@@ -144,17 +149,21 @@ Rectangle {
         }
 
         onTextChanged: {
-            if (!externalEdit) {
-                if (prevText.length > text.length) { // backspace
-                    for (let i = 0; i < (prevText.length - text.length); i++) {
-                        root.backspace();
-                    }
-                } else if (text.length > 0) { // key enter
-                    root.keyPress(text.charAt(text.length - 1));
-                }
+            if (externalEdit) {
+                return;
             }
-            prevText = text;
-            externalEdit = false;
+            if (root.lockScreenState.waitingForAuth) {
+                externalEdit = true;
+                text = root.lockScreenState.password;
+                externalEdit = false;
+                return;
+            }
+
+            const previousPassword = root.lockScreenState.password;
+            root.previewCharIndex = text.length > previousPassword.length && text.startsWith(previousPassword) ? text.length - 1 : -2;
+            root.lockScreenState.resetPinLabel();
+            root.lockScreenState.password = text;
+            letterTimer.restart();
         }
     }
 
@@ -184,6 +193,7 @@ Rectangle {
             implicitWidth: height
             icon.name: root.lockScreenState.isKeyboardMode ? "input-dialpad-symbolic" : "input-keyboard-virtual-symbolic"
             icon.color: 'white'
+            Accessible.name: root.lockScreenState.isKeyboardMode ? i18n("Show keypad") : i18n("Show keyboard")
             onClicked: {
                 root.lockScreenState.isKeyboardMode = !root.lockScreenState.isKeyboardMode;
                 if (root.lockScreenState.isKeyboardMode) {
@@ -223,6 +233,7 @@ Rectangle {
                 model: dotDisplayModel
 
                 Behavior on implicitWidth {
+                    enabled: ShellSettings.Settings.animationsEnabled
                     NumberAnimation { duration: 50 }
                 }
 
@@ -240,7 +251,10 @@ Rectangle {
                     property bool showChar: index === root.previewCharIndex
 
                     Component.onCompleted: {
-                        if (showChar) {
+                        if (!ShellSettings.Settings.animationsEnabled) {
+                            charLabel.scale = showChar ? 1 : 0;
+                            dot.scale = showChar ? 0 : 1;
+                        } else if (showChar) {
                             charAnimation.to = 1;
                             charAnimation.duration = 75;
                             charAnimation.restart();
@@ -251,7 +265,10 @@ Rectangle {
                     }
 
                     onShowCharChanged: {
-                        if (!showChar) {
+                        if (!ShellSettings.Settings.animationsEnabled) {
+                            charLabel.scale = showChar ? 1 : 0;
+                            dot.scale = showChar ? 0 : 1;
+                        } else if (!showChar) {
                             charAnimation.to = 0;
                             charAnimation.duration = 50;
                             charAnimation.restart();

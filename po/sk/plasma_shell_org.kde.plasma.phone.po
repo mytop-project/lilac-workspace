@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_shell_org.kde.plasma.phone\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-12-14 00:43+0000\n"
+"POT-Creation-Date: 2026-10-22 02:47+0000\n"
 "PO-Revision-Date: 2023-07-22 15:27+0200\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -18,17 +18,17 @@ msgstr ""
 
 #: contents/applet/AppletError.qml:168
 msgid "Copy to Clipboard"
-msgstr "Copy to Clipboard"
+msgstr "Skopírovať do schránky"
 
 #: contents/applet/AppletError.qml:191
 msgid "View Error Details…"
-msgstr "View Error Details…"
+msgstr "Zobraziť podrobnosti chyby..."
 
 #: contents/applet/CompactApplet.qml:88
 msgid "Open %1"
-msgstr "Open %1"
+msgstr "Otvoriť %1"
 
-#: contents/configuration/AppletConfiguration.qml:90
+#: contents/configuration/AppletConfiguration.qml:96
 msgctxt "The title of the applet configuration window"
 msgid "Configure %1"
 msgstr "Configure %1"
@@ -77,13 +77,53 @@ msgstr "Získať nové doplnky..."
 msgid "Layout changes have been restricted by the system administrator"
 msgstr "Zmeny rozloženia boli zakázané systémovým administrátorom"
 
-#: contents/lockscreen/LockScreenState.qml:31
-msgid "Enter PIN"
-msgstr "Zadajte PIN"
+#: contents/lockscreen/Keypad.qml:174
+msgid "Backspace"
+msgstr "Backspace"
 
-#: contents/lockscreen/LockScreenState.qml:32
+#: contents/lockscreen/Keypad.qml:175
+msgid "Enter"
+msgstr "Enter"
+
+#: contents/lockscreen/LockScreenContent.qml:27
+msgid "Flashlight"
+msgstr "Baterka"
+
+#: contents/lockscreen/LockScreenContent.qml:28
+msgid "Camera"
+msgstr "Fotoaparát"
+
+#: contents/lockscreen/LockScreenState.qml:37
+msgid "Enter PIN"
+msgstr "Zadať PIN"
+
+#: contents/lockscreen/LockScreenState.qml:38
 msgid "Wrong PIN"
 msgstr "Wrong PIN"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keypad"
+msgstr "Zobraziť klávesnicu"
+
+#: contents/lockscreen/PasswordBar.qml:196
+msgid "Show keyboard"
+msgstr "Zobraziť klávesnicu"
+
+#: contents/logout/Logout.qml:141
+msgid "Restart"
+msgstr "Reštartovať"
+
+#: contents/logout/Logout.qml:150
+msgid "Shut Down"
+msgstr "Vypnúť"
+
+#: contents/logout/Logout.qml:159
+msgid "Log Out"
+msgstr "Odhlásiť sa"
+
+#: contents/logout/Logout.qml:175
+msgid "Cancel"
+msgstr "Zrušiť"
 
 #: contents/views/Panel.qml:318
 msgid "Panel Focus Indicator"

@@ -1,11 +1,12 @@
+# SPDX-FileCopyrightText: 2014-2015, 2018-2019, 2021 Burkhard Lück <lueck@hube-lueck.de>
+# SPDX-FileCopyrightText: 2014-2016, 2018, 2020-2023 Frederik Schwarzer <schwarzer@kde.org>
 # SPDX-FileCopyrightText: 2021, 2024 Alois Spitzbart <spitz234@hotmail.com>
-# SPDX-FileCopyrightText: 2014, 2015, 2016, 2018, 2020, 2021, 2022, 2023 Frederik Schwarzer <schwarzer@kde.org>
-# SPDX-FileCopyrightText: 2014, 2015, 2018, 2019, 2021 Burkhard Lück <lueck@hube-lueck.de>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: kcm_mobile_time\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-01-20 03:01+0000\n"
+"POT-Creation-Date: 2026-06-07 00:47+0000\n"
 "PO-Revision-Date: 2024-05-20 10:49+0200\n"
 "Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -14,19 +15,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 24.02.2\n"
+"X-Generator: Lokalize 25.12.3\n"
 
-#: timesettings.cpp:126
+#: timesettings.cpp:127
 #, kde-format
 msgid "Unable to change NTP settings"
 msgstr "NTP-Einstellungen können nicht geändert werden"
 
-#: timesettings.cpp:153
+#: timesettings.cpp:154
 #, kde-format
 msgid "Unable to set current time"
 msgstr "Die aktuelle Zeit kann nicht eingestellt werden"
 
-#: timesettings.cpp:173
+#: timesettings.cpp:174
 #, kde-format
 msgid "Unable to set timezone"
 msgstr "Es kann keine Zeitzone eingestellt werden"

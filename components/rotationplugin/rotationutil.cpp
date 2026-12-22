@@ -6,10 +6,11 @@
 
 #include "rotationutil.h"
 
-#include <QDBusConnection>
-#include <QDBusPendingReply>
+#include "sensorproxy.h"
+
 #include <QDebug>
-#include <QGuiApplication>
+
+#include <KScreenDpms/Dpms>
 
 #include <kscreen/configmonitor.h>
 #include <kscreen/getconfigoperation.h>
@@ -17,21 +18,19 @@
 #include <kscreen/setconfigoperation.h>
 #include <qtmetamacros.h>
 
-KScreen::Output::Rotation mapReadingOrientation(QOrientationReading::Orientation orientation)
+KScreen::Output::Rotation mapReadingOrientation(SensorProxy::Orientation orientation)
 {
     switch (orientation) {
-        case QOrientationReading::Orientation::TopUp:
-            return KScreen::Output::Rotation::None;
-        case QOrientationReading::Orientation::TopDown:
-            return KScreen::Output::Rotation::Inverted;
-        case QOrientationReading::Orientation::LeftUp:
-            return KScreen::Output::Rotation::Left;
-        case QOrientationReading::Orientation::RightUp:
-            return KScreen::Output::Rotation::Right;
-        case QOrientationReading::Orientation::FaceUp:
-        case QOrientationReading::Orientation::FaceDown:
-        case QOrientationReading::Orientation::Undefined:
-            return KScreen::Output::Rotation::None;
+    case SensorProxy::Orientation::TopUp:
+        return KScreen::Output::Rotation::None;
+    case SensorProxy::Orientation::TopDown:
+        return KScreen::Output::Rotation::Inverted;
+    case SensorProxy::Orientation::LeftUp:
+        return KScreen::Output::Rotation::Left;
+    case SensorProxy::Orientation::RightUp:
+        return KScreen::Output::Rotation::Right;
+    case SensorProxy::Orientation::Undefined:
+        return KScreen::Output::Rotation::None;
     }
     return KScreen::Output::Rotation::None;
 }
@@ -39,25 +38,56 @@ KScreen::Output::Rotation mapReadingOrientation(QOrientationReading::Orientation
 RotationUtil::Rotation mapRotation(KScreen::Output::Rotation rotation)
 {
     switch (rotation) {
-        case KScreen::Output::Rotation::Left:
-            return RotationUtil::Rotation::LandscapeLeft;
-        case KScreen::Output::Rotation::Inverted:
-            return RotationUtil::Rotation::UpsideDown;
-        case KScreen::Output::Rotation::Right:
-            return RotationUtil::Rotation::LandscapeRight;
-        default:
-            return RotationUtil::Rotation::Portrait;
+    case KScreen::Output::Rotation::Left:
+        return RotationUtil::Rotation::LandscapeLeft;
+    case KScreen::Output::Rotation::Inverted:
+        return RotationUtil::Rotation::UpsideDown;
+    case KScreen::Output::Rotation::Right:
+        return RotationUtil::Rotation::LandscapeRight;
+    default:
+        return RotationUtil::Rotation::Portrait;
     }
 }
 
 RotationUtil::RotationUtil(QObject *parent)
     : QObject{parent}
-    , m_sensor{new QOrientationSensor(this)}
+    , m_sensorProxy{new SensorProxy(this)}
+    , m_dpms{new KScreen::Dpms(this)}
 {
     retrieveKScreen();
 
-    connect(m_sensor, &QOrientationSensor::readingChanged, this, &RotationUtil::updateShowRotationButton);
-    m_sensor->start();
+    connect(m_sensorProxy, &SensorProxy::orientationChanged, this, &RotationUtil::updateShowRotationButton);
+    connect(m_sensorProxy, &SensorProxy::availableChanged, this, &RotationUtil::updateShowRotationButton);
+    connect(m_dpms, &KScreen::Dpms::modeChanged, this, [this](KScreen::Dpms::Mode mode) {
+        m_displayOn = mode == KScreen::Dpms::On;
+        updateSensorClaim();
+    });
+}
+
+bool RotationUtil::sensorNeeded() const
+{
+    if (!m_displayOn || !m_config) {
+        return false;
+    }
+
+    // same outputs as in updateShowRotationButton()
+    for (KScreen::OutputPtr output : m_config->outputs()) {
+        if (output && output->autoRotatePolicy() == KScreen::Output::AutoRotatePolicy::Never) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Keeping the accelerometer claimed makes iio-sensor-proxy stream it, also while suspended
+void RotationUtil::updateSensorClaim()
+{
+    if (sensorNeeded()) {
+        m_sensorProxy->claimAccelerometer();
+    } else {
+        m_sensorProxy->releaseAccelerometer();
+    }
+    updateShowRotationButton();
 }
 
 void RotationUtil::retrieveKScreen()
@@ -73,13 +103,17 @@ void RotationUtil::retrieveKScreen()
 
         // update all screens with event connect
         for (KScreen::OutputPtr output : m_config->outputs()) {
-            connect(output.data(), &KScreen::Output::autoRotatePolicyChanged, this, &RotationUtil::updateShowRotationButton);
+            connect(output.data(), &KScreen::Output::autoRotatePolicyChanged, this, &RotationUtil::updateSensorClaim);
         }
 
         // listen to all new screens and connect
         connect(m_config.data(), &KScreen::Config::outputAdded, this, [this](const auto &output) {
-            connect(output.data(), &KScreen::Output::autoRotatePolicyChanged, this, &RotationUtil::updateShowRotationButton);
+            connect(output.data(), &KScreen::Output::autoRotatePolicyChanged, this, &RotationUtil::updateSensorClaim);
+            updateSensorClaim();
         });
+        connect(m_config.data(), &KScreen::Config::outputRemoved, this, &RotationUtil::updateSensorClaim);
+
+        updateSensorClaim();
     });
 }
 
@@ -131,12 +165,17 @@ void RotationUtil::updateShowRotationButton()
         return;
     }
 
-    QOrientationReading *reading = m_sensor->reading();
-    if (!reading) {
+    if (!m_sensorProxy->claimed()) {
+        m_showRotationButton = false;
+        Q_EMIT rotationChanged();
         return;
     }
 
-    m_rotateTo = mapReadingOrientation(reading->orientation());
+    if (!m_sensorProxy->available() || m_sensorProxy->orientation() == SensorProxy::Orientation::Undefined) {
+        return;
+    }
+
+    m_rotateTo = mapReadingOrientation(m_sensorProxy->orientation());
     m_deviceRotation = mapRotation(m_rotateTo);
 
     const auto outputs = m_config->outputs();

@@ -2,13 +2,14 @@
 # Copyright (C) 2023 This file is copyright:
 # This file is distributed under the same license as the plasma-mobile package.
 # SPDX-FileCopyrightText: 2023 Frederik Schwarzer <schwarzer@kde.org>
-# SPDX-FileCopyrightText: 2024, 2025 Alois Spitzbart <spitz234@hotmail.com>
+# SPDX-FileCopyrightText: 2024-2026 Alois Spitzbart <spitz234@hotmail.com>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma_org.kde.plasma.private.mobileshell\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-06 02:43+0000\n"
-"PO-Revision-Date: 2025-05-03 09:53+0200\n"
+"POT-Creation-Date: 2026-08-01 00:50+0000\n"
+"PO-Revision-Date: 2026-08-29 14:16+0200\n"
 "Last-Translator: Alois Spitzbart <spitz234@hotmail.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.07.70\n"
+"X-Generator: Lokalize 26.11.70\n"
 
 #: notifications/notificationfileinfo.cpp:169
 #, kde-format
@@ -26,7 +27,7 @@ msgstr "Öffnen mit %1"
 #: notifications/notificationfileinfo.cpp:173
 #, kde-format
 msgid "Open with…"
-msgstr "Öffnen mit …"
+msgstr "Öffnen mit …"
 
 #: notifications/notificationfilemenu.cpp:109
 #: qml/widgets/notifications/NotificationJobItem.qml:217
@@ -55,32 +56,32 @@ msgstr "Eigenschaften"
 msgid "Clear All Notifications"
 msgstr "Alle Benachrichtigungen löschen"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is on"
 msgid "On"
 msgstr "Ein"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is off"
 msgid "Off"
 msgstr "Aus"
 
-#: qml/dataproviders/SignalStrengthInfo.qml:17
+#: qml/dataproviders/SignalStrengthInfo.qml:21
 #, kde-format
 msgid "SIM Locked"
 msgstr "SIM ist gesperrt"
 
 #: qml/popups/volumeosd/AudioApplet.qml:89
-#, fuzzy, kde-format
-#| msgid "Outputs"
+#, kde-format
 msgid "Output Devices"
-msgstr "Ausgänge"
+msgstr "Ausgabegeräte"
 
 #: qml/popups/volumeosd/AudioApplet.qml:118
-#, fuzzy, kde-format
-#| msgid "Inputs"
+#, kde-format
 msgid "Input Devices"
-msgstr "Eingänge"
+msgstr "Eingabegeräte"
 
 #: qml/popups/volumeosd/AudioApplet.qml:148
 #, kde-format
@@ -151,7 +152,7 @@ msgstr "Stummschalten"
 msgid "configure audio streams"
 msgstr "Audio-Streams konfigurieren"
 
-#: qml/popups/volumeosd/VolumeOSD.qml:200
+#: qml/popups/volumeosd/VolumeOSD.qml:225
 #, kde-format
 msgid "Open audio settings"
 msgstr "Audioeinstellungen öffnen"
@@ -165,7 +166,7 @@ msgstr "%1 %"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
-msgstr "Suchen ..."
+msgstr "Suchen …"
 
 #: qml/widgets/mediacontrols/MediaControlsWidget.qml:172
 #, kde-format
@@ -302,7 +303,7 @@ msgstr "Abbrechen"
 #: qml/widgets/notifications/ThumbnailStrip.qml:134
 #, kde-format
 msgid "More Options…"
-msgstr "Weitere Einstellungen ..."
+msgstr "Weitere Einstellungen …"
 
 #: qml/widgets/notifications/NotificationJobItem.qml:209
 #, kde-format
@@ -313,7 +314,7 @@ msgstr "Öffnen"
 #, kde-format
 msgctxt "Text field placeholder"
 msgid "Type a reply…"
-msgstr "Geben Sie eine Antwort ein ..."
+msgstr "Geben Sie eine Antwort ein …"
 
 #: qml/widgets/notifications/NotificationReplyField.qml:55
 #, kde-format

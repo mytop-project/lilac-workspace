@@ -17,10 +17,16 @@ import org.kde.plasma.private.mobileshell as MobileShell
 
 Folio.DelegateTouchArea {
     id: root
+    hitItem: visualItem
+    hitPadding: Math.max(0, Math.min(Kirigami.Units.smallSpacing, (root.width - visualItem.width) * 0.5))
+
     property Folio.HomeScreen folio
     property MobileShell.MaskManager maskManager
 
     property string name
+
+    property string accessibleName: name
+
     property bool shadow: false
 
     property alias contentItem: visualItem.contentItem
@@ -28,6 +34,10 @@ Folio.DelegateTouchArea {
     property alias labelOpacity: label.opacity
 
     signal afterClickAnimation()
+
+    Accessible.role: Accessible.Button
+    Accessible.name: root.accessibleName
+    Accessible.onPressAction: root.afterClickAnimation()
 
     // grow/shrink animation
     property real scaleAmount: 1
@@ -78,6 +88,13 @@ Folio.DelegateTouchArea {
         id: delegateWrapper
         anchors.fill: parent
 
+        Controls.Control {
+            id: focusTracker
+            anchors.fill: parent
+            focus: true
+            background: null
+        }
+
         // Select keyboard navigation
         Keys.onPressed: (event) => {
             switch (event.key) {
@@ -94,22 +111,24 @@ Folio.DelegateTouchArea {
 
         KeyboardHighlight {
             anchors.fill: parent
-            visible: delegateWrapper.activeFocus
+            visible: focusTracker.activeFocus && focusTracker.focusReason !== Qt.MouseFocusReason
         }
 
         ColumnLayout {
-            anchors.fill: parent
+            id: visualLayout
+            anchors.centerIn: parent
+            width: parent.width
             spacing: 0
 
-            layer.enabled: root.shadow
+            layer.enabled: root.shadow && GraphicsInfo.api !== GraphicsInfo.Software
             layer.effect: DelegateShadow {}
 
             // transform is not on delegateWrapper because when it's zoomed in, it apparently
             // affects the delegate's x and y position, which messes up the starting drag and drop
             // position (for mapFromItem in HomeScreen.qml)
             transform: Scale {
-                origin.x: root.width / 2;
-                origin.y: root.height / 2;
+                origin.x: visualLayout.width / 2;
+                origin.y: visualLayout.height / 2;
                 xScale: root.scaleAmount
                 yScale: root.scaleAmount
             }
@@ -117,7 +136,7 @@ Folio.DelegateTouchArea {
             MobileShell.BaseItem {
                 id: visualItem
 
-                Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
+                Layout.alignment: Qt.AlignHCenter
                 Layout.minimumWidth: folio.FolioSettings.delegateIconSize
                 Layout.minimumHeight: folio.FolioSettings.delegateIconSize
                 Layout.preferredHeight: Layout.minimumHeight
@@ -134,8 +153,9 @@ Folio.DelegateTouchArea {
 
             DelegateLabel {
                 id: label
-                opacity: text.length > 0
+                visible: text.length > 0
 
+                Layout.alignment: Qt.AlignHCenter
                 Layout.fillWidth: true
                 Layout.preferredHeight: folio.HomeScreenState.pageDelegateLabelHeight
                 Layout.topMargin: folio.HomeScreenState.pageDelegateLabelSpacing
@@ -148,5 +168,3 @@ Folio.DelegateTouchArea {
         }
     }
 }
-
-

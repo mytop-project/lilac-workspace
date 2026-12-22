@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the plasma-phone-components package.
-# SPDX-FileCopyrightText: 2019, 2021, 2024, 2025 Shinjo Park <kde@peremen.name>
+# SPDX-FileCopyrightText: 2019, 2021, 2024, 2025, 2026 Shinjo Park <kde@peremen.name>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-phone-components\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-01-16 03:02+0000\n"
-"PO-Revision-Date: 2025-10-09 01:57+0200\n"
+"POT-Creation-Date: 2026-09-25 02:44+0000\n"
+"PO-Revision-Date: 2026-09-28 23:56+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
 "Language: ko\n"
@@ -15,18 +15,39 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 24.12.3\n"
+"X-Generator: Lokalize 25.12.3\n"
+
+#: applicationlistmodel.cpp:177
+#, kde-format
+msgctxt "Label indicating app category for all applications"
+msgid "All"
+msgstr "모두"
+
+#: applicationlistmodel.cpp:267
+#, kde-format
+msgid "All"
+msgstr "모두"
 
 #: dragstate.cpp:14
 #, kde-format
 msgid "Folder"
 msgstr "폴더"
 
-#: qml/AppDrawerHeader.qml:73
+#: qml/AppDrawerHeader.qml:99
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search applications…"
 msgstr "앱 검색…"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "All Apps"
+msgstr "모든 앱"
+
+#: qml/AppDrawerHeader.qml:155
+#, kde-format
+msgid "Categories"
+msgstr "분류"
 
 #: qml/config.qml:15 qml/settings/ConfigGeneral.qml:235
 #, kde-format
@@ -63,13 +84,13 @@ msgstr "위젯 삭제"
 msgid "Configure widget"
 msgstr "위젯 설정"
 
-#: qml/FavouritesBar.qml:232 qml/FavouritesBar.qml:307 qml/FolderView.qml:401
-#: qml/HomeScreenPage.qml:334 qml/HomeScreenPage.qml:418
+#: qml/FavouritesBar.qml:233 qml/FavouritesBar.qml:308 qml/FolderView.qml:401
+#: qml/HomeScreenPage.qml:335 qml/HomeScreenPage.qml:419
 #, kde-format
 msgid "Remove"
 msgstr "삭제"
 
-#: qml/HomeScreenPage.qml:481
+#: qml/HomeScreenPage.qml:482
 #, kde-format
 msgid "Release to configure, drag to move"
 msgstr "놓아서 설정, 드래그해서 이동"

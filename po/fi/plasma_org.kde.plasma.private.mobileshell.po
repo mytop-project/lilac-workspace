@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the plasma-mobile package.
-# SPDX-FileCopyrightText: 2023, 2024, 2025 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2023, 2024, 2025, 2026 Tommi Nieminen <translator@legisign.org>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-mobile\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-06 02:43+0000\n"
-"PO-Revision-Date: 2025-10-12 17:41+0300\n"
+"POT-Creation-Date: 2026-08-01 00:50+0000\n"
+"PO-Revision-Date: 2026-08-24 19:53+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -54,17 +54,19 @@ msgstr "Ominaisuudet"
 msgid "Clear All Notifications"
 msgstr "Tyhjennä kaikki ilmoitukset"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is on"
 msgid "On"
 msgstr "Käytössä"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is off"
 msgid "Off"
 msgstr "Ei käytössä"
 
-#: qml/dataproviders/SignalStrengthInfo.qml:17
+#: qml/dataproviders/SignalStrengthInfo.qml:21
 #, kde-format
 msgid "SIM Locked"
 msgstr "SIM lukittu"
@@ -148,7 +150,7 @@ msgstr "Vaimenna"
 msgid "configure audio streams"
 msgstr "määritä äänivirrat"
 
-#: qml/popups/volumeosd/VolumeOSD.qml:200
+#: qml/popups/volumeosd/VolumeOSD.qml:225
 #, kde-format
 msgid "Open audio settings"
 msgstr "Avaa ääniasetukset"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_org.kde.plasma.private.mobileshell\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-03-06 02:43+0000\n"
+"POT-Creation-Date: 2026-08-01 00:50+0000\n"
 "PO-Revision-Date: 2023-07-28 16:07+0200\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -19,12 +19,12 @@ msgstr ""
 #: notifications/notificationfileinfo.cpp:169
 #, kde-format
 msgid "Open with %1"
-msgstr "Open with %1"
+msgstr "Otvoriť pomocou %1"
 
 #: notifications/notificationfileinfo.cpp:173
 #, kde-format
 msgid "Open with…"
-msgstr "Open with…"
+msgstr "Otvoriť s..."
 
 #: notifications/notificationfilemenu.cpp:109
 #: qml/widgets/notifications/NotificationJobItem.qml:217
@@ -53,17 +53,19 @@ msgstr "Vlastnosti"
 msgid "Clear All Notifications"
 msgstr "Vymazať všetky oznámenia"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is on"
 msgid "On"
 msgstr "Zapnuté"
 
-#: qml/actiondrawer/private/QuickSettingsFullDelegate.qml:98
+#: qml/actiondrawer/private/QuickSettingsDelegate.qml:37
 #, kde-format
+msgctxt "@info:status quick setting is off"
 msgid "Off"
 msgstr "Vypnuté"
 
-#: qml/dataproviders/SignalStrengthInfo.qml:17
+#: qml/dataproviders/SignalStrengthInfo.qml:21
 #, kde-format
 msgid "SIM Locked"
 msgstr "Uzamknutá SIM"
@@ -76,7 +78,7 @@ msgstr "Výstupy"
 #: qml/popups/volumeosd/AudioApplet.qml:118
 #, kde-format
 msgid "Input Devices"
-msgstr "Vstupy"
+msgstr "Vstupné zariadenia"
 
 #: qml/popups/volumeosd/AudioApplet.qml:148
 #, kde-format
@@ -147,7 +149,7 @@ msgstr "Stlmiť"
 msgid "configure audio streams"
 msgstr "Prepnúť zobrazovanie zvukových prúdov"
 
-#: qml/popups/volumeosd/VolumeOSD.qml:200
+#: qml/popups/volumeosd/VolumeOSD.qml:225
 #, kde-format
 msgid "Open audio settings"
 msgstr "Otvoriť nastavenia zvuku"
@@ -161,7 +163,7 @@ msgstr "%1%"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
-msgstr "Hľadať..."
+msgstr "Hľadať…"
 
 #: qml/widgets/mediacontrols/MediaControlsWidget.qml:172
 #, kde-format
@@ -187,7 +189,7 @@ msgstr "Nasledujúca skladba"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy Link Address"
-msgstr "Copy Link Address"
+msgstr "Kopírovať odkaz"
 
 #: qml/widgets/notifications/NotificationEditContextMenu.qml:44
 #, kde-format
@@ -199,7 +201,7 @@ msgstr "Kopírovať"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
-msgstr "Vybrať všetko"
+msgstr "Vybrať všetky"
 
 #: qml/widgets/notifications/NotificationFooterActions.qml:58
 #, kde-format
@@ -211,64 +213,64 @@ msgstr "Odpovedať"
 #, kde-format
 msgctxt "Row description, e.g. Source"
 msgid "%1:"
-msgstr "%1%"
+msgstr "%1:"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:102
 #, kde-format
 msgctxt "How many bytes have been copied"
 msgid "%2 of %1"
-msgstr "%2 of %1"
+msgstr "%2 z %1"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:106
 #, kde-format
 msgctxt "How many files have been copied"
 msgid "%2 of %1 file"
 msgid_plural "%2 of %1 files"
-msgstr[0] "%2 of %1 file"
-msgstr[1] "%2 of %1 files"
-msgstr[2] "%2 of %1 files"
+msgstr[0] "%2 súbor z %1"
+msgstr[1] "%2 súbory z %1"
+msgstr[2] "%2 súborov z %1"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:109
 #, kde-format
 msgctxt "How many dirs have been copied"
 msgid "%2 of %1 folder"
 msgid_plural "%2 of %1 folders"
-msgstr[0] "%2 of %1 folder"
-msgstr[1] "%2 of %1 folders"
-msgstr[2] "%2 of %1 folders"
+msgstr[0] "%2 priečinok z %1"
+msgstr[1] "%2 priečinky z %1"
+msgstr[2] "%2 priečinkov z %1"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:112
 #, kde-format
 msgctxt "How many items (that includes files and dirs) have been copied"
 msgid "%2 of %1 item"
 msgid_plural "%2 of %1 items"
-msgstr[0] "%2 of %1 item"
-msgstr[1] "%2 of %1 items"
-msgstr[2] "%2 of %1 items"
+msgstr[0] "%2 položka z %1"
+msgstr[1] "%2 položky z %1"
+msgstr[2] "%2 položiek z %1"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:120
 #, kde-format
 msgid "%1 file"
 msgid_plural "%1 files"
-msgstr[0] "%1 file"
-msgstr[1] "%1 files"
-msgstr[2] "%1 files"
+msgstr[0] "%1 súbor"
+msgstr[1] "%1 súbory"
+msgstr[2] "%1 súborov"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:122
 #, kde-format
 msgid "%1 folder"
 msgid_plural "%1 folders"
-msgstr[0] "%1 folder"
-msgstr[1] "%1 folders"
-msgstr[2] "%1 folders"
+msgstr[0] "%1 priečinok"
+msgstr[1] "%1 priečinky"
+msgstr[2] "%1 priečinkov"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:124
 #, kde-format
 msgid "%1 item"
 msgid_plural "%1 items"
-msgstr[0] "%1 item"
-msgstr[1] "%1 items"
-msgstr[2] "%1 items"
+msgstr[0] "%1 položka"
+msgstr[1] "%1 položky"
+msgstr[2] "%1 položiek"
 
 #: qml/widgets/notifications/NotificationJobDetails.qml:141
 #, kde-format
@@ -354,7 +356,7 @@ msgstr "Úloha dokončená"
 #: qml/widgets/notifications/NotificationsUtils.js:45
 #, kde-format
 msgid "now"
-msgstr "now"
+msgstr "teraz"
 
 #: qml/widgets/notifications/NotificationsUtils.js:50
 #, kde-format

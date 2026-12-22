@@ -7,11 +7,11 @@
 cmake_minimum_required(VERSION 3.24)
 
 project(plasma-mobile)
-set(PROJECT_VERSION "6.6.7")
+set(PROJECT_VERSION "6.8.4")
 
-set(PROJECT_DEP_VERSION "6.6.7")
-set(QT_MIN_VERSION "6.10.0")
-set(KF6_MIN_VERSION "6.22.0")
+set(PROJECT_DEP_VERSION "6.8.0")
+set(QT_MIN_VERSION "6.11.0")
+set(KF6_MIN_VERSION "6.30.0")
 set(KDE_COMPILERSETTINGS_LEVEL "5.82")
 
 set(CMAKE_CXX_STANDARD 20)
@@ -33,7 +33,6 @@ include(ECMSetupVersion)
 include(ECMMarkNonGuiExecutable)
 include(ECMGenerateHeaders)
 include(ECMFindQmlModule)
-include(ECMGenerateQmlTypes)
 include(ECMConfiguredInstall)
 include(ECMFindQmlModule)
 include(ECMQtDeclareLoggingCategory)
@@ -54,7 +53,6 @@ find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED
     Qml
     Quick
     Gui
-    Sensors
     WaylandClient
 )
 
@@ -170,3 +168,9 @@ if (INSTALL_SYSTEMD_SERVICE)
         DESTINATION ${KDE_INSTALL_SYSTEMDUNITDIR}/system
     )
 endif()
+
+ecm_qt_install_logging_categories(
+    EXPORT PLASMA_MOBILE
+    FILE plasmamobile.categories
+    DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
+)
