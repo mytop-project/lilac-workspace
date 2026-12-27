@@ -2,7 +2,7 @@ name: Alpine edge apk
 # Lilac shell (tracker #1012): builds onii-lilac-shell for Alpine edge (Nura edge, OnePlus 6T) in CI only.
 on:
   push:
-    branches: [develop, unstable]
+    branches: [unstable]
   workflow_dispatch:
 permissions:
   contents: read
