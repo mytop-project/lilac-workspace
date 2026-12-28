@@ -82,8 +82,7 @@ jobs:
           ALPINE_IMAGE: ${{ steps.image.outputs.id }}
         run: |
           set -eu
-          docker run --rm -v "$PWD:/w" -w /w "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-install-test.sh
-          printf '%s\n' "$ALPINE_IMAGE" > "out/${{ matrix.arch }}/alpine-image-id.txt"
+          docker run --rm -v "$PWD:/w" -w /w -e ALPINE_IMAGE "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-install-test.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lilac-shell-alpine-edge-${{ matrix.arch }}-apk

@@ -13,3 +13,4 @@ grep -v -e '^usr/lib/lilac/' -e '^usr/share/dbus-1/system-services/com.oniimedia
 echo "files in onii-lilac-shell: $(wc -l < /tmp/ours.txt)"
 apk verify plasma-mobile >/dev/null 2>&1 && echo "stock plasma-mobile verifies" || apk audit --system 2>/dev/null | head -20
 sh /w/packaging/alpine-edge/check-names.sh /usr/lib/lilac /
+printf '%s\n' "${ALPINE_IMAGE:?ALPINE_IMAGE required}" > "$dir/alpine-image-id.txt"
