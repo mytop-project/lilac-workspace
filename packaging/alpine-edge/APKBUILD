@@ -1,6 +1,6 @@
 # Lilac's mobile shell (tracker #1012): plasma-mobile 6.8.4 under Lilac and Rainbow names, installed under
 # /usr/lib/lilac beside stock Plasma Mobile. Built only in CI (.github/workflows/alpine-edge.yml) from the
-# checked-out tree in $_srcroot; makedepends come from Alpine's own plasma-mobile APKBUILD (written by CI).
+# checked-out tree in $_srcroot; the reviewed build dependency names come from the committed manifest.
 pkgname=onii-lilac-shell
 pkgver=6.8.4
 pkgrel=${_pkgrel:-0}

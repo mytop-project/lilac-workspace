@@ -5,6 +5,7 @@ arch=$(apk --print-arch); dir=/w/out/$arch
 cp "$dir"/*.rsa.pub /etc/apk/keys/
 apk add --no-cache plasma-mobile >/dev/null
 apk add --no-cache "$dir"/onii-lilac-shell-[0-9]*.apk
+apk info -vv | LC_ALL=C sort > "$dir/install-packages.txt"
 echo "--- installed: $(apk info -e onii-lilac-shell plasma-mobile | tr '\n' ' ')"
 # Stock Plasma Mobile's files are untouched: apk would refuse a file owned by another package, and this lists ours.
 apk info -L onii-lilac-shell | sed -n '2,$p' | sed '/^\s*$/d' > /tmp/ours.txt

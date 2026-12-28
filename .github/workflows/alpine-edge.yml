@@ -4,9 +4,25 @@ on:
   push:
     branches: [unstable]
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch, tag or commit to qualify (empty uses selected workflow revision)
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
+  source:
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+          persist-credentials: false
+      - id: revision
+        run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   versions:
     name: Alpine edge versions (${{ matrix.arch }})
     strategy:
@@ -34,7 +50,7 @@ jobs:
 
   apk:
     name: onii-lilac-shell (${{ matrix.arch }})
-    needs: versions
+    needs: [source, versions]
     strategy:
       fail-fast: false
       matrix:
@@ -45,15 +61,29 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ needs.source.outputs.sha }}
           persist-credentials: false
+      - name: Resolve one Alpine edge image for build and co-install
+        id: image
+        run: |
+          docker pull alpine:edge
+          printf 'id=%s\n' "$(docker image inspect --format '{{.Id}}' alpine:edge)" >> "$GITHUB_OUTPUT"
       - name: Build the apk in alpine:edge
+        env:
+          SOURCE_SHA: ${{ needs.source.outputs.sha }}
+          ALPINE_IMAGE: ${{ steps.image.outputs.id }}
         run: |
           set -eu
-          docker run --rm -v "$PWD:/w" -w /w -e PKGREL=${{ github.run_number }} -e GITHUB_SHA alpine:edge sh /w/packaging/alpine-edge/ci-build.sh
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          sh packaging/alpine-edge/test-dependencies.sh
+          docker run --rm -v "$PWD:/w" -w /w -e PKGREL=${{ github.run_number }} -e SOURCE_SHA "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-build.sh
       - name: Install beside stock Plasma Mobile and check names
+        env:
+          ALPINE_IMAGE: ${{ steps.image.outputs.id }}
         run: |
           set -eu
-          docker run --rm -v "$PWD:/w" -w /w alpine:edge sh /w/packaging/alpine-edge/ci-install-test.sh
+          docker run --rm -v "$PWD:/w" -w /w "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-install-test.sh
+          printf '%s\n' "$ALPINE_IMAGE" > "out/${{ matrix.arch }}/alpine-image-id.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lilac-shell-alpine-edge-${{ matrix.arch }}-apk

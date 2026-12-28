@@ -1,0 +1,36 @@
+# Alpine plasma-mobile 6.8.4-r2, aports 71a1113f64342eb2e856a48b6912b97f69399ede
+# APKBUILD sha256 670ae3df3723fa2a10fedc36c063e68ee4c352abb747d9fc526a65c4b5983392
+extra-cmake-modules
+kauth-dev
+kbookmarks-dev
+kcodecs-dev
+kcompletion-dev
+kconfig-dev
+kconfigwidgets-dev
+kcoreaddons-dev
+kdbusaddons-dev
+kdeclarative-dev
+ki18n-dev
+kio-dev
+kirigami-addons-dev
+kitemviews-dev
+kjobwidgets-dev
+knotifications-dev
+kpackage-dev
+kpeople-dev
+kservice-dev
+kwayland-dev
+kwidgetsaddons-dev
+kwin-dev
+kwindowsystem-dev
+kxmlgui-dev
+libphonenumber-dev
+libplasma-dev
+modemmanager-qt-dev
+networkmanager-qt-dev
+plasma-activities-dev
+plasma-workspace-dev
+qcoro-dev
+qt6-qtdeclarative-dev
+samurai
+solid-dev
