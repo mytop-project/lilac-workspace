@@ -13,6 +13,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import plasma.applet.com.oniimediaworks.lilac.homescreen.folio as Folio
 import './delegate'
+import './private'
 
 ColumnLayout {
     id: root
@@ -26,7 +27,7 @@ ColumnLayout {
 
     readonly property real searchFieldMargin: Kirigami.Units.gridUnit + Kirigami.Units.largeSpacing
 
-    Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
+    Kirigami.Theme.colorSet: Kirigami.Theme.Window
     Kirigami.Theme.inherit: false
 
     function addSearchText(text: string) {
@@ -83,13 +84,15 @@ ColumnLayout {
 
             background: Rectangle {
                 radius: Kirigami.Units.cornerRadius
-                color: Qt.rgba(255, 255, 255, (searchField.hovered || searchField.focus) ? 0.2 : 0.15)
+                color: searchField.hovered ? Kirigami.Theme.alternateBackgroundColor : Kirigami.Theme.backgroundColor
+                border.width: searchField.activeFocus ? 2 : 0
+                border.color: Kirigami.Theme.focusColor
 
                 Behavior on color { ColorAnimation {} }
             }
 
             Kirigami.Theme.inherit: false
-            Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
 
             topPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
             bottomPadding: Kirigami.Units.largeSpacing + Kirigami.Units.smallSpacing
@@ -97,8 +100,10 @@ ColumnLayout {
 
             horizontalAlignment: QQC2.TextField.AlignHCenter
             placeholderText: i18nc("@info:placeholder", "Search applications…")
-            placeholderTextColor: Qt.rgba(255, 255, 255, 0.8)
-            color: 'white'
+            placeholderTextColor: Kirigami.Theme.textColor
+            color: Kirigami.Theme.textColor
+            selectionColor: Kirigami.Theme.highlightColor
+            selectedTextColor: Kirigami.Theme.highlightedTextColor
 
             font.weight: Font.Bold
 

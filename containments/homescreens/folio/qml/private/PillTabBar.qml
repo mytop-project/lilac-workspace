@@ -19,11 +19,13 @@ FocusScope {
     property int currentIndex: 0
     property int count: repeater.count
 
-    property color backgroundColor: Qt.rgba(1, 1, 1, 0.15)
-    property color highlightColor: Qt.rgba(1, 1, 1, 0.2)
-    property color activeHighlightColor: Qt.rgba(1, 1, 1, 0.3)
-    property color textColor: Qt.rgba(1, 1, 1, 0.9)
-    property color activeTextColor: "white"
+    Kirigami.Theme.colorSet: Kirigami.Theme.Window
+    Kirigami.Theme.inherit: false
+
+    property color backgroundColor: Kirigami.Theme.backgroundColor
+    property color textColor: Kirigami.Theme.textColor
+    property color highlightColor: Kirigami.Theme.highlightColor
+    property color highlightedTextColor: Kirigami.Theme.highlightedTextColor
     property font font
     property real padding: Kirigami.Units.smallSpacing * 0.5 // internal padding around the active pill
 
@@ -42,31 +44,31 @@ FocusScope {
     }
 
     // keyboard navigation
-    Keys.onUpPressed: {
+    Keys.onUpPressed: (event) => {
         focusUpRequested();
         event.accepted = true;
     }
-    Keys.onDownPressed: {
+    Keys.onDownPressed: (event) => {
         focusDownRequested();
         event.accepted = true;
     }
-    Keys.onTabPressed: {
+    Keys.onTabPressed: (event) => {
         focusNextRequested();
         event.accepted = true;
     }
-    Keys.onBacktabPressed: {
+    Keys.onBacktabPressed: (event) => {
         focusPreviousRequested();
         event.accepted = true;
     }
 
-    Keys.onLeftPressed: {
+    Keys.onLeftPressed: (event) => {
         root.keyboardFocus = true; // ensure visual highlight when navigating with keyboard
         if (currentIndex > 0) {
             currentIndex--;
         }
         event.accepted = true;
     }
-    Keys.onRightPressed: {
+    Keys.onRightPressed: (event) => {
         root.keyboardFocus = true; // ensure visual highlight when navigating with keyboard
         if (currentIndex < count - 1) {
             currentIndex++;
@@ -97,11 +99,16 @@ FocusScope {
 
                 // active tab highlight pill
                 Rectangle {
+                    objectName: tabButton.isCurrent ? "selectedCategoryPill" : "unselectedCategoryPill"
                     anchors.fill: parent
                     anchors.margins: root.padding
 
-                    color: tabButton.isCurrent ? ((root.activeFocus && root.keyboardFocus) ? root.activeHighlightColor : root.highlightColor) : "transparent"
+                    color: tabButton.isCurrent ? root.highlightColor : "transparent"
                     radius: height / 2
+
+                    // keyboard focus outline, only on the selected pill
+                    border.width: (tabButton.isCurrent && root.activeFocus && root.keyboardFocus) ? 2 : 0
+                    border.color: root.highlightedTextColor
 
                     Behavior on color {
                         ColorAnimation {
@@ -113,11 +120,12 @@ FocusScope {
                 // tab text
                 Text {
                     id: label
+                    objectName: tabButton.isCurrent ? "selectedCategoryLabel" : "unselectedCategoryLabel"
                     anchors.centerIn: parent
 
                     text: modelData
 
-                    color: tabButton.isCurrent ? root.activeTextColor : root.textColor
+                    color: tabButton.isCurrent ? root.highlightedTextColor : root.textColor
                     font: root.font
 
                     width: parent.width - (root.padding * 4)

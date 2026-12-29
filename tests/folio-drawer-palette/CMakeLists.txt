@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(LilacDrawerPaletteFixture LANGUAGES CXX)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Quick QuickTest)
+find_package(KF6I18n REQUIRED)
+add_executable(drawer_palette test.cpp)
+target_link_libraries(drawer_palette PRIVATE Qt6::Quick Qt6::QuickTest KF6::I18n)
+target_compile_definitions(drawer_palette PRIVATE QUICK_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
