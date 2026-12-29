@@ -230,7 +230,7 @@ MouseArea {
                         actions: [
                             Kirigami.Action {
                                 icon.name: "emblem-favorite"
-                                text: i18n("Remove")
+                                text: i18n("Remove from favourites")
                                 enabled: !folio.FolioSettings.lockLayout
                                 onTriggered: folio.FavouritesModel.removeEntry(delegate.index)
                             }
@@ -266,6 +266,9 @@ MouseArea {
                     }
 
                     onPressAndHold: {
+                        // prevent editing if lock layout is enabled
+                        if (folio.FolioSettings.lockLayout) return;
+
                         let mappedCoords = root.homeScreen.prepareStartDelegateDrag(delegate.delegateModel, appFolderDelegate.delegateItem);
                         folio.HomeScreenState.startDelegateFavouritesDrag(
                             mappedCoords.x,
@@ -305,15 +308,24 @@ MouseArea {
                         actions: [
                             Kirigami.Action {
                                 icon.name: "emblem-favorite"
-                                text: i18n("Remove")
-                                onTriggered: deleteDialog.open()
+                                text: i18n("Remove folder")
+                                enabled: !folio.FolioSettings.lockLayout
+                                onTriggered: {
+                                    // the layout may have been locked while the menu was open
+                                    if (folio.FolioSettings.lockLayout) return;
+                                    deleteDialog.open();
+                                }
                             }
                         ]
 
                         ConfirmDeleteFolderDialogLoader {
                             id: deleteDialog
                             parent: root.homeScreen
-                            onAccepted: folio.FavouritesModel.removeEntry(delegate.index)
+                            onAccepted: {
+                                // the layout may have been locked while the dialog was open
+                                if (folio.FolioSettings.lockLayout) return;
+                                folio.FavouritesModel.removeEntry(delegate.index);
+                            }
                         }
                     }
                 }

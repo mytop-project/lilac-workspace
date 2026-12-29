@@ -398,7 +398,7 @@ Folio.DelegateTouchArea {
                                     actions: [
                                         Kirigami.Action {
                                             icon.name: "emblem-favorite"
-                                            text: i18n("Remove")
+                                            text: i18n("Remove from folder")
                                             enabled: !folio.FolioSettings.lockLayout
                                             onTriggered: root.folder.removeDelegate(delegate.index)
                                         }

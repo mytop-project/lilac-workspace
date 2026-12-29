@@ -32,7 +32,7 @@ Loader {
     sourceComponent: Kirigami.PromptDialog {
         id: menu
         title: i18n("Confirm Folder Deletion")
-        subtitle: i18n("Are you sure you want to delete this folder?")
+        subtitle: i18n("This removes the folder from the launcher. The apps inside stay installed.")
         standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.Cancel
 
         onAccepted: root.accepted()

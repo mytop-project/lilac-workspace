@@ -332,7 +332,7 @@ Item {
                         actions: [
                             Kirigami.Action {
                                 icon.name: "emblem-favorite"
-                                text: i18n("Remove")
+                                text: i18n("Remove from Home screen")
                                 enabled: !folio.FolioSettings.lockLayout
                                 onTriggered: delegate.removeSelf()
                             }
@@ -416,16 +416,24 @@ Item {
                         actions: [
                             Kirigami.Action {
                                 icon.name: "emblem-favorite"
-                                text: i18n("Remove")
+                                text: i18n("Remove folder")
                                 enabled: !folio.FolioSettings.lockLayout
-                                onTriggered: deleteDialog.open()
+                                onTriggered: {
+                                    // the layout may have been locked while the menu was open
+                                    if (folio.FolioSettings.lockLayout) return;
+                                    deleteDialog.open();
+                                }
                             }
                         ]
 
                         ConfirmDeleteFolderDialogLoader {
                             id: deleteDialog
                             parent: root.homeScreen
-                            onAccepted: delegate.removeSelf()
+                            onAccepted: {
+                                // the layout may have been locked while the dialog was open
+                                if (folio.FolioSettings.lockLayout) return;
+                                delegate.removeSelf();
+                            }
                         }
                     }
                 }
