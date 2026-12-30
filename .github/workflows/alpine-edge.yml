@@ -10,7 +10,7 @@ on:
         required: false
         type: string
       rainbow_workspace:
-        description: Qualify x86_64 Folio against the maintained Rainbow workspace APKs (not a release)
+        description: Qualify x86_64 and aarch64 Folio against the maintained Rainbow workspace APKs (not a release)
         required: false
         type: boolean
         default: false
@@ -55,10 +55,14 @@ jobs:
 
   rainbow:
     if: inputs.rainbow_workspace == true
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64]
     uses: mytop-project/lavender-workspace/.github/workflows/alpine-edge-rainbow-workspace.yml@3d8d00fe120512d7ef58adf541365f4e1e38faa9
     with:
       source: 3d8d00fe120512d7ef58adf541365f4e1e38faa9
-      architecture: x86_64
+      architecture: ${{ matrix.arch }}
 
   apk:
     name: onii-lilac-shell (${{ matrix.arch }})
@@ -67,7 +71,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON(inputs.rainbow_workspace && '["x86_64"]' || '["x86_64","aarch64"]') }}
+        arch: [x86_64, aarch64]
     runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -78,7 +82,7 @@ jobs:
         if: inputs.rainbow_workspace == true
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: alpine-edge-x86_64-onii-rainbow-workspace-qualification
+          name: alpine-edge-${{ matrix.arch }}-onii-rainbow-workspace-qualification
           path: rainbow
       - name: Resolve one Alpine edge image for build and co-install
         id: image
