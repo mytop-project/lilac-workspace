@@ -66,9 +66,9 @@ jobs:
       fail-fast: false
       matrix:
         arch: [x86_64, aarch64]
-    uses: mytop-project/lavender-workspace/.github/workflows/alpine-edge-rainbow-workspace.yml@3d8d00fe120512d7ef58adf541365f4e1e38faa9
+    uses: mytop-project/lavender-workspace/.github/workflows/alpine-edge-rainbow-workspace.yml@87fecdef33d0c20524a7843fde9b42c7c8b4ec45
     with:
-      source: 3d8d00fe120512d7ef58adf541365f4e1e38faa9
+      source: 87fecdef33d0c20524a7843fde9b42c7c8b4ec45
       architecture: ${{ matrix.arch }}
 
   apk:
@@ -107,7 +107,7 @@ jobs:
           ALPINE_IMAGE: ${{ steps.image.outputs.id }}
           RAINBOW_WORKSPACE: "true"
           RAINBOW_WORKSPACE_MODE: ${{ inputs.rainbow_workspace && 'qualification' || 'published' }}
-          RAINBOW_SOURCE_SHA: 3d8d00fe120512d7ef58adf541365f4e1e38faa9
+          RAINBOW_SOURCE_SHA: ${{ inputs.rainbow_workspace && '87fecdef33d0c20524a7843fde9b42c7c8b4ec45' || '3d8d00fe120512d7ef58adf541365f4e1e38faa9' }}
         run: |
           set -eu
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
@@ -121,7 +121,7 @@ jobs:
           ALPINE_IMAGE: ${{ steps.image.outputs.id }}
           RAINBOW_WORKSPACE: "true"
           RAINBOW_WORKSPACE_MODE: ${{ inputs.rainbow_workspace && 'qualification' || 'published' }}
-          RAINBOW_SOURCE_SHA: 3d8d00fe120512d7ef58adf541365f4e1e38faa9
+          RAINBOW_SOURCE_SHA: ${{ inputs.rainbow_workspace && '87fecdef33d0c20524a7843fde9b42c7c8b4ec45' || '3d8d00fe120512d7ef58adf541365f4e1e38faa9' }}
         run: |
           set -eu
           docker run --rm -v "$PWD:/w" -w /w -e ALPINE_IMAGE -e RAINBOW_WORKSPACE -e RAINBOW_WORKSPACE_MODE -e RAINBOW_SOURCE_SHA "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-install-test.sh
