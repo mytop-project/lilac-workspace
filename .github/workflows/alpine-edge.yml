@@ -10,7 +10,7 @@ on:
         required: false
         type: string
       rainbow_workspace:
-        description: Qualify x86_64 and aarch64 Folio against the maintained Rainbow workspace APKs (not a release)
+        description: Build Rainbow Workspace from its exact source for qualification (default uses published signed packages)
         required: false
         type: boolean
         default: false
@@ -27,7 +27,14 @@ jobs:
           ref: ${{ inputs.source_ref || github.sha }}
           persist-credentials: false
       - id: revision
-        run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        env:
+          SOURCE_QUALIFICATION: ${{ inputs.rainbow_workspace }}
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/unstable ] && [ "$SOURCE_QUALIFICATION" = true ]; then
+            echo "Use the published signed Rainbow Workspace dependency for unstable builds." >&2
+            exit 1
+          fi
+          printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   versions:
     name: Alpine edge versions (${{ matrix.arch }})
     strategy:
@@ -54,7 +61,7 @@ jobs:
           path: versions.txt
 
   rainbow:
-    if: inputs.rainbow_workspace == true
+    if: inputs.rainbow_workspace == true && github.ref != 'refs/heads/unstable'
     strategy:
       fail-fast: false
       matrix:
@@ -84,6 +91,11 @@ jobs:
         with:
           name: alpine-edge-${{ matrix.arch }}-onii-rainbow-workspace-qualification
           path: rainbow
+      - name: Fetch the exact published signed Rainbow Workspace packages
+        if: inputs.rainbow_workspace != true
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: python3 -I packaging/alpine-edge/fetch-published-rainbow-workspace.py "$ARCH" rainbow
       - name: Resolve one Alpine edge image for build and co-install
         id: image
         run: |
@@ -93,7 +105,8 @@ jobs:
         env:
           SOURCE_SHA: ${{ needs.source.outputs.sha }}
           ALPINE_IMAGE: ${{ steps.image.outputs.id }}
-          RAINBOW_WORKSPACE: ${{ inputs.rainbow_workspace }}
+          RAINBOW_WORKSPACE: "true"
+          RAINBOW_WORKSPACE_MODE: ${{ inputs.rainbow_workspace && 'qualification' || 'published' }}
           RAINBOW_SOURCE_SHA: 3d8d00fe120512d7ef58adf541365f4e1e38faa9
         run: |
           set -eu
@@ -102,15 +115,16 @@ jobs:
           if [ "$RAINBOW_WORKSPACE" = true ] || [ -f tests/folio-context-menu/test_lock_layout.py ]; then
             python3 -I tests/folio-context-menu/test_lock_layout.py
           fi
-          docker run --rm -v "$PWD:/w" -w /w -e PKGREL=${{ github.run_number }} -e SOURCE_SHA -e RAINBOW_WORKSPACE -e RAINBOW_SOURCE_SHA "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-build.sh
+          docker run --rm -v "$PWD:/w" -w /w -e PKGREL=${{ github.run_number }} -e SOURCE_SHA -e RAINBOW_WORKSPACE -e RAINBOW_WORKSPACE_MODE -e RAINBOW_SOURCE_SHA "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-build.sh
       - name: Install beside stock Plasma Mobile and check names
         env:
           ALPINE_IMAGE: ${{ steps.image.outputs.id }}
-          RAINBOW_WORKSPACE: ${{ inputs.rainbow_workspace }}
+          RAINBOW_WORKSPACE: "true"
+          RAINBOW_WORKSPACE_MODE: ${{ inputs.rainbow_workspace && 'qualification' || 'published' }}
           RAINBOW_SOURCE_SHA: 3d8d00fe120512d7ef58adf541365f4e1e38faa9
         run: |
           set -eu
-          docker run --rm -v "$PWD:/w" -w /w -e ALPINE_IMAGE -e RAINBOW_WORKSPACE -e RAINBOW_SOURCE_SHA "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-install-test.sh
+          docker run --rm -v "$PWD:/w" -w /w -e ALPINE_IMAGE -e RAINBOW_WORKSPACE -e RAINBOW_WORKSPACE_MODE -e RAINBOW_SOURCE_SHA "$ALPINE_IMAGE" sh /w/packaging/alpine-edge/ci-install-test.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lilac-shell-alpine-edge-${{ matrix.arch }}-${{ inputs.rainbow_workspace && 'rainbow-workspace-qualification' || 'apk' }}
