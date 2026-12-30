@@ -22,6 +22,9 @@ if [ "${RAINBOW_WORKSPACE:-false}" = true ]; then
     plugin=$(find /usr/lib/lilac -type f -name '*com.oniimediaworks.lilac.homescreen.folio.so')
     test -f "$plugin"
     readelf -d "$plugin" | grep 'NEEDED.*librainbow-workspace.so.1'
+    # The installed native Folio plugin must use the shared exact ATL application identity/open API.
+    nm -D --undefined-only "$plugin" | grep -E 'RainbowWorkSpace.*resolveAndroidApplicationIdentity'
+    nm -D --undefined-only "$plugin" | grep -E 'RainbowWorkSpace.*openAndroidApplicationInfo'
     if readelf -d "$plugin" | grep -q 'NEEDED.*libkworkspace6'; then
         echo 'Folio incorrectly links stock libkworkspace6' >&2
         exit 1

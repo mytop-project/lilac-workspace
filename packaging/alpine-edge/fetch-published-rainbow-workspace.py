@@ -6,14 +6,14 @@ import sys
 from urllib.request import urlopen
 
 BASE = "https://mytop-project.github.io/carabiner/apk/unstable/snapshots/rainbow-workspace/"
-SOURCE = "3d8d00fe120512d7ef58adf541365f4e1e38faa9"
-VERSION = "6.8.4-r12"
+SOURCE = "87fecdef33d0c20524a7843fde9b42c7c8b4ec45"
+VERSION = "6.8.4-r15"
 KEY = "onii-rainbow.rsa.pub"
 KEY_SHA256 = "aa611c0260789271b3101fb1901e8a53bdb974a86bbb29b1761bdfb59dcb4348"
 MANIFEST = "rainbow-workspace-provenance.json"
 MANIFEST_SHA256 = {
-    "aarch64": "387c226547c43bf42380ff3cab9335be7267e226ef4fa1607461979ea02cfacf",
-    "x86_64": "87a1a035573cb17c47964568419327a80098beb38e1f795bef129844d1612c9d",
+    "aarch64": "00d4a543b76f36b56e44e10f13779ca4122efd74c755e95af8271036962fecb8",
+    "x86_64": "92e9a860730e9192e902806196069f3cdfa7ec87591f77dbd5909b78cf398b14",
 }
 
 

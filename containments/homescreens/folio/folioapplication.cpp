@@ -188,6 +188,7 @@ namespace
 {
 const QString s_viewInSoftwareManager = QStringLiteral("viewInSoftwareManager");
 const QString s_managePermissions = QStringLiteral("managePermissions");
+const QString s_androidAppInfo = QStringLiteral("androidAppInfo");
 
 }
 #endif
@@ -198,6 +199,18 @@ QVariantList FolioApplication::managementActions()
 #ifdef LILAC_HAS_APPLICATION_MANAGEMENT
     if (m_storageId.isEmpty()) {
         return result;
+    }
+    const auto androidIdentity = KWorkSpace::resolveAndroidApplicationIdentity(m_storageId);
+    if (androidIdentity.isValid() && androidIdentity.storageId == m_storageId) {
+        if (KWorkSpace::canOpenAndroidApplicationInfo(androidIdentity)) {
+            result.append(QVariantMap{
+                {QStringLiteral("action"), s_androidAppInfo},
+                {QStringLiteral("text"), i18n("App Info…")},
+                {QStringLiteral("icon"), QStringLiteral("application-vnd.android.package-archive")},
+                {QStringLiteral("identity"), QVariant::fromValue(androidIdentity)},
+            });
+        }
+        return result; // An exact ATL target is not a generic host package or a Flatpak.
     }
     const KWorkSpace::ApplicationIdentity identity = KWorkSpace::resolveApplicationIdentity(m_storageId);
     if (!identity.isValid() || identity.storageId != m_storageId) {
@@ -227,6 +240,13 @@ QVariantList FolioApplication::managementActions()
 bool FolioApplication::openManagement(const QString &action, const QVariant &identityVariant)
 {
 #ifdef LILAC_HAS_APPLICATION_MANAGEMENT
+    if (action == s_androidAppInfo) {
+        if (!identityVariant.canConvert<KWorkSpace::AndroidApplicationIdentity>()) {
+            return false;
+        }
+        const auto identity = identityVariant.value<KWorkSpace::AndroidApplicationIdentity>();
+        return identity.isValid() && identity.storageId == m_storageId && KWorkSpace::openAndroidApplicationInfo(identity);
+    }
     if (!identityVariant.canConvert<KWorkSpace::ApplicationIdentity>()) {
         return false;
     }

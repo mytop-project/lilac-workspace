@@ -22,17 +22,24 @@ public:
         expected.flatpakRef = QStringLiteral("app/org.example.Synthetic/x86_64/stable");
         expected.flatpakInstallation = QStringLiteral("user");
         expected.flatpakDeploymentPath = QStringLiteral("/synthetic/deployment");
+        expectedAndroid = {QStringLiteral("org.example.Synthetic.p_work.desktop"), QStringLiteral("org.example.Synthetic"), QStringLiteral("work")};
     }
 
     Q_INVOKABLE QVariantList managementActions() const
     {
         return {QVariantMap{{QStringLiteral("action"), QStringLiteral("managePermissions")},
-                            {QStringLiteral("identity"), QVariant::fromValue(expected)}}};
+                            {QStringLiteral("identity"), QVariant::fromValue(expected)}},
+                QVariantMap{{QStringLiteral("action"), QStringLiteral("androidAppInfo")},
+                            {QStringLiteral("identity"), QVariant::fromValue(expectedAndroid)}}};
     }
 
     Q_INVOKABLE bool openManagement(const QString &action, const QVariant &identity)
     {
         ++calls;
+        if (action == QStringLiteral("androidAppInfo")) {
+            return identity.canConvert<KWorkSpace::AndroidApplicationIdentity>() &&
+                identity.value<KWorkSpace::AndroidApplicationIdentity>() == expectedAndroid;
+        }
         return action == QStringLiteral("managePermissions") &&
             identity.canConvert<KWorkSpace::ApplicationIdentity>() &&
             identity.value<KWorkSpace::ApplicationIdentity>() == expected;
@@ -40,6 +47,7 @@ public:
 
     int calls = 0;
     KWorkSpace::ApplicationIdentity expected;
+    KWorkSpace::AndroidApplicationIdentity expectedAndroid;
 };
 
 int main(int argc, char *argv[])
@@ -54,10 +62,11 @@ import QtQml
 QtObject {
     property var managementActions: fixture.managementActions()
     property bool matched: fixture.openManagement(managementActions[0].action, managementActions[0].identity)
+        && fixture.openManagement(managementActions[1].action, managementActions[1].identity)
 }
 )", QUrl());
     auto object = std::unique_ptr<QObject>(component.create());
-    if (!object || !object->property("matched").toBool() || fixture.calls != 1) {
+    if (!object || !object->property("matched").toBool() || fixture.calls != 2) {
         qCritical() << component.errors() << "Folio typed identity did not survive QML variant transport";
         return 1;
     }
