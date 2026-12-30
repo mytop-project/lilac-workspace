@@ -94,3 +94,11 @@ target_link_libraries(com.oniimediaworks.lilac.homescreen.folio PRIVATE
     KF6::WindowSystem
     KF6::JobWidgets
 )
+
+# Native app management (View in Software Manager / Application Permissions) comes from the shared
+# Rainbow workspace library. With LILAC_RAINBOW_WORKSPACE=OFF (e.g. APK) none of it is compiled in
+# and the menus expose no management actions.
+if(LILAC_RAINBOW_WORKSPACE)
+    target_link_libraries(com.oniimediaworks.lilac.homescreen.folio PRIVATE ${LILAC_WORKSPACE_TARGET})
+    target_compile_definitions(com.oniimediaworks.lilac.homescreen.folio PRIVATE LILAC_HAS_APPLICATION_MANAGEMENT)
+endif()

@@ -356,7 +356,11 @@ Folio.DelegateTouchArea {
 
                                 onPressAndHold: {
                                     // prevent editing if lock layout is enabled
-                                    if (folio.FolioSettings.lockLayout) return;
+                                    // (a real native management menu is still offered, without moving the layout)
+                                    if (folio.FolioSettings.lockLayout) {
+                                        if (contextMenu.openManagementOnly()) haptics.buttonVibrate();
+                                        return;
+                                    }
 
                                     let mappedCoords = root.homeScreen.prepareStartDelegateDrag(delegate.delegateModel, appDelegate.delegateItem);
                                     folio.HomeScreenState.startDelegateFolderDrag(
@@ -385,6 +389,7 @@ Folio.DelegateTouchArea {
 
                                 ContextMenuLoader {
                                     id: contextMenu
+                                    application: appDelegate.application
 
                                     // close menu when drag starts
                                     Connections {

@@ -9,6 +9,12 @@
 #include <QUrl>
 #include <QIcon>
 
+#include <KLocalizedString>
+
+#ifdef LILAC_HAS_APPLICATION_MANAGEMENT
+#include <applicationmanagement.h>
+#endif
+
 static bool isIconValid(const QString &iconNameOrPath)
 {
     if (iconNameOrPath.isEmpty()) {
@@ -175,4 +181,70 @@ void FolioApplication::unsetMinimizedDelegate(QQuickItem *delegate)
     }
 
     m_window->unsetMinimizedGeometry(surface);
+}
+
+#ifdef LILAC_HAS_APPLICATION_MANAGEMENT
+namespace
+{
+const QString s_viewInSoftwareManager = QStringLiteral("viewInSoftwareManager");
+const QString s_managePermissions = QStringLiteral("managePermissions");
+
+}
+#endif
+
+QVariantList FolioApplication::managementActions()
+{
+    QVariantList result;
+#ifdef LILAC_HAS_APPLICATION_MANAGEMENT
+    if (m_storageId.isEmpty()) {
+        return result;
+    }
+    const KWorkSpace::ApplicationIdentity identity = KWorkSpace::resolveApplicationIdentity(m_storageId);
+    if (!identity.isValid() || identity.storageId != m_storageId) {
+        return result;
+    }
+    const auto caps = KWorkSpace::capabilities(identity);
+    if (caps.canViewInSoftwareManager) {
+        result.append(QVariantMap{
+            {QStringLiteral("action"), s_viewInSoftwareManager},
+            {QStringLiteral("text"), i18n("View in Software Manager…")},
+            {QStringLiteral("icon"), caps.softwareManagerIcon},
+            {QStringLiteral("identity"), QVariant::fromValue(identity)},
+        });
+    }
+    if (caps.canManagePermissions) {
+        result.append(QVariantMap{
+            {QStringLiteral("action"), s_managePermissions},
+            {QStringLiteral("text"), i18n("Application Permissions…")},
+            {QStringLiteral("icon"), QStringLiteral("preferences-system-application-permissions")},
+            {QStringLiteral("identity"), QVariant::fromValue(identity)},
+        });
+    }
+#endif
+    return result;
+}
+
+bool FolioApplication::openManagement(const QString &action, const QVariant &identityVariant)
+{
+#ifdef LILAC_HAS_APPLICATION_MANAGEMENT
+    if (!identityVariant.canConvert<KWorkSpace::ApplicationIdentity>()) {
+        return false;
+    }
+    const auto identity = identityVariant.value<KWorkSpace::ApplicationIdentity>();
+    if (!identity.isValid() || identity.storageId != m_storageId) {
+        return false;
+    }
+    // The shared open() re-resolves the exact provider and returns the real dispatch result.
+    if (action == s_viewInSoftwareManager) {
+        return KWorkSpace::open(identity, KWorkSpace::ApplicationManagementAction::ViewInSoftwareManager);
+    }
+    if (action == s_managePermissions) {
+        return KWorkSpace::open(identity, KWorkSpace::ApplicationManagementAction::ManagePermissions);
+    }
+    return false;
+#else
+    Q_UNUSED(action)
+    Q_UNUSED(identityVariant)
+    return false;
+#endif
 }

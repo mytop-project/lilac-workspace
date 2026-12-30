@@ -8,6 +8,15 @@ echo "Reviewed Alpine plasma-mobile makedepends: $deps"
 # shellcheck disable=SC2086
 apk add --no-cache alpine-sdk cmake $deps >/dev/null
 test "$(git -c safe.directory=/w -C /w rev-parse HEAD)" = "${SOURCE_SHA:?SOURCE_SHA required}"
+if [ "${RAINBOW_WORKSPACE:-false}" = true ]; then
+    . /w/packaging/alpine-edge/install-rainbow-workspace.sh
+    install_rainbow_workspace build
+    export _rainbow_workspace=ON _rainbow_package_version="$RAINBOW_PACKAGE_VERSION"
+    # Exercise the same typed QVariant transport used by the existing Folio QML menu.
+    cmake -S /w/tests/folio-context-menu/native -B /tmp/folio-management-identity -G Ninja
+    cmake --build /tmp/folio-management-identity
+    /tmp/folio-management-identity/folio-management-identity-probe
+fi
 work=/root/lilac; rm -rf "$work"; mkdir -p "$work"; cp /w/packaging/alpine-edge/APKBUILD "$work/"
 printf '%s\n' "$deps" > "$work/makedepends.generated"
 abuild-keygen -a -n >/dev/null

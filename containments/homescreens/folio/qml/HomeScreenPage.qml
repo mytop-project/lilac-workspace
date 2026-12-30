@@ -290,7 +290,11 @@ Item {
 
                     onPressAndHold: {
                         // prevent editing if lock layout is enabled
-                        if (folio.FolioSettings.lockLayout) return;
+                        // (a real native management menu is still offered, without moving the layout)
+                        if (folio.FolioSettings.lockLayout) {
+                            if (contextMenu.openManagementOnly()) haptics.buttonVibrate();
+                            return;
+                        }
 
                         let mappedCoords = root.homeScreen.prepareStartDelegateDrag(delegate.pageDelegate, appDelegate.delegateItem, false, folio.FolioSettings.showPagesAppLabels);
                         folio.HomeScreenState.startDelegatePageDrag(
@@ -319,6 +323,7 @@ Item {
 
                     ContextMenuLoader {
                         id: contextMenu
+                        application: appDelegate.application
 
                         // close menu when drag starts
                         Connections {

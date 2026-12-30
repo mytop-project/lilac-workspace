@@ -7,6 +7,8 @@
 #include <QObject>
 #include <QQuickItem>
 #include <QString>
+#include <QVariant>
+#include <QVariantList>
 
 #include <KIO/ApplicationLauncherJob>
 #include <KService>
@@ -61,6 +63,20 @@ public:
 
     Q_INVOKABLE void setMinimizedDelegate(QQuickItem *delegate);
     Q_INVOKABLE void unsetMinimizedDelegate(QQuickItem *delegate);
+
+    /**
+     * Snapshot of the native app-management actions for this exact current storageId, for the
+     * existing context menus. Each entry is a map: action (string), text, icon, identity (typed
+     * ApplicationIdentity QVariant). Empty when unsupported, when the app is not an exact existing
+     * native application, and always empty when built without the Rainbow workspace library.
+     */
+    Q_INVOKABLE QVariantList managementActions();
+
+    /**
+     * Opens an action chosen from a managementActions() snapshot. Re-checks that the identity is
+     * still this exact current storageId, then delegates to the shared open(). Never uninstalls.
+     */
+    Q_INVOKABLE bool openManagement(const QString &action, const QVariant &identity);
 
 Q_SIGNALS:
     void nameChanged();

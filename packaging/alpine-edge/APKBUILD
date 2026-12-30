@@ -1,3 +1,4 @@
+# Maintainer: Mech <6968622+bi0shacker001@users.noreply.github.com>
 # Lilac's mobile shell (tracker #1012): plasma-mobile 6.8.4 under Lilac and Rainbow names, installed under
 # /usr/lib/lilac beside stock Plasma Mobile. Built only in CI (.github/workflows/alpine-edge.yml) from the
 # checked-out tree in $_srcroot; the reviewed build dependency names come from the committed manifest.
@@ -11,6 +12,12 @@ license="GPL-2.0-or-later AND LGPL-2.1-or-later"
 # Runtime QML and Frameworks dependencies are the stock shell's; stock Plasma Mobile stays installed beside it.
 depends="plasma-mobile"
 makedepends="$(cat "$startdir/makedepends.generated" 2>/dev/null)"
+# The qualified native Rainbow package is a normal runtime/development dependency, not bundled source.
+if [ "${_rainbow_workspace:-OFF}" = ON ]; then
+    : "${_rainbow_package_version:?Exact Rainbow APK version required}"
+    depends="$depends onii-rainbow-workspace=$_rainbow_package_version"
+    makedepends="$makedepends onii-rainbow-workspace-dev=$_rainbow_package_version"
+fi
 options="!check !fhs"
 source=""
 
